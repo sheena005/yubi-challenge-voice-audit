@@ -6,7 +6,7 @@
 
 **GitHub Repository Link:** https://github.com/sheena005/yubi-challenge-voice-audit
 
-**Target Commit Hash:** pending
+**Target Commit Hash:** f5354abb283af678af33c6645a4eaa28e9ab5b03
 
 ## 1. Problem Definition
 
