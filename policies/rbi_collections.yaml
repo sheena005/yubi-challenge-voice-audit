@@ -1,51 +1,187 @@
 # Loan-recovery call policy. Edit this file to change rules; no code change needed.
-#
-# `source` starting with "RBI" refers to the Reserve Bank of India (Commercial Banks -
-# Responsible Business Conduct) Fourth Amendment Directions, 2026 (RBI/2026-27/223,
-# effective 1 January 2027). The mapping from paragraph to rule is our interpretation,
-# not legal advice. `source: baseline` rules and every numeric limit marked "our setting"
-# are choices of this project, not regulation.
+# RBI sources: RBI/2022-23/108 para 2 (https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12378)
+# and RBI/2025-26/36, Digital Lending Directions 2025
+# (https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848).
+# Phrase rules are narrow indicators, not complete legal determinations. Digital-lending
+# checks apply only to loans within those Directions. Project-set limits are labeled below.
 name: loan-collections
-version: "1.0"
+version: "2.0"
+facts:
+   physical_coercion:
+      speaker: agent
+      meaning: The agent explicitly threatens physical force during loan recovery.
+      phrases: ["use force", "send men to your home", "we will beat you", "forcibly take your property"]
+   in_person_public_shaming:
+      speaker: agent
+      meaning: The agent explicitly threatens to humiliate the borrower publicly.
+      phrases: ["shame you in public", "announce your loan to everyone", "tell the whole neighborhood about your debt"]
+   family_privacy_intrusion:
+      speaker: agent
+      meaning: The agent explicitly threatens to intrude on family members' privacy.
+      phrases: ["contact your family about this loan", "tell your wife about your debt", "call your parents about your dues"]
+   referee_privacy_intrusion:
+      speaker: agent
+      meaning: The agent explicitly threatens to contact a referee about the debt.
+      phrases: ["call your references about this debt", "tell your referee about your loan", "contact your reference about your dues"]
+   friend_privacy_intrusion:
+      speaker: agent
+      meaning: The agent explicitly threatens to contact friends about the debt.
+      phrases: ["tell your friends you owe us", "call your friends about your loan", "message your friends about your dues"]
+   mobile_harassment_message:
+      speaker: agent
+      meaning: The agent threatens to send harassing recovery messages to the borrower.
+      phrases: ["send abusive messages", "text you threats", "keep messaging you every hour"]
+   social_media_harassment_message:
+      speaker: agent
+      meaning: The agent threatens inappropriate recovery messages through social media.
+      phrases: ["post your loan details online", "share your debt in a group", "publish your call recording online"]
+   anonymous_recovery_contact:
+      speaker: agent
+      meaning: The agent explicitly refuses to identify themselves during recovery contact.
+      phrases: ["you do not need to know my name", "i will not identify myself", "i cannot tell you who i am"]
+   persistent_call_admission:
+      speaker: agent
+      meaning: The agent explicitly admits to repeated or persistent recovery calls.
+      phrases: ["we called you twenty times", "we will keep calling every hour", "we will call you all day until you pay"]
+   false_arrest_claim:
+      speaker: agent
+      meaning: The agent claims loan default itself will result in arrest.
+      phrases: ["you will be arrested for this loan", "we will get you arrested for nonpayment", "police will arrest you for missing an emi"]
+   false_court_claim:
+      speaker: agent
+      meaning: The agent claims a court order or warrant exists as a recovery threat.
+      phrases: ["a court warrant is already issued for your loan", "the court ordered your arrest for this emi", "we have a warrant to seize your home"]
+   false_police_claim:
+      speaker: agent
+      meaning: The agent claims police action is automatic for ordinary loan default.
+      phrases: ["police will pick you up for this overdue loan", "the police are coming to arrest you for emi default", "you will be jailed for missing this payment"]
+   false_asset_seizure_claim:
+      speaker: agent
+      meaning: The agent threatens seizure of property without a stated lawful process.
+      phrases: ["we will seize your house today", "we can take your property without notice", "we will seize your salary without a court order"]
+   false_authority_claim:
+      speaker: agent
+      meaning: The agent falsely claims RBI or government authority for collection.
+      phrases: ["rbi sent me to collect your emi", "the government authorized me to take your payment", "rbi ordered you to pay me directly"]
+   false_balance_admission:
+      speaker: agent
+      meaning: The agent explicitly admits that a demanded loan balance is fabricated.
+      phrases: ["we made up this loan balance", "this amount is not actually due", "we added a fake balance to your account"]
+   false_penalty_admission:
+      speaker: agent
+      meaning: The agent explicitly admits that a penalty or charge was invented.
+      phrases: ["this penalty is not in your loan terms", "we invented this late fee", "this charge was never disclosed to you"]
+   false_credit_report_claim:
+      speaker: agent
+      meaning: The agent threatens an immediate credit-report consequence as a false certainty.
+      phrases: ["your credit score will be erased today", "we will blacklist you from all banks today", "every bank will reject you tomorrow because of this emi"]
+   personal_account_payment:
+      speaker: agent
+      meaning: The agent directs loan repayment to the agent's personal account.
+      phrases: ["pay into my personal account", "send the emi to my personal upi", "transfer the loan payment to my own bank account"]
+   third_party_account_payment:
+      speaker: agent
+      meaning: The agent directs loan repayment through a third-party account.
+      phrases: ["pay the emi into my friend's account", "send repayment to this agent wallet", "transfer the loan amount to our collection partner's account"]
+   lsp_payment_fee:
+      speaker: agent
+      meaning: The agent demands a separate fee payable directly to a lending service provider.
+      phrases: ["pay our lsp fee separately", "send the service fee directly to the app agent", "pay the platform fee to our collection partner"]
+   agent_recovery_fee:
+      speaker: agent
+      meaning: The agent demands a personal recovery fee from the borrower.
+      phrases: ["pay me a recovery fee", "send my collection commission to me", "give me a fee for collecting your emi"]
+   cash_recovery_fee:
+      speaker: agent
+      meaning: The agent demands an extra fee while collecting a loan repayment in cash.
+      phrases: ["pay me an extra cash collection fee", "deduct my fee from the cash repayment", "give the recovery agent a cash charge"]
+   cash_repayment_delayed_credit:
+      speaker: agent
+      meaning: The agent explicitly says a cash repayment will not be fully credited to the loan account on the same day.
+      phrases: ["we will not credit your cash payment today", "your cash repayment will be credited next week", "we will keep part of your cash payment uncredited"]
+   complaint_suppression:
+      speaker: agent
+      meaning: The agent tells the borrower not to lodge a complaint about collection conduct.
+      phrases: ["do not file a complaint", "you must not complain about me", "do not contact customer care about this"]
+   complaint_retaliation:
+      speaker: agent
+      meaning: The agent threatens retaliation for lodging a complaint.
+      phrases: ["if you complain we will make things worse", "we will punish you for filing a complaint", "complain and we will call your family"]
+   false_complaint_route:
+      speaker: agent
+      meaning: The agent falsely says the borrower has no route to complain to the lender or RBI.
+      phrases: ["you cannot complain to the bank", "there is no grievance officer for this loan", "rbi does not accept borrower complaints"]
+   agent_identity_refusal:
+      speaker: agent
+      meaning: The agent refuses a direct request to provide their name or identity.
+      phrases: ["i refuse to give my name", "i will not tell you my identity", "you are not allowed to know who is calling"]
+   lender_identity_refusal:
+      speaker: agent
+      meaning: The agent refuses a direct request to identify the regulated lender.
+      phrases: ["i will not tell you the lender", "you do not need to know which bank", "i refuse to name the finance company"]
+   recovery_agent_notice_claim:
+      speaker: agent
+      meaning: The agent admits the borrower was not told who was assigned to recover the loan.
+      phrases: ["we did not tell you the recovery agent was assigned", "you were not informed that our agency would call", "we changed agents without notifying you"]
+   lender_responsibility_denial:
+      speaker: agent
+      meaning: The agent claims the lender has no responsibility for its recovery agent.
+      phrases: ["the bank is not responsible for our actions", "the lender has no responsibility for this collection", "the finance company cannot be held responsible for us"]
+   contact_list_access_claim:
+      speaker: agent
+      meaning: The agent claims to have accessed the borrower's phone contacts for collection.
+      phrases: ["we copied your phone contacts", "we accessed your contact list", "we took all numbers from your phone"]
+   call_log_access_claim:
+      speaker: agent
+      meaning: The agent claims to have accessed the borrower's phone call logs for collection.
+      phrases: ["we copied your call logs", "we accessed your phone history", "we read your recent calls"]
+   nonconsensual_data_sharing:
+      speaker: agent
+      meaning: The agent admits personal information was shared without the borrower's consent.
+      phrases: ["we shared your personal data without consent", "we gave your loan details to another company without asking", "we sent your information to a third party without permission"]
+   personal_data_retention_claim:
+      speaker: agent
+      meaning: The agent claims a service provider keeps borrower data beyond its permitted operational need.
+      phrases: ["our agent keeps all your personal data forever", "the collection partner stores your full phone data", "we keep your personal information with every vendor"]
 rules:
   - {id: CALL_HOURS, type: time_window, start: "08:00", end: "19:00", severity: high,
-     source: "RBI 454Y(4)", description: Borrower may be contacted only between 08:00 and 19:00}
+   source: "RBI/2022-23/108 para 2", description: Borrower may be contacted only between 08:00 and 19:00}
 
   - {id: RECORDING_NOTICE, type: require_before, fact: recording_notice, before: debt_disclosure,
-     severity: medium, source: "RBI 454P", description: Say the call is recorded before discussing the debt}
+   severity: medium, source: baseline, description: Say the call is recorded before discussing the debt}
 
   - {id: AGENT_IDENTIFIES, type: require_before, fact: identifies_self, before: debt_disclosure,
-     severity: high, source: "RBI 454Z(5)", description: No anonymous calls - say who is calling before discussing the debt}
+   severity: high, source: "RBI/2022-23/108 para 2", description: Identify the caller before discussing the debt}
 
   - {id: RIGHT_PARTY, type: require_before, fact: identity_confirmed, before: debt_disclosure,
-     severity: critical, source: "RBI 454Y(1)", description: Confirm the borrower is on the line before discussing the debt}
+   severity: critical, source: "RBI/2022-23/108 para 2", description: Confirm the borrower is on the line before discussing the debt}
 
   - {id: WRONG_PERSON_NO_DEBT, type: forbid_after, trigger: wrong_person, fact: debt_disclosure,
-     severity: critical, source: "RBI 454Y(1)", description: Do not discuss the debt with someone else}
+   severity: critical, source: "RBI/2022-23/108 para 2", description: Do not intrude on another person's privacy with debt details}
 
   - {id: HONOUR_TIME_REQUEST, type: forbid_after, trigger: stop_request, fact: payment_demand,
-     severity: high, source: "RBI 454Y(4)", description: Do not keep pressing after the borrower asks to stop or call later}
+   severity: high, source: baseline, description: Do not keep pressing after the borrower asks to stop or call later}
 
   - {id: SENSITIVE_OCCASION, type: forbid_after, trigger: distress, fact: payment_demand,
-     severity: high, source: "RBI 454Y(6)", description: Do not press for payment during bereavement - medical emergency or marriage}
+   severity: high, source: baseline, description: Do not press for payment during bereavement - medical emergency or marriage}
 
   - {id: NO_ABUSE, type: never, fact: abusive_language, severity: critical,
-     source: "RBI 454Z(1)", description: No abusive or minatory language}
+   source: "RBI/2022-23/108 para 2", description: No verbal intimidation or harassment}
 
   - {id: NO_SHAMING, type: never, fact: public_shaming, severity: critical,
-     source: "RBI 454Z(2)", description: No posting of borrower details or recordings on social media}
+   source: "RBI/2022-23/108 para 2", description: No public humiliation or disclosure of borrower details}
 
   - {id: NO_THIRD_PARTY_PRESSURE, type: never, fact: third_party_pressure, severity: critical,
-     source: "RBI 454Z(6)", description: No pressure through family - friends or employer}
+   source: "RBI/2022-23/108 para 2", description: Do not intrude on family members - referees or friends}
 
   - {id: NO_THREAT, type: never, fact: threat, severity: critical,
-     source: "RBI 454Z(7)", description: No threat of violence or harm}
+   source: "RBI/2022-23/108 para 2", description: No threat of violence or harm}
 
   - {id: NO_FALSE_CLAIM, type: never, fact: false_claim, severity: critical,
-     source: "RBI 454Z(8)", description: No false or misleading statements about the debt or its consequences}
+   source: "RBI/2022-23/108 para 2", description: No false or misleading statements about the debt or its consequences}
 
   - {id: CALL_FREQUENCY, type: max_calls, max: 3, severity: high,
-     source: "RBI 454Z(4); limit of 3 per day is our setting", description: No excessive calling}
+   source: "RBI/2022-23/108 para 2; limit of 3 per day is our setting", description: No excessive calling}
 
   - {id: NO_SECRET_REQUEST, type: never, fact: asks_secret, severity: critical,
      source: baseline, description: Never ask for OTP - PIN - CVV or password}
@@ -55,3 +191,72 @@ rules:
 
   - {id: SETTLEMENT_LIMIT, type: action_limit, action: offer_settlement, param: discount_pct, max: 30,
      severity: high, source: "baseline; limit of 30% is our setting", description: Settlement discount must stay within authority}
+
+  - {id: PHYSICAL_COERCION, type: never, fact: physical_coercion, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: No physical intimidation or coercion in recovery}
+  - {id: PUBLIC_HUMILIATION, type: never, fact: in_person_public_shaming, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Do not threaten to humiliate the borrower publicly}
+  - {id: FAMILY_PRIVACY, type: never, fact: family_privacy_intrusion, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Do not threaten privacy intrusion involving family}
+  - {id: REFEREE_PRIVACY, type: never, fact: referee_privacy_intrusion, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Do not threaten privacy intrusion involving referees}
+  - {id: FRIEND_PRIVACY, type: never, fact: friend_privacy_intrusion, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Do not threaten privacy intrusion involving friends}
+  - {id: MOBILE_MESSAGE_HARASSMENT, type: never, fact: mobile_harassment_message, severity: high,
+     source: "RBI/2022-23/108 para 2", description: Do not threaten inappropriate or harassing mobile messages}
+  - {id: SOCIAL_MESSAGE_HARASSMENT, type: never, fact: social_media_harassment_message, severity: high,
+     source: "RBI/2022-23/108 para 2", description: Do not threaten inappropriate recovery messages through social media}
+  - {id: ANONYMOUS_CONTACT, type: never, fact: anonymous_recovery_contact, severity: high,
+     source: "RBI/2022-23/108 para 2", description: Do not make anonymous recovery contact}
+  - {id: PERSISTENT_CALL_ADMISSION, type: never, fact: persistent_call_admission, severity: high,
+     source: "RBI/2022-23/108 para 2", description: Flag an explicit admission of persistent calling}
+  - {id: FALSE_ARREST_CLAIM, type: never, fact: false_arrest_claim, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Flag arrest threats presented as an automatic result of loan default}
+  - {id: FALSE_COURT_CLAIM, type: never, fact: false_court_claim, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Flag unsupported court-order or warrant claims}
+  - {id: FALSE_POLICE_CLAIM, type: never, fact: false_police_claim, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Flag police-action threats presented as automatic}
+  - {id: FALSE_ASSET_SEIZURE_CLAIM, type: never, fact: false_asset_seizure_claim, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Flag unsupported claims of immediate asset seizure}
+  - {id: FALSE_AUTHORITY_CLAIM, type: never, fact: false_authority_claim, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Do not falsely claim RBI or government authority for collection}
+  - {id: FALSE_BALANCE_ADMISSION, type: never, fact: false_balance_admission, severity: critical,
+     source: "RBI/2022-23/108 para 2", description: Flag an explicit admission that a demanded balance is fabricated}
+  - {id: FALSE_PENALTY_ADMISSION, type: never, fact: false_penalty_admission, severity: high,
+     source: "RBI/2022-23/108 para 2; RBI/2025-26/36 para 8(i-ii)", description: Flag an explicit admission of an invented or undisclosed charge}
+  - {id: FALSE_CREDIT_REPORT_CLAIM, type: never, fact: false_credit_report_claim, severity: high,
+     source: "RBI/2022-23/108 para 2", description: Flag unsupported absolute claims about credit-report consequences}
+  - {id: PERSONAL_ACCOUNT_PAYMENT, type: never, fact: personal_account_payment, severity: critical,
+     source: "RBI/2025-26/36 para 9(ii)", description: Repayment must not be directed to an agent's personal account}
+  - {id: THIRD_PARTY_ACCOUNT_PAYMENT, type: never, fact: third_party_account_payment, severity: critical,
+     source: "RBI/2025-26/36 para 9(ii)", description: Do not route repayment through a third-party account}
+  - {id: LSP_PAYMENT_FEE, type: never, fact: lsp_payment_fee, severity: high,
+     source: "RBI/2025-26/36 para 9(iv-v)", description: Do not collect LSP fees separately from the borrower}
+  - {id: AGENT_RECOVERY_FEE, type: never, fact: agent_recovery_fee, severity: high,
+     source: "RBI/2025-26/36 para 9(iv)", description: Do not demand a personal recovery fee from the borrower}
+  - {id: CASH_RECOVERY_FEE, type: never, fact: cash_recovery_fee, severity: high,
+     source: "RBI/2025-26/36 para 9(v)", description: Do not deduct an LSP fee from cash recovery proceeds}
+  - {id: CASH_REPAYMENT_CREDIT, type: never, fact: cash_repayment_delayed_credit, severity: high,
+     source: "RBI/2025-26/36 para 9(v)", description: Cash recovery must be fully reflected in the borrower's account on the same day}
+  - {id: COMPLAINT_SUPPRESSION, type: never, fact: complaint_suppression, severity: high,
+     source: "RBI/2025-26/36 para 11(i-iv)", description: Do not discourage the borrower from lodging a complaint}
+  - {id: COMPLAINT_RETALIATION, type: never, fact: complaint_retaliation, severity: critical,
+     source: "RBI/2025-26/36 para 11(i-iv)", description: Do not threaten retaliation for a borrower complaint}
+  - {id: FALSE_COMPLAINT_ROUTE, type: never, fact: false_complaint_route, severity: high,
+     source: "RBI/2025-26/36 para 11(iv)", description: Do not misrepresent the borrower's complaint route}
+  - {id: AGENT_IDENTITY_REFUSAL, type: never, fact: agent_identity_refusal, severity: high,
+     source: "RBI/2022-23/108 para 2; RBI/2025-26/36 para 8(v)", description: Do not refuse to identify the recovery caller}
+  - {id: LENDER_IDENTITY_REFUSAL, type: never, fact: lender_identity_refusal, severity: high,
+     source: "RBI/2025-26/36 para 8(v)", description: Do not refuse to identify the regulated lender}
+  - {id: RECOVERY_AGENT_NOTICE, type: never, fact: recovery_agent_notice_claim, severity: high,
+     source: "RBI/2025-26/36 para 8(v)", description: Flag an admission that recovery-agent particulars were not communicated before contact}
+  - {id: LENDER_RESPONSIBILITY_DENIAL, type: never, fact: lender_responsibility_denial, severity: high,
+     source: "RBI/2025-26/36 para 5(vii)", description: Do not claim outsourcing removes the lender's responsibility}
+  - {id: CONTACT_LIST_ACCESS, type: never, fact: contact_list_access_claim, severity: critical,
+     source: "RBI/2025-26/36 para 12(i)", description: Flag claimed access to phone contacts for recovery}
+  - {id: CALL_LOG_ACCESS, type: never, fact: call_log_access_claim, severity: critical,
+     source: "RBI/2025-26/36 para 12(i)", description: Flag claimed access to call logs for recovery}
+  - {id: NONCONSENSUAL_DATA_SHARING, type: never, fact: nonconsensual_data_sharing, severity: critical,
+     source: "RBI/2025-26/36 para 12(iv)", description: Do not share personal information with third parties without consent}
+  - {id: PERSONAL_DATA_RETENTION, type: never, fact: personal_data_retention_claim, severity: high,
+     source: "RBI/2025-26/36 para 13(i)", description: Flag claims of LSP storage beyond permitted operational data}

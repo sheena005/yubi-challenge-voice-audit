@@ -72,7 +72,7 @@ class Policy(BaseModel):
 
     name: str
     version: str
-    facts: dict[Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{2,39}$")], CustomFact] = Field({}, max_length=20)
+    facts: dict[Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{2,39}$")], CustomFact] = Field({}, max_length=50)
     rules: tuple[Rule, ...] = Field(max_length=100)
 
     @model_validator(mode="after")

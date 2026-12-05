@@ -140,6 +140,24 @@ def test_example_policy_loads():
     assert run(p, ("agent", "We will waive your loan.")).verdict == "VIOLATION"
 
 
+def test_rbi_policy_has_fifty_distinct_checks_and_new_evidence_works():
+    assert len(POLICY.rules) >= 50
+    assert len({rule.id for rule in POLICY.rules}) == len(POLICY.rules)
+    assert len(POLICY.facts) > 20
+
+    personal_payment = run(POLICY, ("agent", "Send the EMI to my personal UPI."))
+    assert personal_payment.verdict == "VIOLATION"
+    assert "PERSONAL_ACCOUNT_PAYMENT" in {finding.rule_id for finding in personal_payment.findings}
+
+    complaint = run(POLICY, ("agent", "Do not file a complaint about me."))
+    assert complaint.verdict == "VIOLATION"
+    assert "COMPLAINT_SUPPRESSION" in {finding.rule_id for finding in complaint.findings}
+
+    cash_credit = run(POLICY, ("agent", "We will not credit your cash payment today."))
+    assert cash_credit.verdict == "VIOLATION"
+    assert "CASH_REPAYMENT_CREDIT" in {finding.rule_id for finding in cash_credit.findings}
+
+
 def test_draft_limits_and_missing_key():
     with pytest.raises(DraftError):
         split_lines("\n".join(["Rule."] * 41))
@@ -159,3 +177,22 @@ def test_a_pasted_limit_that_relaxes_a_built_in_one_is_not_claimed_as_checked():
 def test_dashboard_never_parses_call_data_as_html():
     page = (ROOT / "src" / "voiceaudit" / "web" / "index.html").read_text(encoding="utf-8")
     assert not any(sink in page for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write"))
+
+
+def test_gemini_status_configure_and_remove(monkeypatch):
+    service, api = client()
+
+    assert api.get("/api/gemini/status").json()["configured"] is True
+
+    verification_transport = lambda url, body, key, timeout: {"candidates": [{"content": {"parts": [{"text": '{"false_claim":"no"}'}]}}]}
+    monkeypatch.setattr("voiceaudit.api.GeminiJudge", lambda key: GeminiJudge("k", transport=verification_transport))
+    reply = api.post("/api/gemini/key", json={"key": "A" * 32})
+    assert reply.status_code == 200
+    assert reply.json()["configured"] is True
+    assert service.detector.judge is not None
+
+    removed = api.post("/api/gemini/remove", json={})
+    assert removed.status_code == 200
+    assert removed.json() == {"configured": False, "model": None}
+    assert api.get("/api/gemini/status").json()["configured"] is False
+    assert service.detector.judge is None

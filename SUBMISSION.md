@@ -6,7 +6,7 @@
 
 **GitHub Repository Link:** https://github.com/sheena005/yubi-challenge-voice-audit
 
-**Target Commit Hash:** 953ffc22426eaf1f061859385cfef6f770019b13
+**Target Commit Hash:** pending
 
 ## 1. Problem Definition
 
@@ -16,20 +16,20 @@ not PASS, when data is missing or the system is unsure.
 
 ## 2. Solution Approach with Use Case
 
-1. The voice platform sends call events (start, turns, agent actions, end), live or as a file.
-2. Each turn is labelled with facts, each certain or uncertain.
-3. Time-ordered rules from a YAML policy run over those facts. A reviewer can add rules as plain
-   text: an LLM drafts, the reviewer approves.
-4. The reviewer sees VIOLATION, INCOMPLETE, REVIEW or PASS, with quote and rule source.
-5. A 5% sample of PASS calls is re-checked by a human to estimate misses.
+1. The platform sends start, turn, action and end events live or from JSONL.
+2. Detectors label turns with certain or uncertain facts.
+3. A time-ordered YAML policy evaluates 50 checks; an LLM may draft reviewer-approved custom rules.
+4. The reviewer gets VIOLATION, INCOMPLETE, REVIEW or PASS with evidence and source.
+5. A deterministic 5% sample of PASS calls enters human spot-check.
 
 **Key trade-off:** review time is cheaper than a wrong PASS. The model
 decides *what was said*; code decides *whether a rule broke*.
 
 ## 3. User Interface Design
 
-Each call opens on its verdict and proving sentence, with a replayable line-by-line tape. Also:
-overview charts, typed or spoken live calls, plain-text rules, PASS spot check, help.
+The dark monitoring-style dashboard shows each verdict and proving sentence with a replayable call tape,
+overview charts, typed or spoken calls, policy controls and a PASS spot check. Rules shows the ten
+most-broken checks by count, grouped by type; a full-width control expands all 50.
 
 ![Dashboard](docs/dashboard.png)
 
@@ -39,9 +39,10 @@ A call is an ordered event sequence. Rules are small temporal properties: `never
 `require_before(a, b)`, `forbid_after(trigger, f)`, `time_window`, `action_limit`, `max_calls`.
 Facts are three-valued, so a rule is satisfied, violated or unknown.
 
-- **Detectors, cheapest first:** regex and Verhoeff/Luhn PII checks; character and word n-gram
-  logistic regression (tolerates Hinglish spelling, no download); optional Gemini for doubts and
-  missed breaches. Rules cite RBI/2026-27/223, effective 1 January 2027.
+- **Detectors, cheapest first:** patterns and Verhoeff/Luhn PII checks; character and word n-gram
+   logistic regression; optional Gemini, Anthropic, OpenAI or Azure OpenAI for doubts and missed breaches.
+   Checks cite RBI/2022-23/108 or, where applicable, RBI/2025-26/36. Mapping and phrase indicators are
+   project interpretations, not legal advice.
 - **Bounded investigator:** for doubtful calls the model reads turns with read-only tools, at most
   8 requests; a "yes" needs an exact quote. A model-only doubt never becomes a violation.
 - **Storage:** SQLite WAL, events keyed by content hash, hash-chained append-only results.
@@ -83,8 +84,8 @@ processes, 22 with durable storage. 100,000/day is 1.16 calls/s.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-- Only a pattern, never the classifier, can confirm "this call is recorded"; new wording therefore
-  goes to REVIEW without the LLM.
+- New wording may need REVIEW. Phrase checks are not legal determinations; transcripts cannot prove
+   external facts. Digital-lending checks apply to covered loans.
 - Pasted rules live in memory, server-wide.
 - Live ingest re-audits the whole call: consistent, but quadratic in call length.
 - At 10x (11.6 calls/s average), peaks exceed one node's durable rate: partition events by

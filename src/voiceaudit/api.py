@@ -2,14 +2,16 @@
 import hmac
 import os
 from pathlib import Path
+from typing import Literal
+from urllib.parse import urlsplit
 
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from .draft import DraftError, draft_policy
-from .llm import LLMError
+from .llm import GeminiJudge, LLMError, ProviderJudge
 from .models import Event
 from .service import AuditService
 
@@ -31,6 +33,38 @@ class Addition(BaseModel):
 
 class Label(BaseModel):
     violation: bool
+
+
+class GeminiKey(BaseModel):
+    key: str = Field(min_length=20, max_length=256)
+
+
+class GeminiStatus(BaseModel):
+    configured: bool
+    model: str | None = None
+
+
+class LLMConfig(BaseModel):
+    provider: Literal["gemini", "anthropic", "openai", "azure_openai"]
+    key: str = Field(min_length=8, max_length=512)
+    model: str | None = Field(None, min_length=1, max_length=160)
+    endpoint: str | None = Field(None, max_length=300)
+    deployment: str | None = Field(None, min_length=1, max_length=160)
+    api_version: str = Field("2024-10-21", min_length=1, max_length=40)
+
+    @model_validator(mode="after")
+    def azure_settings(self):
+        if self.provider != "azure_openai":
+            return self
+        if not self.endpoint or not self.deployment:
+            raise ValueError("Azure OpenAI requires an endpoint and deployment name")
+        parsed = urlsplit(self.endpoint)
+        host = (parsed.hostname or "").lower()
+        if (parsed.scheme != "https" or parsed.username or parsed.password or parsed.port not in (None, 443)
+                or parsed.path not in ("", "/") or parsed.query or parsed.fragment
+                or not (host.endswith(".openai.azure.com") or host.endswith(".services.ai.azure.com"))):
+            raise ValueError("use an Azure OpenAI HTTPS resource endpoint")
+        return self
 
 
 def create_app(service: AuditService) -> FastAPI:
@@ -90,7 +124,7 @@ def create_app(service: AuditService) -> FastAPI:
     def draft(body: PolicyText):
         """Plain text to proposed rules. Changes nothing: a person has to apply them."""
         if service.detector.judge is None:
-            raise HTTPException(503, "needs a Gemini key: set GEMINI_API_KEY and start with --agent or --llm")
+            raise HTTPException(503, "connect an LLM provider to draft policy")
         try:
             return draft_policy(body.text, service.base_policy, service.detector.judge)
         except DraftError as exc:
@@ -110,5 +144,58 @@ def create_app(service: AuditService) -> FastAPI:
     def verify():
         intact, entries, head = service.store.verify_chain()
         return {"intact": intact, "entries": entries, "head": head}
+
+    def activate(judge):
+        try:
+            judge.judge("The agent makes no loan promise.", "agent", "", ["false_claim"])
+        except LLMError as exc:
+            raise HTTPException(502, f"The provider could not be verified ({exc}); check the key and model settings.") from exc
+        service.detector.judge = judge
+        if service.investigator is not None:
+            service.investigator.judge = judge
+            service.detector.settle = False
+        else:
+            service.detector.settle = True
+        return {"configured": True, "provider": getattr(judge, "provider", "gemini"), "model": judge.model}
+
+    def deactivate():
+        service.detector.judge = None
+        service.detector.settle = True
+        return {"configured": False, "provider": None, "model": None}
+
+    @app.post("/api/llm/configure", dependencies=[Depends(writer)])
+    def configure_llm(body: LLMConfig):
+        try:
+            judge = ProviderJudge(body.provider, body.key, model=body.model, endpoint=body.endpoint,
+                                  deployment=body.deployment, api_version=body.api_version)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return activate(judge)
+
+    @app.get("/api/llm/status")
+    def llm_status():
+        judge = service.detector.judge
+        return {"configured": judge is not None,
+                "provider": getattr(judge, "provider", "gemini") if judge else None,
+                "model": judge.model if judge else None}
+
+    @app.post("/api/llm/remove", dependencies=[Depends(writer)])
+    def remove_llm():
+        return deactivate()
+
+    @app.post("/api/gemini/key", dependencies=[Depends(writer)])
+    def set_gemini_key(body: GeminiKey):
+        judge = GeminiJudge(body.key)
+        return activate(judge)
+
+    @app.get("/api/gemini/status")
+    def gemini_status():
+        return GeminiStatus(configured=service.detector.judge is not None,
+                            model=service.detector.judge.model if service.detector.judge else None)
+
+    @app.post("/api/gemini/remove", dependencies=[Depends(writer)])
+    def remove_llm():
+        result = deactivate()
+        return {"configured": result["configured"], "model": result["model"]}
 
     return app

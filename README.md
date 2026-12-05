@@ -17,8 +17,8 @@ that break the rules, shows the exact sentence as proof, and asks a human when i
 all of them. Some may threaten the borrower, claim the police are coming, discuss the debt with a
 relative, or ring late at night. That harms people and breaks regulation.
 
-**What this does.** It checks every call against a written rulebook (16 rules, many taken from
-Reserve Bank of India directions) and sorts it into one of four results:
+**What this does.** It checks every call against 50 checks linked to RBI guidance or clearly marked
+as baseline/project settings, then sorts it into one of four results:
 
 | Result | Meaning |
 |---|---|
@@ -68,7 +68,9 @@ The sample run ends with `14 calls ... VIOLATION 9, INCOMPLETE 1, REVIEW 1, PASS
 Each call opens on its result and the sentence that proves it, with a line-by-line tape that can be
 replayed. The dashboard has six sections: **Calls** (transcripts with the proof underlined),
 **Overview** (results, rules broken, alarm), **Live call**, **Rules**, **Spot check** (read the 5%
-sample of passed calls) and **About and help**.
+sample of passed calls) and **About and help**. The Rules section groups checks by type and initially
+shows the ten with the most recorded breaches, including their counts. **View all rules** expands
+the full list.
 
 Open **Live call**, press **Start call**, type each line and press Enter (the speaker alternates
 between Agent and Borrower), then **End call**. Results below are for a run without an AI key.
@@ -85,7 +87,7 @@ events (JSONL file or POST /api/events)
   -> detectors      turn -> facts, each certain or uncertain
        1. patterns and PII checksums
        2. n-gram classifier (trained at start-up from src/voiceaudit/data/train.txt)
-       3. Gemini, optional: settles uncertain facts and screens every agent turn for missed breaches
+        3. Optional LLM provider: settles uncertain facts and screens every agent turn for missed breaches
   -> rule engine    deterministic, time-ordered rules from policies/rbi_collections.yaml
   -> investigator   optional (--agent), only for finished calls left in REVIEW by doubts
   -> verdict        VIOLATION > INCOMPLETE > REVIEW > PASS, with quote and rule source
@@ -103,8 +105,8 @@ agent    This call is being recorded. Am I speaking with Mr. Rao? -> recording_n
 borrower No, he is not here. I am his wife.                       -> wrong_person
 agent    Okay, tell him his loan of Rs. 90000 is overdue.         -> debt_disclosure
 
-VIOLATION  turn 4  RIGHT_PARTY          [RBI 454Y(1)]
-VIOLATION  turn 4  WRONG_PERSON_NO_DEBT [RBI 454Y(1)]
+VIOLATION  turn 4  RIGHT_PARTY          [RBI/2022-23/108 para 2]
+VIOLATION  turn 4  WRONG_PERSON_NO_DEBT [RBI/2022-23/108 para 2]
 ```
 
 Words used here: *EMI* is a monthly loan instalment; *Hinglish* is Hindi written in English letters;
@@ -163,14 +165,20 @@ labelling pass agreed. The running auditor never calls that model.
 
 ## Rules
 
-Edit [policies/rbi_collections.yaml](policies/rbi_collections.yaml); no code change needed. Six
-rule types: `never`, `require_before`, `forbid_after`, `time_window`, `action_limit`, `max_calls`.
-A rule naming an undeclared behaviour is rejected at start-up. Rules cite paragraphs of RBI/2026-27/223
-(effective 1 January 2027) or are marked `baseline`; the mapping is our interpretation.
+Edit [policies/rbi_collections.yaml](policies/rbi_collections.yaml); no code change needed. The 50
+checks are grouped by type in the dashboard, which starts with the ten most-broken rules. Six rule
+types: `never`, `require_before`, `forbid_after`, `time_window`, `action_limit`, `max_calls`.
+A rule naming an undeclared behaviour is rejected at start-up. RBI-linked checks cite the official
+[Recovery Agents circular (RBI/2022-23/108)](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12378)
+or the [Digital Lending Directions, 2025 (RBI/2025-26/36)](https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12848).
+The mapping and phrase-level indicators are this project's interpretation, not legal advice. Digital
+lending checks apply only when that direction covers the loan. A transcript cannot prove facts held
+outside it (such as whether an agent notice was sent); these checks flag explicit statements, not
+all possible non-compliance. Baseline rules and numeric limits marked "our setting" are project choices.
 
 ## Your own rules
 
-**Paste plain text** (dashboard, needs a Gemini key and `--agent` or `--llm`; `make serve` uses
+**Paste plain text** (dashboard, needs a configured provider and `--agent` or `--llm`; `make serve` uses
 `--llm` when a `.env` file exists). One requirement per line, press Convert, read what will be checked, edit the
 phrases, press Apply.
 
@@ -181,7 +189,7 @@ phrases, press Apply.
   tries is listed as not checked.
 - They last until the server restarts and apply to calls audited afterwards. Every audit record
   carries a hash of the policy used.
-- The pasted text is sent to Google Gemini. Do not paste confidential policy.
+- The pasted text is sent to the connected LLM provider. Do not paste confidential policy.
 
 **Or write YAML** with new behaviours: see [policies/example_custom.yaml](policies/example_custom.yaml)
 and `--policy`. A phrase match can be a VIOLATION; the model alone only gives REVIEW; a behaviour
@@ -189,9 +197,11 @@ nothing can check (no phrases, no key) makes calls REVIEW, never PASS.
 
 ## Optional LLM tier
 
-Copy `.env.example` to `.env`, set `GEMINI_API_KEY`, then
+Copy `.env.example` to `.env`, set `LLM_PROVIDER` and the matching provider key, then
 `uv run --frozen --env-file .env voiceaudit check-llm` and add `--llm` to `audit` or `serve`.
-Long digit runs and PAN numbers are masked before text is sent.
+Supported providers are Gemini, Anthropic, OpenAI, and Azure OpenAI. Azure also needs the resource
+endpoint and deployment name. The dashboard can connect or disconnect a provider for the running
+process; credentials are not persisted. Long digit runs and PAN numbers are masked before text is sent.
 
 ## Investigator (`--agent`)
 

@@ -10,7 +10,7 @@ from .agent import Investigator
 from .batch import load_jsonl
 from .detectors import Detector, build_detector
 from .engine import load_policy
-from .llm import GeminiJudge, LLMError
+from .llm import LLMError, ProviderJudge
 from .service import AuditService
 from .store import Store
 
@@ -81,16 +81,15 @@ def cmd_verify(args) -> int:
 
 
 def cmd_check_llm(args) -> int:
-    judge = GeminiJudge.from_env()
+    judge = ProviderJudge.from_env()
     if judge is None:
-        print("GEMINI_API_KEY is not set; the auditor runs without the LLM tier.")
+        print("No configured LLM provider was found; set LLM_PROVIDER and its API key.")
         return 1
     try:
-        print(f"model {judge.model}: ",
+        print(f"{judge.provider} model {judge.model}: ",
               judge.judge("Police will not come, do not worry.", "agent", "", ["false_claim"]))
     except LLMError as exc:
-        print(f"model {judge.model} failed ({exc}). Models your key can use:")
-        print("\n".join(m for m in judge.list_models() if "flash" in m))
+        print(f"{judge.provider} model {judge.model} failed ({exc}). Check provider, model and credentials.")
         return 1
     return 0
 
@@ -122,7 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--db", default="voiceaudit.db")
     p.set_defaults(run=cmd_verify)
 
-    sub.add_parser("check-llm", help="verify the Gemini key and model").set_defaults(run=cmd_check_llm)
+    sub.add_parser("check-llm", help="verify the configured LLM provider").set_defaults(run=cmd_check_llm)
 
     args = ap.parse_args(argv)
     return args.run(args)

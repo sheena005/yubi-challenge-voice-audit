@@ -6,7 +6,7 @@ from dataclasses import replace
 
 from .classifier import Classifier, default_classifier
 from .engine import Policy
-from .llm import INJECTION, GeminiJudge, LLMError
+from .llm import INJECTION, GeminiJudge, LLMError, ProviderJudge
 from .models import Event, Hit
 from .patterns import NEGATABLE, custom_hits, pattern_hits
 
@@ -60,4 +60,4 @@ class Detector:
 
 def build_detector(use_classifier: bool = True, use_llm: bool = False) -> Detector:
     return Detector(default_classifier() if use_classifier else None,
-                    GeminiJudge.from_env() if use_llm else None)
+                    ProviderJudge.from_env() if use_llm else None)
