@@ -23,7 +23,7 @@ not PASS, when data is missing or the system is unsure.
 5. A deterministic 5% sample of PASS calls enters human spot-check.
 
 **Key trade-off:** review time is cheaper than a wrong PASS. The model
-decides *what was said*; code decides *whether a rule broke*.
+decides _what was said_; code decides _whether a rule broke_.
 
 ## 3. User Interface Design
 
@@ -40,9 +40,9 @@ A call is an ordered event sequence. Rules are small temporal properties: `never
 Facts are three-valued, so a rule is satisfied, violated or unknown.
 
 - **Detectors, cheapest first:** patterns and Verhoeff/Luhn PII checks; character and word n-gram
-   logistic regression; optional Gemini, Anthropic, OpenAI or Azure OpenAI for doubts and missed breaches.
-   Checks cite RBI/2022-23/108 or, where applicable, RBI/2025-26/36. Mapping and phrase indicators are
-   project interpretations, not legal advice.
+  logistic regression; optional Gemini, Anthropic, OpenAI or Azure OpenAI for doubts and missed breaches.
+  Checks cite RBI/2022-23/108 or, where applicable, RBI/2025-26/36. Mapping and phrase indicators are
+  project interpretations, not legal advice.
 - **Bounded investigator:** for doubtful calls the model reads turns with read-only tools, at most
   8 requests; a "yes" needs an exact quote. A model-only doubt never becomes a violation.
 - **Storage:** SQLite WAL, events keyed by content hash, hash-chained append-only results.
@@ -59,25 +59,12 @@ lock; audit state is per call, so calls partition.
 
 Ryzen 5 4600H, Docker on WSL2. **All data is synthetic and AI-written.**
 
-|Utterances, offline|Precision|Recall|
-|---|---|---|
-|Same-author set (91): patterns, certain|0.98|0.66|
-|+ classifier, certain|0.98|0.89 (CI 0.79-0.95)|
-|Gemini-written set (125): certain|0.81|0.75 (CI 0.65-0.83)|
-|Gemini-written set: certain or doubt|0.72|0.93|
-
-The first set's scores were seen while developing: treat as optimistic.
+Same-author set (91): patterns 0.98 precision/0.66 recall; + classifier 0.98/0.89 (95% CI 0.79-0.95).
+Gemini set (125): certain 0.81/0.75; certain-or-doubt 0.72/0.93. The first set is optimistic:
+it shares the training-data author and was used during development.
 
 400 synthetic calls, offline: 0 of 200 breaching calls passed (95% upper bound 1.9%); no compliant
-call was accused, but 76% with *unfamiliar* wording went to REVIEW.
-
-|40 calls (earlier detectors)|Offline|Single-shot Gemini|Investigator|
-|---|---|---|---|
-|Breaching marked VIOLATION|70%|95%|90%|
-|Compliant calls PASS|25%|100%|95%|
-|Model requests|0|178|237|
-
-The investigator did **not** beat single-shot.
+call was accused, but 76% with _unfamiliar_ wording went to REVIEW.
 
 Throughput (one run, 18 turns a call): 26 calls/s per process (p50 36 ms, p99 150 ms), 89 on 12
 processes, 22 with durable storage. 100,000/day is 1.16 calls/s.
@@ -85,7 +72,7 @@ processes, 22 with durable storage. 100,000/day is 1.16 calls/s.
 ## 7. Trade-Off Analysis & Scalability Limits
 
 - New wording may need REVIEW. Phrase checks are not legal determinations; transcripts cannot prove
-   external facts. Digital-lending checks apply to covered loans.
+  external facts. Digital-lending checks apply to covered loans.
 - Pasted rules live in memory, server-wide.
 - Live ingest re-audits the whole call: consistent, but quadratic in call length.
 - At 10x (11.6 calls/s average), peaks exceed one node's durable rate: partition events by
@@ -98,6 +85,7 @@ processes, 22 with durable storage. 100,000/day is 1.16 calls/s.
 Gemini (optional runtime tier, one test set); an AI chat assistant (first plan).
 
 **Flaws found and fixed:**
+
 1. The first AI plan needed paid live APIs: it could not run keyless in three minutes. Replaced
    with an offline-first auditor.
 2. The first rule engine let a forged copy of a turn ("this call is recorded") erase a violation.
