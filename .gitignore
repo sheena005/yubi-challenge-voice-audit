@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+*.db
+*.db-wal
+*.db-shm
+dist/
+# local notes, never committed
+AGENTS.md
+GEMINI.md
+.docs/

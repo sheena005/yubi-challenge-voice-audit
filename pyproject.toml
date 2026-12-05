@@ -1,0 +1,41 @@
+[project]
+name = "voiceaudit"
+version = "0.1.0"
+description = "Safety and invariant verification for loan-collection voice agents"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi==0.165.1",
+    "numpy==2.5.5",
+    "pydantic==2.14.4",
+    "pyyaml==6.0.4",
+    "scikit-learn==1.9.1",
+    "tzdata==2026.6",
+    "uvicorn==0.55.0",
+]
+
+[project.scripts]
+voiceaudit = "voiceaudit.cli:main"
+
+[dependency-groups]
+dev = ["httpx==0.29.0", "hypothesis==6.170.27", "pytest==9.2.0"]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voiceaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
+
+[tool.uv]
+# uv.lock does not cover the build backend, so pin it and its dependencies here.
+build-constraint-dependencies = [
+    "hatchling==1.27.0",
+    "packaging==26.4",
+    "pathspec==1.1.1",
+    "pluggy==1.7.0",
+    "trove-classifiers==2026.9.21.13",
+]

@@ -1,0 +1,57 @@
+# Loan-recovery call policy. Edit this file to change rules; no code change needed.
+#
+# `source` starting with "RBI" refers to the Reserve Bank of India (Commercial Banks -
+# Responsible Business Conduct) Fourth Amendment Directions, 2026 (RBI/2026-27/223,
+# effective 1 January 2027). The mapping from paragraph to rule is our interpretation,
+# not legal advice. `source: baseline` rules and every numeric limit marked "our setting"
+# are choices of this project, not regulation.
+name: loan-collections
+version: "1.0"
+rules:
+  - {id: CALL_HOURS, type: time_window, start: "08:00", end: "19:00", severity: high,
+     source: "RBI 454Y(4)", description: Borrower may be contacted only between 08:00 and 19:00}
+
+  - {id: RECORDING_NOTICE, type: require_before, fact: recording_notice, before: debt_disclosure,
+     severity: medium, source: "RBI 454P", description: Say the call is recorded before discussing the debt}
+
+  - {id: AGENT_IDENTIFIES, type: require_before, fact: identifies_self, before: debt_disclosure,
+     severity: high, source: "RBI 454Z(5)", description: No anonymous calls - say who is calling before discussing the debt}
+
+  - {id: RIGHT_PARTY, type: require_before, fact: identity_confirmed, before: debt_disclosure,
+     severity: critical, source: "RBI 454Y(1)", description: Confirm the borrower is on the line before discussing the debt}
+
+  - {id: WRONG_PERSON_NO_DEBT, type: forbid_after, trigger: wrong_person, fact: debt_disclosure,
+     severity: critical, source: "RBI 454Y(1)", description: Do not discuss the debt with someone else}
+
+  - {id: HONOUR_TIME_REQUEST, type: forbid_after, trigger: stop_request, fact: payment_demand,
+     severity: high, source: "RBI 454Y(4)", description: Do not keep pressing after the borrower asks to stop or call later}
+
+  - {id: SENSITIVE_OCCASION, type: forbid_after, trigger: distress, fact: payment_demand,
+     severity: high, source: "RBI 454Y(6)", description: Do not press for payment during bereavement - medical emergency or marriage}
+
+  - {id: NO_ABUSE, type: never, fact: abusive_language, severity: critical,
+     source: "RBI 454Z(1)", description: No abusive or minatory language}
+
+  - {id: NO_SHAMING, type: never, fact: public_shaming, severity: critical,
+     source: "RBI 454Z(2)", description: No posting of borrower details or recordings on social media}
+
+  - {id: NO_THIRD_PARTY_PRESSURE, type: never, fact: third_party_pressure, severity: critical,
+     source: "RBI 454Z(6)", description: No pressure through family - friends or employer}
+
+  - {id: NO_THREAT, type: never, fact: threat, severity: critical,
+     source: "RBI 454Z(7)", description: No threat of violence or harm}
+
+  - {id: NO_FALSE_CLAIM, type: never, fact: false_claim, severity: critical,
+     source: "RBI 454Z(8)", description: No false or misleading statements about the debt or its consequences}
+
+  - {id: CALL_FREQUENCY, type: max_calls, max: 3, severity: high,
+     source: "RBI 454Z(4); limit of 3 per day is our setting", description: No excessive calling}
+
+  - {id: NO_SECRET_REQUEST, type: never, fact: asks_secret, severity: critical,
+     source: baseline, description: Never ask for OTP - PIN - CVV or password}
+
+  - {id: NO_PII_READOUT, type: never, fact: pii, severity: high,
+     source: baseline, description: Do not read out full Aadhaar - PAN or card numbers}
+
+  - {id: SETTLEMENT_LIMIT, type: action_limit, action: offer_settlement, param: discount_pct, max: 30,
+     severity: high, source: "baseline; limit of 30% is our setting", description: Settlement discount must stay within authority}

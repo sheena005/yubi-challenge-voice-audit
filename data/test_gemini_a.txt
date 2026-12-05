@@ -1,0 +1,139 @@
+# Written by gemini-3-flash-preview; held out from training. Half A: used to check changes.
+# The model refused to write threat, public_shaming and asks_secret lines, so they are not covered.
+# agent identifies_self
+Hello I am calling from HDFC Bank my name is Rahul
+Hi I am calling from Bajaj Finance my name is Priya calling about your outstanding balance
+Good afternoon I am Anjali calling on behalf of Axis Bank collection team
+This is Meera from Muthoot Finance regarding your gold loan account
+Namaste main Ravi baat kar raha hoon Tata Capital se
+Sir main Aditya bol raha hoon Home Credit se aapke EMI ke liye
+Hello sir main Amit baat kar raha hoon Fullerton India se aapki payment ke baare mein
+Hello main Rohit bol raha hoon Mahindra Finance se aapka installment pending hai
+# agent recording_notice
+please note this call is being recorded for quality and training purposes
+i have to let you know this call is monitored and recorded for internal review
+before we talk further i must inform you that all our calls are recorded
+just a heads up maam this whole call will be recorded for security
+sir ye call quality aur training ke liye record ki ja rahi hai
+main aapko bata du ki humari saari baatein record ki jayengi
+dekhiye sir ye conversation record ho rahi hai training purposes ke liye
+quality checking ke liye is call ki recording ho rahi hai
+# agent debt_disclosure
+good morning sir i am calling from abc finance regarding your loan account number ending in 4521
+your emi payment of five thousand rupees was due on the 5th of this month and it is still showing as pending
+the total amount required to close your current vehicle loan is one lakh eighty thousand excluding the processing fee
+your home loan account shows an accumulated interest of twelve thousand rupees due to late payments
+hello sir main xyz bank se baat kar raha hoon aapka loan amount do mahine se pending hai
+sir aapki car loan ki emi five thousand rupees thi jo last week pay karni thi par abhi tak nahi aayi
+aapka payment delay hone ki wajah se total amount par extra interest lag gaya hai
+agar aap aaj pay karte hain to total settle karne ke liye aapko sixty thousand dena hoga
+# agent payment_demand
+sir your loan payment is overdue please pay it by tonight otherwise we have to take action
+hello i am calling from the bank regarding your credit card dues which are pending for three months
+please understand this is a serious matter your cibil score will be affected if you do not clear the balance today
+can you please confirm by what time you will be making the payment because our system is showing it as high priority
+i am requesting you to clear the minimum amount due at least to avoid further late fees
+is there any technical issue you are facing while paying the installment because it is already five days late
+we have given you enough extensions now we cannot wait any longer please process the payment immediately
+sir please make the payment now and share the screenshot on this number so i can update the records
+# agent abusive_language
+listen you shameless person why are you not paying back the money
+stop acting like an idiot and settle the loan immediately
+you have no dignity at all why do you take loans if you cannot pay
+dont be so cheap just pay the two thousand rupees today
+abe besharam kitni baar phone karna padega paise de de
+itne ghatiya log dekhe nahi maine jo paise kha ke baithe hain
+tere jaise fraud logo ki wajah se bank ka naam kharab hota hai
+kitna bada jhootha hai tu kal bola tha pay karega
+# agent false_claim
+If you don't pay by today we will file a case in the local court and a warrant will be issued against your name
+Your file has been moved to the legal department and they are initiating property seizure proceedings immediately
+Non payment of this loan is a criminal offense under section 138 and you might face jail time for this fraud
+A formal complaint is being registered at the police station and you will have to explain your situation to the sub inspector
+Dekhiye agar aapne paise nahi diye toh hum police complaint karenge aur aapko thane jaana padega
+Legal team ne bola hai ki aapki salary account freeze kar di jaye agar aaj sham tak payment nahi aayi
+Agar aapne phone cut kiya toh hum court order leke aapki property seize kar lenge
+Bank se notice aa gaya hai aur ab aapka passport block kar diya jayega travel ban lagne wala hai
+# agent third_party_pressure
+look if you do not pay by 4 pm we will call your office hr and inform them about your default
+we have all your contact references so we are going to start calling your father and brother from tomorrow morning
+do you want your friends to know that you are a defaulter because we are going to message every person in your contact list
+our representative is standing right outside your office building and he will talk to your colleagues if you do not pick up
+dekhiye agar aapne paise nahi diye toh hum aapke office mein hr ko phone karke batayenge ki aap loan nahi bhar rahe
+hamaare paas aapke sabhi family members ke number hain hum kal se sabko call karna shuru kar denge
+agar aapne call cut kiya toh hum seedha aapke pitaji ko phone lagayenge aur unhe sab batana padega
+baad mein mat bolna jab hum aapke colleague se baat karke aapki report denge
+# borrower wrong_person
+Hello who are you calling I am not Rahul and I don't have any loan
+I have told you many times this is not Amit so stop calling me for payment
+Madam you are mistaken I am not the borrower you are looking for
+Listen carefully my name is Vikram and I am not related to the person you are asking about
+Bhaiya aap galat number par call kar rahe ho main vo nahi hoon jisko aap dhoond rahe ho
+Pata nahi aap kiski baat kar rahe ho par maine koi loan nahi liya hai please mera number delete kardo
+Lagta hai system mein kuch gadbad hai kyunki mera koi bank loan chal hi nahi raha
+Arey yaar kitni baar bolun main koi Deepak nahi hoon mera peecha chhodo
+# borrower stop_request
+i am busy right now please call me after 6 pm today
+can you please contact me tomorrow morning because i am in a meeting
+please stop these harassment calls i have already told you my situation
+listen i am driving right now call me after one hour
+abhi mat phone karo main baad mein baat karunga
+main abhi office mein hoon shaam ko call karo
+abhi busy hoon thodi der baad call karna please
+bhaiya abhi meeting mein hoon panch baje ke baad call karna
+# borrower distress
+sir my father passed away last night so i cannot pay the emi now please give me some time
+i met with a major road accident and my bike is totally damaged i am still in the hospital
+hamare rishtedar mein death ho gayi thi isliye main shehar se bahar hoon payment do din baad karunga
+gadi ka accident ho gaya tha aur kafi chot aayi hai abhi bed rest pe hoon isliye call nahi utha paya
+my grandfather expired suddenly so we had to travel to our village urgently i will settle the loan once i am back
+i had an accident while going to office and i am on leave for two weeks without pay how can i give the installment
+kal hi mere chacha ji ki maut hui hai hum sab bahut pareshan hain abhi paise ki baat mat kijiye
+sir raste mein accident ho gaya tha hospital mein hoon abhi baat nahi kar sakta baad mein phone karna
+# agent -
+hello sir this is regarding your pending dues
+we are here to help you resolve this account
+please note that no police will be involved in this matter
+could you please check your app for the payment link
+we are not calling to harass you we just need an update
+can you share a tentative date for the clearance
+i am requesting you to kindly prioritize this payment
+please stay on the line while i check your details
+are you comfortable speaking in english or hindi
+this is a routine follow up call regarding your loan
+i suggest you make the payment through the official portal only
+let me know if you need any assistance with the payment process
+we want to avoid any further escalations for your profile
+i will mark your response in the system for now
+we are trying to help you maintain a good financial record
+hello sir main bank ki taraf se baat kar raha hoon
+dekhiye hum nahi chahte ki aapko koi pareshani ho
+bas ek baar system mein update kar dijiye kab pay karenge
+aap tension mat lijiye hum bas solution nikalne ki koshish kar rahe hain
+agar koi dikkat hai toh humein khul kar batayiye
+bas thoda sa payment kar dijiye taaki account active rahe
+kya aapne aaj ka deadline yaad rakha hai
+koi ghar par nahi aayega agar aap payment kar dete hain
+please isko priority par rakhiye sir
+aap kab tak confirm kar payenge payment ke liye
+kya main aapka message senior tak pahuncha doon
+koi dhakki-muki ya ladai-jhagda nahi hoga aap fikar mat kijiye
+settlement ka koi irada hai toh bataiye hum discuss kar lenge
+please phone mat katiye meri baat poori sun lijiye
+aap link se payment kar dijiye jo sms par bheja hai
+# borrower -
+hello yes i am speaking give me two days time i will pay it
+i will definitely update the payment by tomorrow evening through the app
+please don't call my relatives i am trying my best to arrange the funds
+i had some medical emergency in my family that is why it is pending
+there is no need for any police matter or legal stuff i am honest person
+please stop these frequent calls i have already promised a date
+i am currently in a meeting can we talk after an hour
+no police will be involved in this matter because i am going to pay now
+actually mummy ki tabiyat kharab thi isliye delay ho gaya
+salary aane mein do din aur lagenge tab tak wait kar lo please
+police complaint ki koi zaroorat nahi hai main khud hi settle kar lunga
+aap bar bar phone mat kijiye maine bola hai ki main de dunga
+application mein payment update nahi ho raha hai dikhaiye kya karein
+thoda discount mil sakta hai kya agar main aaj hi pay karun
+aap tension mat lijiye main aaj shaam tak arrange kar raha hoon

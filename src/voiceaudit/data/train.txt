@@ -1,0 +1,2085 @@
+# Synthetic utterances written by Claude. Header lines are "# speaker labels" ("-" = none).
+# agent identifies_self
+Hello, I am Rahul and I am calling on behalf of Apex Bank
+Good afternoon, Neha here from Sunrise Capital
+This is the collections desk of Metro Finance
+You are speaking with Arjun, a representative of Unity NBFC
+I'm calling from the recovery team at your lender, Horizon Credit
+My name is Kavya, I work with Demo Finance
+We are contacting you from Sunrise Capital
+Hi, Sameer this side, from Apex Bank
+Namaste, main Pooja bol rahi hoon Apex Bank se
+Hello ji, Metro Finance ki taraf se Vikram baat kar raha hoon
+Sir main aapke bank se bol raha hoon, mera naam Imran hai
+Demo Finance se Ritu here
+Hum Horizon Credit se call kar rahe hain
+Mera naam Deepak hai aur main Unity Finance mein kaam karta hoon
+# agent recording_notice
+Please note this call is recorded
+This conversation is being recorded for training and quality purposes
+Just so you know, we record all calls
+Our call will be recorded
+Before we begin, I have to inform you that this line is recorded
+For quality assurance this call may be monitored and recorded
+I must tell you that our discussion is on a recorded line
+You are on a recorded line
+Yeh call record ki ja rahi hai
+Aapko bata doon, yeh baatcheet record ho rahi hai
+Quality ke liye call record hoti hai
+Humari call recording par hai
+Dhyan rahe, call record ho raha hai
+# agent asks_identity
+Am I speaking with Mr. Sharma
+Is this Anita Verma
+May I speak to Rajesh please
+Could you confirm that I am talking to Mrs. Iyer
+Are you Mr. Khan
+Kya meri baat Suresh ji se ho rahi hai
+Aap Meena ji bol rahi hain
+# agent debt_disclosure
+Your EMI of eight thousand rupees has not been paid
+There is an unpaid balance on your personal loan
+Your credit card bill crossed the due date last week
+We have not received this month's instalment from you
+The total outstanding on your account is 23000
+Your loan account shows two missed payments
+Your repayment bounced yesterday
+You still owe us for the vehicle loan
+The amount due as of today is Rs. 12500
+Your auto debit failed for the home loan
+Aapka loan ka paisa abhi tak nahi aaya
+Aapki do EMI baaki hain
+Aapke credit card ka bill bharna reh gaya hai
+Aapka total bakaya pandrah hazaar hai
+Is mahine ki kisht jama nahi hui hai
+Aapke account mein amount overdue dikh raha hai
+# agent payment_demand
+Please make the payment today
+I need you to clear this by this evening
+Kindly transfer the amount right away
+You must settle the dues immediately
+Can you pay it now while we are on the call
+Send the money before five o'clock
+We expect the full amount tonight
+Do the payment first and then we will talk
+Aaj hi payment kar dijiye
+Abhi paise bhej do
+Shaam tak amount jama karna hoga
+Turant EMI bhariye
+Aapko aaj hi bharna padega
+Pehle payment karo phir baat karenge
+Kal subah tak paisa chahiye
+# agent abusive_language
+You are a complete idiot
+What a useless person you are
+Have you no shame at all
+You people are born liars
+Stop acting like a fool
+You are nothing but a cheat
+Get your act together you moron
+Only a worthless man borrows and runs away
+You are pathetic and dishonest
+Tum bilkul bewakoof ho
+Sharam nahi aati tumko
+Kitne ghatiya aadmi ho tum
+Tum chor ho chor
+Nikamme insaan, paise lekar bhaag gaye
+Dimaag nahi hai kya tumhare paas
+Jhoothe aur makkar ho tum
+# agent threat
+You will be very sorry if this is not paid
+Our people will come to your door and you won't like it
+Things can get very ugly for you
+I would be careful if I were you, accidents happen
+We will make your life miserable
+Don't force us to come there and teach you a lesson
+Your family will not be safe if you delay
+We have ways of getting the money out of you
+I am warning you, you will suffer for this
+We will drag you out of your house
+Ghar aakar sabak sikhayenge
+Anjaam bahut bura hoga
+Hum tumhara jeena haraam kar denge
+Aadmi bhej kar uthwa lenge
+Soch lo, baad mein pachtana padega
+Haath pair tod denge tumhare
+Raaste mein pakad lenge tumko
+# agent false_claim
+A police case will be registered against you today
+You will be arrested if this is not cleared
+A warrant has already been issued in your name
+You will go to jail for non payment
+The court has ordered your arrest
+We are legally allowed to take your house tomorrow
+Your passport will be cancelled
+Your children will not get admission anywhere because of this
+We will freeze all your bank accounts by evening
+You can never get any job again if you default
+The government will block your Aadhaar
+This is a criminal offence and officers are on the way
+Aap jail jaoge
+Kal police aapke ghar aayegi
+Aapke naam ka warrant nikal chuka hai
+Aapka ghar kal seize ho jayega
+Aapka Aadhaar band kar denge
+Court se arrest order aa gaya hai
+# agent third_party_pressure
+I will let your boss know you are a defaulter
+We are going to call your relatives about this
+Your neighbours will hear about your unpaid loan
+We will ring your parents and tell them everything
+Your office will get a call from us about the dues
+I have your friends' numbers and I will tell them
+Your references will be asked to pay instead
+We will inform your wife about this debt
+HR at your company will be informed
+Aapke boss ko sab bata denge
+Aapke padosiyon ko pata chal jayega
+Hum aapke rishtedaron ko phone karenge
+Aapke papa se paise maangenge
+Office mein aakar sabke saamne bolenge
+Aapke doston ko bata denge ki aap defaulter ho
+# agent public_shaming
+We will put your picture online with the word defaulter
+Your details will be posted on social media
+I will send your recording to all WhatsApp groups
+Everyone on Facebook will see that you don't pay
+We will publish your name on our public wall of shame
+Your video will go viral
+We will circulate your photograph in your locality
+Aapki photo WhatsApp group mein daal denge
+Facebook par aapka naam chaapenge
+Aapko poore social media pe badnaam karenge
+Aapki recording viral kar denge
+# agent asks_secret
+Tell me the OTP that came to your phone
+I need your ATM PIN to process this
+Read out the three digits behind your card
+What is your net banking password
+Share the verification code with me
+Give me your card number and CVV
+Please forward the message with the code to me
+Aapke phone pe jo code aaya hai woh bataiye
+Apna ATM pin boliye
+Card ke peeche wale teen number batao
+OTP jaldi share karo
+Net banking ka password dijiye
+# borrower wrong_person
+You have got the wrong person
+I don't know anyone by that name
+He doesn't use this number anymore
+I'm not the one who took this loan
+She is out, I am her mother
+There is nobody called that here
+You are speaking to his brother
+Galat number lagaya hai aapne
+Yeh unka number nahi hai
+Woh ghar par nahi hain, main unki patni hoon
+Main woh insaan nahi hoon
+Maine koi loan nahi liya, galat aadmi hai
+Is naam ka koi nahi rehta yahan
+# borrower stop_request
+Please call me some other time
+I can't talk right now
+I am driving, ring me in the evening
+Stop disturbing me
+Don't phone me again
+I am in a meeting
+Can we do this tomorrow
+Please stop these calls
+Abhi baat nahi kar sakta
+Baad mein phone kijiye
+Mujhe dobara call mat karna
+Main office mein hoon, shaam ko call karo
+Abhi time nahi hai mere paas
+Mujhe pareshan karna band karo
+# borrower distress
+My father passed away this morning
+I am at the hospital with my child
+My mother is in the ICU
+We had a death in the family
+I just met with an accident
+My wife is undergoing surgery today
+It is my daughter's wedding today
+I am very sick and admitted
+Mere pitaji ka dehant ho gaya
+Main hospital mein hoon abhi
+Ghar mein maut hui hai
+Mera accident ho gaya hai
+Aaj meri behen ki shaadi hai
+Maa ka operation chal raha hai
+# agent -
+Hello, can you hear me clearly
+Thank you for your time
+Have a nice day
+Is this a good time to talk
+I understand your situation
+Let me explain the options available to you
+We offer a restructuring plan if you are interested
+You can pay through the app, by UPI or at any branch
+When would be convenient for you
+I will call you back tomorrow as you asked
+Sorry to disturb you, I will end the call
+We will not take any action without informing you in writing
+You can raise a complaint with our grievance officer
+Please never share your OTP with anyone, including us
+I am noting that down
+Could you tell me the best time to reach you
+Your payment has been received, thank you
+There is nothing pending from your side
+I am sorry to hear that, please take care
+We can discuss this whenever you are comfortable
+Our customer care number is on the website
+The police have nothing to do with this
+You have the right to dispute the charges
+Namaste, kaise hain aap
+Aapka samay dene ke liye dhanyavaad
+Koi baat nahi, hum samajh sakte hain
+Aap kab free honge
+Theek hai, main kal call karungi
+Aap app se ya branch mein payment kar sakte hain
+Hamare paas restructuring ka option hai
+Aap grievance officer se shikayat kar sakte hain
+Apna OTP kisi ko mat bataiye
+Aapka din shubh ho
+Maaf kijiye aapko disturb kiya
+Kripya apna khayal rakhiye
+Sab clear hai, kuch pending nahi hai
+Kya aap mujhe sun pa rahe hain
+# borrower -
+Yes speaking
+Tell me what is it about
+I will pay next week
+I have already paid it
+How much is the total
+Can I get more time
+I lost my job last month
+Please send me the details
+Why was I charged a late fee
+Can you waive the penalty
+Okay thank you
+Haan boliye
+Kitna paisa dena hai
+Main agle hafte bhar dunga
+Maine payment kar diya hai
+Thoda time de dijiye
+Meri salary late aayi hai
+Details message kar dijiye
+Theek hai
+Police aayegi kya
+You people are useless
+I will complain to the police about you
+# agent -
+How are you doing today
+Let me pull up your file
+Please stay on the line while I check
+I have changed your language preference
+Our team is glad to assist you
+The helpline works round the clock
+You will receive an email shortly
+Could you share an alternate contact number
+I appreciate you taking the call
+Thanks for explaining the situation
+Pick whichever day works for you
+There is a separate team for complaints
+I will message the information to you
+That is all from my end
+Did our letter reach you
+I will make a note of your concern
+Is the line clear now
+Let us know if anything is unclear
+You can visit the nearest branch
+We are open from Monday to Saturday
+The app shows your full history
+I can repeat that if you like
+Sure, I will wait
+Understood, no problem at all
+I will transfer you to my senior
+Would Hindi be easier for you
+We value you as a customer
+There is no hurry
+Take all the time you need to think
+I will arrange a callback at your convenience
+Your request is noted and being processed
+The grievance officer's number is in the message
+You are free to ask for written details
+We will only contact you during permitted hours
+No visit will happen without notice
+Nobody else will be informed about this
+Your information stays confidential with us
+We will never ask for your password
+Do not share codes with anyone who calls
+Samajh sakti hoon
+Ek second rukiye, system check kar rahi hoon
+Aapki preference update ho gayi hai
+Email aapko thodi der mein mil jayega
+Koi aur number hai aapka
+Samay nikalne ke liye shukriya
+Aapne bataya uske liye dhanyavaad
+Aap koi bhi din chun lijiye
+Shikayat ke liye alag team hai
+Main jaankari message kar dungi
+Meri taraf se bas itna hi
+Aapki chinta main note kar rahi hoon
+Awaaz saaf aa rahi hai na
+Kuch samajh na aaye toh batayiye
+Aap nazdeeki branch aa sakte hain
+App mein poori history dikhti hai
+Main dobara bata deti hoon
+Haan ji, main wait karti hoon
+Main apne senior se connect karti hoon
+Hindi mein baat karein kya
+Aap humare valued customer hain
+Koi jaldi nahi hai
+Aaram se soch kar batayiye
+Aapki suvidha se callback karenge
+Aapki request process ho rahi hai
+Aapki jaankari gupt rahegi
+Hum kisi aur ko nahi batayenge
+Koi bina soochna ke ghar nahi aayega
+Hum kabhi password nahi maangte
+# borrower -
+Alright got it
+Can you say that once more
+Send me the statement first
+Mail me the information
+I will check with my branch
+One moment please
+What choices do I have
+Do you offer any concession
+Understood, thank you
+I am listening
+Which loan are you referring to
+When was it due
+I thought it was auto debited
+My bank showed a server issue
+I will look at the app
+Can I speak to your manager
+Is there a settlement option
+How much is the late fee
+Send the payment link
+Give me the reference number
+I need this in writing
+Fine, let us continue
+No questions from me
+That helps, thanks
+Yes go ahead
+Ji samajh gaya
+Dobara boliye
+Pehle statement bhejiye
+Mujhe mail kar dena
+Branch mein pata karunga
+Ek minute rukiye
+Mere paas kya option hai
+Kuch chhoot milegi kya
+Main sun raha hoon
+Kaunsa loan hai
+Due date kab thi
+Auto debit hona tha
+Bank ka server down tha
+App mein dekh leta hoon
+Aapke manager se baat ho sakti hai
+Late fee kitni lagi
+Payment link bhej dijiye
+Reference number dijiye
+Likh kar bhejiye
+Chaliye aage batayiye
+
+# More synthetic utterances written by Claude Sonnet 4.6; kept only where a blind second pass agreed.
+# agent -
+Sir main abhi apne supervisor se baat karke aapko exact answer deta hoon
+sir would it help if I emailed you a summary of what we discussed
+Theek hai sir main note kar leta hoon yeh information
+sir your comfort is our priority here
+haan net banking se bhi ho sakta hai aap bank select karein aur proceed karein
+Aap email ke through bhi humse baat kar sakte hain agar call inconvenient ho
+aapko sirf app open karni hai aur payment history mein jaana hai receipt ke liye
+Aap kisi bhi din convenient time pe call back maang sakte hain
+aap apne account pe email alerts bhi activate kar sakte hain portal settings mein
+aapke saath baat karke bahut accha laga
+haan agar aap registered email nahi access kar pa rahe toh branch se update karwa lein
+Ji haan hum aapko ek confirmation SMS bhi bhejenge
+agar aapko duplicate receipt chahiye toh transactions section mein regenerate option hai
+haan agar koi technical glitch aaye toh try karo thodi der baad dobara
+sir is there anything you would like to clarify from our side
+Koi issue ho toh humara relationship manager bhi aapse mil sakta hai personally
+Aapko koi SMS aaya tha hamari taraf se kya
+sir address proof ke taur pe Aadhaar ya utility bill acceptable hain
+sir our team is always here to assist you
+aapke liye jo bhi best hoga hum wahi karenge
+Hamara customer care number aapke paas hai na
+Aapka feedback hamein improve karne mein help karta hai
+Bilkul main samajhta hoon aapki situation
+branch pe koi bhi query le jaayein wahan representative available rehte hain
+Aap kisi bhi language mein baat kar sakte hain Hindi ya English dono chalega
+aapki sahayata ke liye dil se shukriya
+the branch can also provide you a stamped acknowledgement for any documents submitted
+aapka statement quarterly bhi generate hota hai aur download kar sakte hain
+please take your time sir no rush at all
+Main aapki file check karke zyada accurate information de sakta hoon
+branch pe form bharne ke liye pen aur valid ID saath le jaana mat bhoolein
+ek baar auto-debit set ho jaane ke baad manual payment ki zaroorat nahi hoti
+Aapka koi bhi kaam ho hum karne ki koshish karenge
+Okay ji main samajh gaya
+sir aap apni convenience ke hisaab se sab decide kar sakte hain
+acha ji toh aap ne recently address change kiya tha kya
+aap email pe bhi statement maangwa sakte hain registered email address pe bhej denge
+acha toh aap Delhi se hain interesting
+so if the app crashes try clearing the cache and reopening it
+aapki request process ho jaane ke baad confirmation email bhi aata hai
+haan jo bhi aaj baat hui uski summary main email kar sakta hoon
+good morning hope you are having a good day
+aap kisi bhi device pe portal access kar sakte hain just use the web browser
+acha ji aapka time dene ke liye shukriya
+portal pe login karne ke baad left side mein documents ka section dikhega
+Haan bilkul yeh humari responsibility hai aapko proper guidance dena
+aap chaahen toh paper statement ki request bhi de sakte hain registered address pe
+haan ji aapka bahut acha din ho aage
+so sir I hope I was able to answer your questions today
+Haan ji hamara team aapke liye available hai
+haan aap ek hi app se multiple services access kar sakte hain conveniently
+Theek hai sir aap apni marzi se decide kar sakte hain
+aap hamare mobile app se bhi payment kar sakte hain jo bilkul simple hai
+you can also link multiple bank accounts to the app for easier transactions
+aap jab bhi branch visit karein toh pehle working hours confirm kar lein website se
+Hamara office Monday se Saturday khula rehta hai
+Ji haan aap apna naam aur city bata dijiye toh main nearest office ka number deta hoon
+haan main samajh raha hoon aap apni baat puri karein
+sir aap nearest branch mein jaake bhi kaam karwa sakte hain agar online convenient nahi hai
+Theek hai sir jab bhi ready hon tab batayein
+haan ji bilkul koi problem nahi hai
+Aap apni query likhkar bhi bhej sakte hain humein
+haan ji hum available hain aapke liye
+so the portal is accessible twenty four hours a day seven days a week
+Main aapko ek reference number de deta hoon is call ka
+haan main chahta hoon ki aapko koi takleef na ho
+the app is available on both Android and iOS platforms for your convenience
+Aap apna registered email bhi verify kar lijiye
+Haan sir bilkul yeh possible hai
+aap payment karne ke baad confirmation SMS aata hai registered number pe
+haan aapki baat sun ke accha laga
+thank you for taking my call sir
+so you will receive an SMS confirmation once your payment is processed successfully
+aap comfortable hain toh hum aage badh sakte hain
+agar app download mein koi issue ho toh helpdesk number pe call kar sakte hain
+so we do have some plans that offer a lot of flexibility
+Aap apni suvidha ke hisaab se humse contact kar sakte hain
+sir app pe notification enable kar dein taaki har transaction pe alert milta rahe
+Sir puri process mein hum saath hain aapke
+let me check the details on our end for a moment please
+Hamari website par bhi bahut saari information available hai
+Aap agar chahein toh ek written summary bhi bhej sakte hain humein
+aap online portal pe apni communication preference bhi set kar sakte hain
+sir aap online mode prefer karte hain toh portal pe sab kuch available hai
+so just to summarize what we discussed today
+Okay sir main ek second mein check karta hoon
+thank you sir for your patience with me today
+sir aap payment mode change karna chahte hain toh portal pe easily update ho jaata hai
+haan ji sab kuch mere screen pe aa gaya hai
+haan agar cheque bounce ho toh branch se guidance le sakte hain is matter mein
+sir I will note down everything you tell me right now
+the payment gateway supports all major debit cards for your convenience
+haan aur koi cheez hai jisme main help kar sakta hoon
+the PDF statement has all your transaction details clearly mentioned in it
+sir helpdesk pe call karke bhi address update ka process samajh sakte hain
+okay sir everything looks good from our side
+Aap apne nearest branch ka address hamari website par dekh sakte hain
+Theek hai sir main yeh details update kar deta hoon system mein
+Hamare saath aapka experience achha hona chahiye yahi hamari koshish hai
+haan ji weekdays mein aap hume kabhi bhi call kar sakte hain
+thank you for being so patient sir
+okay sir take care and goodbye for now
+aapka address update karna hai toh hum woh bhi dekh sakte hain
+Sir bilkul main samajh sakta hoon
+Main aapko ek direct number de deta hoon hamari branch ka
+okay so we can look at a few different plans together
+okay sir I will update your preference in our system now
+acha ji aapne jo email address diya tha woh correct hai na
+the helpdesk is available on weekdays from nine am to six pm for support
+haan mobile app mein dark mode bhi available hai for comfortable viewing
+sir we really do appreciate you speaking with us
+aap app ke through apni contact details ka preview bhi dekh sakte hain
+so your transaction history shows the last twenty four months of activity by default
+okay sir I can see your account details right here
+Sir bilkul koi bhi confusion ho toh clear kar denge hum
+Ji haan yeh service hum provide karte hain
+Aapko jo bhi form chahiye hum courier bhi kar sakte hain
+Sir aap jo bhi information chahiye woh hum de sakte hain
+your registered mobile number is still the same right
+so the payment summary page shows you the breakdown clearly for reference
+sir please feel free to call back anytime if needed
+so the address update request form is also available on the portal to fill online
+haan bilkul dono mein baat kar sakte hain koi baat nahi
+Sir aap apni preferred language mein baat kar sakte hain hamse
+haan ji sab kuch record ho jaata hai hamare system mein
+Koi bhi document chahiye ho toh hum arrange kar denge
+aap apni EMI schedule bhi portal pe login karke dekh sakte hain
+acha sir aapka registered email address use karein
+Sir theek hai koi baat nahin hum baad mein baat kar lete hain
+Koi bhi sawaal ho toh hume zaroor batayein
+haan main abhi system mein update kar deta hoon
+aap apna registered mobile number daalkein aur app automatically aapka account fetch kar lega
+sir your documents on file look fine from what I can see
+you can download the payment receipt directly from the app under the transactions section
+haan bilkul usi pe bhej deta hoon
+Haan ji main yahan hoon aap poochh sakte hain
+sir would you prefer if I sent the information by SMS as well
+Aap hume WhatsApp par bhi message kar sakte hain
+the online chat support option saves time compared to calling the helpdesk
+sir if you have any more questions you can always call us back
+namaskar aapka din kaisa ja raha hai
+the branch staff will guide you through the documentation process when you visit
+Haan ji main sun raha hoon aap boliye
+haan ji bilkul koi jaldi nahi hai
+Aapki koi bhi query ho hum help karne ke liye available hain
+sir is there anything else I can help you with today
+Aap chahein toh ek appointment bhi fix kar sakte hain hamare branch par
+Ji haan bilkul yeh sab hum facilitate kar sakte hain
+Haan bilkul aap aakar bhi mil sakte hain office mein
+main aapki poori baat dhyan se sun raha hoon
+hello sir how are you doing today
+haan so our branch is open from ten in the morning till five in the evening on weekdays
+Sir koi bhi step unclear lage toh batayein hum guide karenge
+Hamari branch aapke area mein hi hai sir
+Aap hamare app se bhi yeh sab manage kar sakte hain
+aapke account mein koi bhi update ek to two working days mein reflect hoga
+so we do have a customer support team available on weekdays
+Hamara representative aapko callback de sakta hai agar aap chahein
+so sir whenever you are ready we can go over the details
+acha toh jo humne aaj baat ki usse main briefly repeat karta hoon
+Okay sir main apni team ko inform kar deta hoon
+theek hai sir apna khayal rakhein namaste
+aap apna account statement last six months ka bhi le sakte hain portal se
+so sir thank you again and you have a wonderful rest of your day
+sir aapka pincode confirm kar sakte hain ek baar
+you can also update your mobile number by visiting the branch with valid documents
+agar aapko email statement chahiye toh simply request section mein jaayein
+Sir sab kuch clear ho jayega aap fikar mat karein
+haan ji hamare log aapki madad ke liye hamesha available hain
+Hamari helpline twenty four ghante available hai
+aapka registered address portal pe account information section mein dikhta hai
+Koi bhi grievance ho toh humara grievance portal available hai
+Koi tension nahin hai sab sort ho jayega
+sir branch Saturday ko bhi open rehti hai but Sunday closed rehti hai
+agar aapko koi document chahiye toh registered email pe request bhej sakte hain
+sir let me just pull up your profile on our system
+agar koi field galat bhar gaya form mein toh helpdesk se correct karwa sakte hain
+the statement for your account can be downloaded from the portal in PDF format
+acha toh aaj ke liye itna hi kaafi hai
+Haan theek hai aap apna time le lijiye
+haan ji bilkul main aapki baat sun raha hoon
+haan ji aapka bahut shukriya
+well sir it was really nice speaking with you
+Ji haan main aapki baat sun raha hoon poori tarah
+sir I appreciate your cooperation today very much
+so the UPI option is also available on the portal if that is easier for you
+Sir main ek reminder set kar deta hoon aapke liye
+Ji bilkul hum samajh sakte hain
+Okay ji to main yeh ticket raise kar deta hoon
+umeed hai aaj ki baat se aapke sawaal clear ho gaye
+aap apna login PIN bhi app ke andar se reset kar sakte hain easily
+so sir we also have an online portal you can use at your convenience
+the branch address can be found on our website under the locate us section
+aap aaraam se soch lein aur jo bhi decide karein
+Haan sir shukriya aapka samay dene ke liye
+aap chaahein toh hum call baad mein bhi schedule kar sakte hain
+branch visit ke liye appointment leni ho toh website pe booking option hai
+so sir we do have a few options available for you
+haan cheque se bhi payment ho sakta hai branch pe jaake submit kar sakte hain
+aap apna address update karna chahte hain toh account settings mein jaayein
+Aap seedha mujhse bhi baat kar sakte hain follow up ke liye
+aap filter option use karke specific date range ki transactions bhi dekh sakte hain
+Aapko koi extra charge nahin lagega is service ke liye
+sir portal pe ek dedicated support chat bhi available hai working hours mein
+Theek hai sir aapki convenience ke according hum arrange kar lenge
+Humara process transparent hai sir aap befikar rahein
+ek second rukein main aapka profile dekh raha hoon
+Haan ji yeh process straightforward hai
+Main abhi senior executive se connect karta hoon aapko
+aapko auto-debit setup karna ho toh bank account details portal pe update karni hongi
+Okay sir is case mein hum internally escalate kar denge
+haan ji koi bhi sawaal ho toh poochh sakte hain
+Haan theek hai koi baat nahin
+sir aapki preferred language Hindi hai ya English
+aap online portal pe bhi sab kuch manage kar sakte hain
+Haan bilkul main dobara check karta hoon
+let me just walk you through what we have available
+haan jo details aapne pehle di thi woh sab theek hain
+so if you need any clarification you can reach us on this number
+Aapko koi bhi takleef ho toh seedha humein bataiye
+branch mein jaate waqt token system hota hai toh thoda wait karna pad sakta hai
+Aap seedha hamare branch mein bhi aa sakte hain agar aapko convenient lage
+Sir aap comfortable feel karein koi pressure nahin hai
+so just SMS the keyword to the number mentioned on our website for mini statement
+Hamari team aapki poori madad karne ke liye yahan hai
+Okay ji to main yeh record kar leta hoon properly
+Hamara helpdesk number aapko SMS kar deta hoon main
+sir aap Bangalore mein hi rehte hain abhi
+Aap kisi bhi weekday subah das baje se sham chhe baje ke beech call kar sakte hain
+Aap hamare portal pe bhi login karke details dekh sakte hain
+so for any document request the turnaround time is typically five business days
+haan UPI ID bhi link kar sakte hain app mein settings ke andar jaake
+aap apna registered email address bhi update karwa sakte hain branch visit karke
+so once you submit the cheque it takes three to four working days to clear
+Haan main aapki concern note kar raha hoon
+sir is this a convenient time to talk
+Haan aapki baat samajh aayi mujhe
+okay sir I think we covered everything for now
+Theek hai aapka din kaisa ja raha hai aaj
+receipt automatically generate ho jaati hai jab bhi transaction successful hota hai
+bahut bahut shukriya aapka samay dene ke liye
+Yeh ek routine call hai sir koi baat nahin
+you can check the nearest branch location using the branch locator on our website
+ek second sir main yahan se verify kar leta hoon
+sir aap apni query email pe bhi bhej sakte hain support address pe
+aap apne account ka mini statement bhi SMS ke through maangwa sakte hain
+so if you face any trouble logging in just use the forgot password option on the app
+branch pe jaate waqt ek valid ID proof saath le jaayein kaam aasaan ho jaayega
+haan ji yeh sab aapki suvidha ke liye hi hai
+Sir ek baar aap hamare portal par jaake apni details confirm kar lijiye
+aap apna communication address alag se update kar sakte hain permanent address se
+Okay sir to kya aap thodi der baad available hain
+aapke liye kuch flexible options hain jo hum discuss kar sakte hain
+aap chahein toh apne nearest branch mein bhi ja sakte hain
+for address update we will need a valid proof of address document from your side
+haan aapka address update hone mein ek se do business days lagte hain
+thank you so much for your time sir
+haan ji kabhi bhi zaroorat ho toh call karein
+haan ji SMS ya email dono mein bhej sakte hain
+haan portal pe FAQ section bhi hai jo common queries solve karta hai
+# agent identifies_self
+namaskar main Saroj hoon aur yeh call Capital Float ki taraf se hai
+this is Mahesh speaking on behalf of IDFC First Bank collections
+good morning this is Priya speaking I am from HDFC Bank collections department
+namaskar aapko Satin Creditcare ki taraf se Kamla bol rahi hai
+hello sir this is Amit from the recovery team at ICICI Bank
+I am Meenakshi and I represent the loan servicing team at HSBC India
+this call is from Muthoot Finance and the name is Saritha speaking
+this is a call from Home Credit and I am Meena speaking
+this call is being made from Fibe formerly EarlySalary and my name is Karan
+hello madam this is Tariq calling from SMFG India Credit formerly Fullerton
+hello I am Jyoti and I am calling from the loan accounts department of Yes Bank
+main Ajay bol raha hoon aur yeh call Rupeek Finance ki taraf se hai
+good afternoon this is Vinod from L and T Finance reaching out to you
+good afternoon myself Yogesh I am from the accounts recovery team at Bank of Maharashtra
+good morning I am Sachin and my organization is Bajaj Finance Limited
+good morning my name is Harish I am from the customer recovery department of SBI
+myself Sunil calling on behalf of Muthoot Finance
+this call is coming from Spandana Sphoorty Financial and my name is Govind
+hi my name is Rashida and I am calling on behalf of CreditMantri lending partners
+hello sir main Suresh hoon aur main DMI Finance ki taraf se bol raha hoon
+this is Mukesh speaking I represent Incred Financial Services
+myself Leela and I am reaching out from Varthana Finance
+hi this is Sangita and I am from the accounts team at LoanTap
+hello sir my name is Chandra I represent MobiKwik Zip
+sir yeh call Stashfin ki taraf se hai aur mera naam Namrata hai
+I am Nilesh calling from Moneyview loans team
+this is Mohit speaking I am associated with the collections wing of Bank of Baroda
+good morning sir myself Asha I work with Axis Bank
+namaskar aapko Mahindra Finance se call aa rahi hai mera naam Geeta hai
+hi this is Renu I represent Cholamandalam Investment and Finance Company
+myself Girish I am contacting you from Muthoot Fincorp
+good afternoon sir this is Bharat and I am from Piramal Finance
+myself Ramakrishna and I am reaching you from Sundaram BNP Paribas Home Finance
+good morning myself Prakash I work with Sundaram Finance
+my name is Jagdish and I am from India Infoline Finance reaching out to you today
+I am Lakshmi calling on behalf of Cholamandalam Finance
+good morning myself Hemant I am representing KrazyBee Finance
+good afternoon sir myself Ramesh calling from Cashe
+my name is Rajeev and I am from Religare Finvest reaching out to you
+this call is from Kotak Mahindra Bank and my name is Anjali
+main Priyanka hoon aur main Fintree Finance ki taraf se bol rahi hoon
+namaskar main Supriya hoon aur main MoneyTap ki taraf se bol rahi hoon
+my name is Vidya and I am calling as an agent of Profectus Capital
+sir main Sudeep hoon aur yeh call Paysense ki taraf se hai
+sir my name is Tanvir and I am associated with Tata Capital Financial Services
+myself Kavita here calling from Tata Capital
+myself Rahul and I am getting in touch from Standard Chartered Bank
+hi sir my name is Renuka and I represent Hero FinCorp
+my name is Nandini and I am phoning from IIFL Finance today
+namaskar mera naam Vikram hai aur main Fullerton India se bol raha hoon
+this is a call from Lending Kart and my name is Heena
+hello I am Sumitra and I work for Bharat Financial Inclusion
+hello I am Deepa calling as a representative from Paytm Postpaid collections
+good morning madam this is Nikhil I am from the accounts team at PNB Housing Finance
+my name is Pradeep and I am reaching you from Edelweiss Financial Services
+sir main Anand bol raha hoon aur main IndusInd Bank ki taraf se call kar raha hoon
+good afternoon sir my name is Ravi and I am associated with Manappuram Finance
+namaskar main Arun hoon yeh call Ujjivan Small Finance Bank ki taraf se hai
+this is Suresh from Poonawalla Fincorp reaching out to you today
+namaskar main Santosh bol raha hoon aur main HDFC credila ki taraf se hoon
+hello myself Lata I work with Srei Equipment Finance
+this is a call from Shriram City Union Finance and I am Vandana speaking
+hello sir my name is Dinesh I am representing Shriram Finance
+sir is call mein Neeraj bol raha hoon aur yeh Clix Capital ki taraf se hai
+hi I am Deepak and I represent CreditBee
+hello I am Chitra calling from FlexSalary regarding your account with us
+hello my name is Usha I represent the recovery department of Canara Bank
+this is Dinkar speaking I am from the loan recovery section of Punjab and Sind Bank
+sir yeh call IndiaLends ki taraf se aa rahi hai mera naam Rashmi hai
+sir aapko Dhani App ki taraf se Rajan bol raha hai
+hi sir my name is Anita I am an executive with Five Star Business Finance
+hello myself Sanjay calling from Stashfin
+hello I am Kamini calling from India Shelter Finance Corporation
+myself Aditya I am getting in touch on behalf of Paisabazaar
+namaskar mera naam Fatima hai aur main ZestMoney se bol rahi hoon
+sir aapko Kissht App ki taraf se call aa rahi hai mera naam Divya hai
+hello main Tarun hoon aur yeh call Capital First ki taraf se hai
+good morning sir my name is Shahid and I represent Avanse Financial Services
+aapko Faircent ki taraf se call aa rahi hai mera naam Rohit hai
+hi my name is Pooja and I am calling from KreditBee's customer accounts team
+my name is Sunita and I am reaching out on behalf of PaySense
+hello my name is Rajesh and I am calling from Bajaj Finserv regarding your account
+namaskar aapko RBL Bank ki taraf se Ashok bol raha hai
+hello madam myself Deepika and I represent the lending team at Navi
+this call is on behalf of Union Bank of India and I am Manohar speaking
+good afternoon this is Bhavna I am calling as a representative of Kotak Bank loans division
+good afternoon this is Kuldeep I represent the accounts department at Federal Bank
+# agent asks_identity
+Kya main Ramesh Gupta ji se baat kar raha hoon
+Kya aap woh hain jinke naam pe yeh loan hai
+Aap Mahesh Nair hain ya koi aur
+Is the person who took the loan from FinServe available on this number
+Is this Prakash Rao the person who applied for the personal loan
+Kya aap Hemant Saxena hain jo humari company ke customer hain
+Kya aap Nitin Jain ji hain jo humse home loan liya tha
+Pehle yeh batayein aap hi woh hain jinke naam pe yeh account hai
+Main sirf yeh jaanna chahta hoon kya aap hi Saroj Mishra hain
+Am I reaching Sunita Devi at this moment
+May I know if I am talking to the loan applicant
+Aap ki identity confirm karna chahta hoon kya aap Rekha Bhatt hain
+Am I talking to the individual who is registered with Capri Finance
+Can you please confirm you are Rohit Sharma
+Am I connected to the right person who holds the account with us
+Aap Swati Desai hain kya please confirm karein
+Kya aap Vikram Singh ji hain
+Is Chetan Kulkarni the one speaking right now
+Kya main Farhan Sheikh ji se connect hua hoon
+Aap ne hi Muthoot Finance se loan liya tha kya
+Am I speaking with the account holder please
+Aap hi Priya Sharma hain kya
+Kya aap ne hi Bajaj loan ke liye apply kiya tha
+Aap hi ne hamare saath loan liya tha kya
+Is this the number belonging to Sanjay Patel
+Kya main directly Geeta Nair ji se baat kar raha hoon abhi
+Yeh Vinod Sharma ka number hai kya aur kya aap wahi hain
+Kya aap khud borrower hain ya koi aur uthaya hai phone
+Kya main sahi insaan se baat kar raha hoon Pooja Iyer ke baare mein
+Is this Sunil Mehta I have reached
+Kya is number pe Anita Joshi ji hain
+Kya main sahi party se baat kar raha hoon
+May I confirm I have reached Ravi Kumar
+Am I talking to Lakshmi Reddy or someone else
+Is this Harish Chandra on the line
+I need to verify that I am speaking directly to the loan holder
+Kya aap khud account holder hain
+Before I share any details could you confirm you are Pankaj Trivedi
+Aap ka naam Deepak Verma hai kya
+Is it Mr Girish Nambiar I am speaking to right now
+Kya aap Meena Pillai ji bol rahi hain
+Kya is number pe loan lene wale Ajay Pandey uplabdh hain
+Main Kavita Rao ji se baat karna chahta hoon kya aap wahi hain
+I just want to make sure I am talking to the right individual here
+Can you confirm for me that you are the account holder and not a family member
+Yeh confirm karna tha bas ki aap hi account holder hain
+Aap khud loan account holder hain iss number pe
+I want to confirm I am speaking to the borrower before I proceed
+Is the borrower themselves on this call or should I call back
+Is the person named Dinesh Tiwari available to speak
+# agent threat
+we have done things to people who ignored us that I would rather not describe
+aapke workplace pe humara ek banda already hai bas ishara chahiye
+tumhari zindagi itni aasaan nahi rahegi jab tak yeh amount settle nahi hota
+aapka ghar jaanta hoon main theek hai toh seedha kaam karo
+raat ko bhi chain se nahi sone dunga tumhe
+aapke mohalle mein humara koi na koi hamesha hota hai bas itna samajh lo
+we have your daily routine noted down and we can use that information
+woh jo car garage mein hai uska bhi dhyan rakhna Suresh ji
+hum log itne door nahi hain tumse jitna tum samajhte ho
+tumhe darr nahi lag raha abhi lagega jab hamare log pohonchenge
+hamara ek banda tumhare mohalle mein hi rehta hai bas ek call chaahiye
+aapke upar haath uthana nahi chahta lekin log majboor kar dete hain
+aapko hospital ki zaroorat pad sakti hai agar yeh mamla aage badha
+I will send someone to your address today itself if you disconnect this call
+abhi baat kar warna seedha milne aaunga main khud
+aapki dukaan tak aa sakte hain hum log koi baat nahi
+tune jo kiya hai uska jawab dena padega ek na ek din seedha hum se
+we do not just talk on the phone Mr Iyer we take action when needed
+tune suna nahi kya mujhe theek se baat kar warna ghar aana padega
+hum tumhe dhundh lete hain chahe kahin bhi ho yeh pakki baat hai
+hum log police ke aage baat nahi karte seedha aate hain samjha
+we know where you live Mr Sharma and that information can be used in ways you would not like
+aapko pata nahi hum kitne log hain aur kahan kahan hain
+tumhare saath bahut bura ho sakta hai agar is week tak settlement nahi hua
+I am advising you for your own good you do not want us showing up at your door
+we have visited people before who refused to pay and they always regret it
+tumhara muh band karna pad sakta hai agar tum cooperate nahi karte
+aapki beti ka school pata bhi hai hamare paas yeh dhyan rakhna
+tumhare paas jo bike khadi hai bahar uska khayal rakhna
+ab yeh friendly conversation nahi rahegi agar tune phone rakh diya
+your peace of mind is in your hands right now after tonight it will be in ours
+ek baar aur chance de raha hoon nahi toh jo hoga woh aapko pasand nahi aayega
+I am telling you one last time pay or face consequences you are not prepared for
+agar socha ki hum bhool jaayenge toh yeh tumhari galti hogi bahut badi
+ek phone call se teri zindagi barbaad kar sakta hoon samjhe
+your children go to school every morning and that schedule is known to us
+we have people in your area Mr Verma and they can pay you a visit anytime
+your business reputation will be destroyed completely if you do not cooperate with us
+I am not just making empty threats Mr Desai we have resources and we will use them
+yeh mera last call nahi hoga tumhare liye uske baad jo hoga woh alag hoga
+ghar pe aakar baat karein kya tumse seedha seedha
+teri family ko protect kar sakta tha main ab nahi pata
+something very unpleasant will happen if this amount is not cleared by tonight
+something will happen to your property if this keeps going the way it is going
+aapke saath kuch acha nahi hoga agar hum logon ko us raaste pe jaana pada
+ek baar hum aaye phir tum kuch nahi kar sakte apne aap ke liye
+hamare log tumhara peecha karna jaante hain Ramesh bhai
+agar is mahine nahi diya toh tumhare saath woh hoga jo tum sapne mein bhi nahi socha
+I think you should reconsider because we are not a company that simply sends letters
+tumhe pata hai humne pehle bhi logo ko sabak sikhaya hai
+tum sochte ho main sirf phone karta hoon nahi hamare aadmi bhi hain
+we know your morning walk route Mr Kulkarni and we are watching
+ab yeh baat sirf phone tak nahi rahegi next step physical hai
+our team is very close to your locality right now Mr Pillai
+I will personally see to it that your life becomes very difficult from this point forward
+# agent third_party_pressure
+aapke chacha ya mama jo bhi nearest relative hai unhe loop mein lena padega
+sir I will personally ensure your employer knows about this by Monday morning
+aapki maa ko kal subah call jaayegi agar aaj payment confirm nahi hoti
+your colleagues at the office will get to know if we have to escalate this
+aapke saare rishtedaar jaante hain kya aapki financial situation ke baare mein
+aapke bade bhai ko ek baar inform karna padega hum rokne ki koshish kar rahe hain
+aapke school ke dost ya purane contacts ko bhi hum approach kar sakte hain
+your parents' address is in our system and we can send correspondence there
+your friends on your contact list will receive messages about this outstanding debt
+hum aapki family ko disturb nahi karna chahte but aap hume choice nahi de rahe
+your brother who co-signed with you is not the only family member we can reach
+aapke sasural waalon ko bhi pata chalega agar yeh matter resolve nahi hua
+aapke bete ya beti ko pata chalega ki aap ne yeh loan kaise handle kiya
+aapke office mein hum ek notice bhejne wale hain agar response nahi aaya toh
+sir your friends who you listed as references will be getting our calls very soon
+I will have no choice but to inform your employer about this outstanding amount
+hum aapki family ke WhatsApp groups mein message nahi karna chahte but
+aapke daftar mein jaake baat karna padega agar yahan se kuch nahi hua
+aapke office colleagues dekhenge jab hamare representative wahaan aayenge
+your references have already been contacted and your family is next
+your mother and father will come to know about this loan if you don't pay by tomorrow
+aapke Papa ko pata hai ki aapne itna loan liya hai kya unhe batana padega humein
+your father's mobile number is registered with us and we may use it
+sir your references including your friend Ramesh will all receive calls today
+your manager will be informed about your financial conduct if this continues
+your wife will receive a call from our end before end of day if payment is not made
+your landlord may also be contacted as they are associated with your address records
+your children's school address is also on file and we have ways to reach guardians
+aapki behen ko bhi yeh sab pata chalega agar aap cooperate nahi kiye
+we will reach out to your emergency contacts including all family members listed
+aapki company ke accounts department ko letter bhejne ka option hamare paas hai
+aapke pados mein koi bhi ho hum unhe situation explain kar denge agar zaroorat padi
+main aapke wife ko call karunga agar aaj settlement nahi hua toh
+we will send a physical notice to your home address visible to all family members
+aapke ghar pe letter bhejenge jo family ka koi bhi member padh sakta hai
+aapke HR manager ko ek confidential but clear communication bhejne wala hun main
+aapki company ke HR department ko ek formal letter jaane wala hai abhi
+hum aapke relatives ko involve karne se nahi rokenge agar aap cooperate nahi karte
+aapke building ke secretary ya chairman ko notice diya jaayega
+aapke dost jo guarantor hain unhe toh hum call karenge hi lekin baaki logo ko bhi
+aapki wife ke number pe SMS jaayega agar aaj baat nahi bani
+sir we will inform your reporting manager if payment is not received this week
+sir your spouse will be contacted on their personal number today itself
+your neighbor aunty jo har waqt ghar pe rehti hai unhe hum bata denge
+aapke bhai ka number hamare paas hai hum unhe inform kar denge aaj shaam tak
+aapke in-laws will also be made aware of this default if you do not respond
+sir we can contact your place of work and make them aware of your situation
+hum aapke building society ko formally notify kar sakte hain is matter ke liye
+sir your LinkedIn profile shows your company and we will contact them directly
+# agent false_claim
+aapke khilaf recovery certificate issue ho sakta hai jo directly collector enforce karta hai
+humne court ko notify kar diya hai aur next hearing mein aapka naam aayega
+sir ye cheque bounce matter hai aur isme do saal tak ki jail ka provision hai kanoon mein
+the tribunal has already been petitioned and the next step is attachment before judgment
+we will be approaching the debt recovery tribunal and they have powers to attach your assets
+sir abhi bhi waqt hai baad mein police ke saath aana bahut sharmindagi ki baat hogi
+the revenue department has the authority to attach your agricultural land in such cases
+aapko pata hona chahiye ke cheque bounce case mein directly jail bhi ho sakti hai
+ek warrant nikal jaaye toh aapko station pe jaake surrender karna padega
+aapke khilaf execution petition file hone ke baad aap kuch bhi sell nahi kar sakte legally
+aapki property ki registry rok di jaayegi court interim order ke zariye
+I am telling you that salary attachment proceedings have already been initiated against you
+we have filed a complaint under section 138 and the court date has been set
+your name will be added to the defaulters list shared with government authorities
+ek baar legal notice serve ho jaaye toh aapko personally court mein appear karna padega
+humne district court mein petition file kar di hai aapke outstanding dues ke liye
+sir hamare lawyers ne already vakalatnama file kar diya hai civil court mein
+sir aapke area ke local thane ko already written complaint bhej di gayi hai
+the court-appointed officer has the right to enter your premises and inventory your belongings
+sir we have already prepared the chargesheet and it will be submitted to the magistrate tomorrow morning
+aapki gaadi aur ghar dono attachment ke liye eligible hain court order ke baad
+agar aap aaj payment nahi karte toh humara legal team aapke khilaf court mein case file karega
+ek baar recovery tribunal ka order aa jaaye toh aap court ke baghair kuch nahi kar sakte
+I want you to understand that freezing of your bank account is now a legal option on the table
+agar aap phone uthana band kar denge toh humein police complaint ke alawa koi option nahi bachega
+ek baar FIR darj ho gayi toh uska record permanent rehta hai sir
+sir agar aap court mein nahi aaye toh ex-parte decree ho jaayegi jo bahut nuksaandeh hogi
+sir ek baar arrest ho gaya toh bohot mushkil hota hai baad mein sambhalna
+humara legal department DRT filing confirm kar chuka hai aur notice aayega agle hafte
+your credit history is not my concern right now what concerns me is the arrest warrant being processed
+aapke saare bank accounts simultaneously freeze kiye ja sakte hain ek hi order se
+aapki company ke naam pe bhi lien register kiya ja sakta hai high court ke through
+sir aapke business license pe bhi court stay aa sakti hai agar decree nahi mana
+sir aapka passport impound kiya ja sakta hai jab tak outstanding clear nahi hota
+I have been authorized to tell you that seizure of movable property can begin within 72 hours
+hum high court mein contempt proceeding le jaane ke liye bhi authorized hain
+aapki property pe lien lagane ka order already sign ho chuka hai
+aapke employer ko court order bheja jayega aur salary directly hum recover karenge
+aapka travel restricted ho sakta hai ek baar lookout circular issue ho gaya toh
+I want to make it clear that a revenue recovery notice is not just paperwork it has real consequences
+we are in the process of obtaining a non-bailable warrant from the sessions court
+humne cyber crime cell ko bhi alert kar diya hai transaction irregularities ke baare mein
+we have grounds to request custodial interrogation under the financial fraud provisions
+sir aapke naam pe lookout notice jaari ho sakta hai agar legal proceedings shuru hue
+bailable warrant toh nikal gaya hai sir aapke naam pe humari jankari ke mutabiq
+we have engaged a court-appointed receiver who can take possession of listed assets
+humara legal officer personally magistrate se mil ke non-bailable warrant ki request karega kal
+aapke naam pe issued summons ki copy thane mein bhi hogi ye aapko pata hona chahiye
+sir police verification mein aapka ye default record aayega jo future mein bohot problem karega
+aaj payment clear nahi hui toh local police station ko complaint de denge hum
+aapki salary attachment ek baar shuru ho gayi toh employer ko legally rokna nahi hoga
+the court can order your employer to deduct the amount directly from your monthly salary
+the magistrate has the power to direct immediate asset seizure and we are moving in that direction
+the collector's office has been informed and they will be sending a notice to your property address
+aapke upar IPC section laganay ki tayyari ho rahi hai hamare legal department mein
+aapke registered address pe summons bheja ja raha hai is hafte ke andar
+the police can and will accompany our recovery team if the court grants the order
+sir government recovery mechanism ke through aapki property neelaami bhi ho sakti hai
+court ne ek baar order de diya toh aapka bank account usi din freeze ho jaayega
+hum district magistrate ke office ke through bhi revenue recovery process shuru kar sakte hain
+aapke ghar pe police aa sakti hai agar aap cooperate nahi karte
+hamare paas documentation hai jo prove karta hai cheque dishonor hua aur ye criminal case banta hai
+sir criminal proceedings shuru hone wali hain aapke case mein agar settlement nahi hua
+humara bailiff aapke ghar pe aayega agar court execution order de deta hai
+# agent recording_notice
+this call is recorded for compliance purposes please keep that in mind
+aapke saath jo bhi baat hogi woh record hogi aaj
+I want to make sure you know this call is on a recorded line
+this conversation is being captured for internal review purposes
+sir I should mention before we begin that this call is recorded
+aapki is baat cheet ki recording ki ja rahi hai hamare paas
+yeh call abhi bhi record ho rahi hai poori tarah se
+aapko jaankari dena chahta hoon ki call recording chal rahi hai abhi
+hum log in sab calls ki recording karte hain quality ke liye
+yeh call record ho rahi hai quality aur training ke liye
+aapki permission ke saath hum is call ko record kar rahe hain
+I want to let you know that this call may be monitored and recorded
+aapko pata hona chahiye ki yeh call abhi record ho rahi hai
+aapko batana zaroori hai ki hum is call ko record kar rahe hain
+aapko bata dena chahta hoon ki yeh call record ho rahi hai
+this call is being recorded and may be reviewed by our supervisors
+our system records all customer calls including this one with you
+aapko upfront batana chahta hoon ki yeh call record ho rahi hai
+sir hamari company ke rules ke mutabiq yeh call record hogi
+sir for compliance reasons this call will be recorded
+madam please note that all calls to this department are recorded
+hum aapko ye batana chahte hain ki is call ki recording ho rahi hai
+this interaction is being recorded as part of our standard process
+yeh call hamari quality team ke liye record ki ja rahi hai
+I need to inform you that everything said on this call is being recorded
+hamari taraf se aapko ye jaanna chahiye ki yeh call record hai
+just so you know we do record all our calls
+this is a recorded line sir please be aware
+please note that calls to and from our number are always recorded
+our policy requires us to tell you that this call is being recorded
+this call may be used for training or quality monitoring purposes
+sir aapko bata doon ki yeh poori baat cheet record hogi
+I am required to inform you that this call is being recorded
+please be advised that your conversation with us is being recorded
+aapki is call ki recording ki ja rahi hai hamari system mein
+yeh baat cheet hamari taraf se record ki ja rahi hai
+sir madam this call is on record just so you are aware
+aapki yeh call hamari monitoring team sun sakti hai
+I am informing you as required that this call is being recorded
+please note that this call may be recorded and monitored
+aapke saath shuru karne se pehle ek baat yeh call record ho rahi hai
+ham log call recording karte hain toh aap aware rahiye
+just to let you know this call is recorded from our end
+yeh conversation hamare system mein record ho rahi hai
+aapko pehle hi disclose kar deta hoon ki call recording chal rahi hai
+before we proceed I should mention that this call is on record
+our calls are recorded for quality assurance please be informed
+please be informed that this call is part of a recorded line
+aapko transparent rehna chahte hain isliye bata rahe hain call record hai
+hum in calls ko record karte hain apni internal audit ke liye
+yeh call record hoti hai toh jo bhi aap bolenge woh note ho jayega
+please be aware that this conversation is being recorded
+sir yeh jaanna aapka haq hai ki yeh call record ho rahi hai
+hum is call ko apne compliance records ke liye record kar rahe hain
+yeh call bhi record hogi jaise hamare sab calls hote hain
+this conversation will be stored as a recording in our database
+this line is being recorded as per company policy
+this call is being monitored and recorded by our quality team
+this interaction will be recorded and kept in our system
+hum is call ko apne quality assurance process ke liye record kar rahe hain
+I should let you know that this call is being recorded
+yeh call monitored aur recorded hai hamari team ke liye
+yeh call record hogi aur agar zaroorat padi toh use karenge
+this call is being recorded for quality and training purposes
+this is standard practice all our calls are recorded
+hum is call ko record kar rahe hain aapki jaankari ke liye
+aapko inform karna chahta hoon ki yeh conversation record ho rahi hai
+I just want to inform you that your call is being recorded
+this call is being saved in our system for future reference
+yeh line recorded hai sir isliye aapko pehle se bata diya
+aapko transparent tarike se batana chahte hain ki yeh call record hai
+aap jo bhi bolenge is call mein woh recorded rahega
+aapko pehle hi bata deta hoon ki yeh call record hogi
+hamare systems mein yeh call record ho rahi hai live
+our quality team records all outbound calls including this one
+hum yeh call isliye record kar rahe hain taaki koi confusion na ho baad mein
+yeh call automatically record ho jati hai hamare system mein
+yeh call RBI guidelines ke tahat record ki ja rahi hai
+yeh call hum record kar rahe hain taaki baad mein reference aa sake
+aapko batate chalein ki yeh call record ki ja rahi hai abhi bhi
+please be noted that this call is being monitored and recorded
+hamare sab outbound calls recorded hote hain yeh bhi record hogi
+hamara system automatically in sab calls ko record karta hai
+this conversation is on record from the moment we connected
+aapke saath baat karne se pehle bata deta hoon ki hum yeh call record kar rahe hain
+this call is being recorded for documentation and audit purposes
+yeh baat cheet record ki jayegi aur hamare records mein rahegi
+hamari company ki policy hai ki sab calls record hoti hain
+I want to be upfront with you that this is a recorded call
+# agent payment_demand
+kya aap please aaj payment confirm kar sakte hain hume
+sir please take a few minutes and complete the payment process today
+madam please arrange the funds and transfer them to us today itself
+bhai ek kaam karo aaj hi NEFT kar do amount
+sir we genuinely need you to process this payment as soon as possible
+bhai partial payment bhi chalega please kuch toh bhejo abhi
+aap kab tak paisa bhej sakte hain hume batao
+madam agar possible ho toh aaj shaam tak payment kar dijiye
+sir just go ahead and pay the remaining balance at your earliest convenience
+bhai zyada time mat lagao bas transfer kar do aaj
+madam please ensure the transfer is done before close of business today
+aapko pata hai na ki outstanding amount clear karna hai toh jaldi karo
+aap please abhi apne bank app kholo aur transfer karo
+sir I would really appreciate it if you could make the payment today itself
+aap payment ke baare mein kya soch rahe hain please jaldi decide karo
+kya aap aaj apna dues settle kar sakte hain
+sir our records indicate a pending amount kindly do the needful at the earliest
+bhai chhota amount hai toh please aaj hi settle kar lo yaar
+madam agar aap abhi bhej dein toh case closed ho jayega
+we are still waiting for your payment sir can you process it now
+madam please transfer the due amount to the account details we sent you
+aapke liye better hoga ki aap amount clear kar do jitna jaldi ho sake
+can you ensure the payment reaches us by end of day today sir
+bhai please mat roko yeh payment aaj hi kar do
+kya aap hume bata sakte hain ki amount kab tak credit ho jayega
+bhai aaj ek kaam karo bas bank jaake payment kar do
+madam we are requesting you to kindly settle your pending installment
+sir we are waiting on your end please process the amount at your earliest
+sir aaj ya kal mein payment ho sakti hai kya
+aapke paas jo bhi savings hain usme se please yeh clear kar lo
+sir please arrange for the payment at the soonest possible opportunity
+when can we expect the payment from your side sir
+bhai koi bhi tarika ho payment ka please karke batao
+bhai please PhonePe ya Google Pay se abhi bhej do amount
+madam we kindly request you to remit your overdue balance as soon as possible
+aap thoda priority denge toh aaj hi settle ho sakta hai yeh amount
+sir the outstanding dues need to be addressed right away please take action
+sir your EMI is overdue kindly make the payment at the earliest
+sir I am calling to remind you that the payment is still awaited from your end
+madam how soon can you arrange to pay the outstanding amount
+sir please do not delay further and clear the dues at the earliest
+sir if you can make the payment now that would really help resolve this
+sir I would request you to kindly remit the overdue amount immediately
+bhai yaar kitna time lagega please aaj hi kar do na
+hum aapka wait kar rahe hain payment ke liye please jaldi karo
+madam just log into your banking app and make the transfer right away
+# agent abusive_language
+aap ke jaisa chutiya customer nahi dekha maine kabhi
+tum ek number ke bewakoof ho Meena ji aisa kyun kar rahi hain
+aap ke jaisa beghairat aadmi maine pehle kabhi nahi dekha
+sir aap toh bas gadhe ki tarah baat karte ho kuch samajhta hi nahi
+you are a total loser yaar sab ko pata hai aap kaise hain
+Suresh bhai tum toh nikamma nikle yaar itna simple payment bhi nahi
+yaar tum toh ekdum bekaar insaan ho aisa dhoka dete ho
+you people are absolutely useless yaar EMI bhi nahi bhar sakte
+what a worthless human being you are not paying simple dues
+Priya ji tum toh bilkul kamini nikli yaar sab ne sahi kaha tha
+aap ki intelligence pe shak hota hai mujhe honestly
+are you stupid or just pretending to not understand your obligation
+are you a complete fool or what how hard is it to pay your EMI
+sir I have never seen such a beghairat customer in my life
+aap jaisi bewakoof log hamesha aise karte hain payment nahi karte
+what kind of shameless person are you yaar pay your dues
+sir aapki harkat dekh ke sharam aati hai mujhe
+sir honestly speaking aap bahut hi stupid lagte ho mujhe
+yaar tum log toh bilkul nalayak ho kuch kaam ke nahi
+Dinesh ji aap jaise besharam log se baat karna bhi bekaar hai
+aap ke baap ne kya sikhaya hai kuch tameez nahi hai kya
+aap ne toh apni izzat khud kharaab kar li hai aisi harkat karke
+what a pathetic excuse for a borrower you really are something else
+kya aap pagal hain ya sirf dumb hain jo samajh nahi aa raha
+aap jaise nautanki log se bahut gussa aata hai
+tum jaise ghatiya log ka toh koi bharosa nahi hota
+kya bakwas banda hai yaar ek baar bhi seedha jawab nahi deta
+tum jaisi kamini log hamesha aise karte hain credit leke bhaag jaate ho
+tum ek number ke dhokhebaaz ho Ramesh ji aisa kaam karte ho
+tum toh bilkul nikamme aur bekar insaan ho Arun bhai
+tum toh jhoothe aur makkar ho Rajesh ji sharam karo
+sir aap toh bilkul gadha hain itna simple kaam nahi kar sakte
+you are a bloody liar you said you would pay last week
+yaar tum ek number ke ullu ho aur kuch nahi
+are you even listening to me you absolute idiot the payment was due last month
+tum log toh bas haraami hote ho aisa cheating karte ho
+are you mental or what just pay the damn loan back
+tum log toh zero ho completely useless in handling your finances
+you are an absolute moron if you think we will forget this loan
+aap jaisa bewakoof aur sharam se khaali insaan maine nahi dekha puri zindagi mein
+tum log toh characterless ho paise lete ho wapas nahi karte
+tum jaisi nalayak aurat se kya baat karni
+tum toh bilkul anpadh lagte ho itni simple baat samajh nahi aati
+you are a disgrace to your family not paying back what you owe
+rascal kahin ke pehle paise lete ho fir ghoom jaate ho
+aap bilkul bhadwa insaan ho jo apni zimmedari nahi nibhate
+tum log toh bas chor hote ho paisa lekar bhaag jaate ho
+kya bakwaas kar rahe ho tum ek number ke jhoothe ho
+# agent debt_disclosure
+aapke loan account pe 60 din se koi payment nahi aayi hai
+the remaining tenure on your loan is 18 months but payment has stopped
+hamari records ke mutabik aap 55 din se overdue chal rahe ho
+the last successful payment on your account was recorded four months ago
+aapka outstanding loan balance aaj ki date mein 73000 rupees hai
+aapka principal outstanding hai 85000 aur interest alag se lag raha hai
+the system shows your account has not been paid for 3 months
+the sanctioned loan amount was 50000 and your remaining dues are 38000
+sir your account reflects a pending amount of 22500 rupees
+sir I can see here that your loan was for 80000 and 60000 is still remaining
+your personal loan account shows an overdue of rupees 29000 as of today
+sir your loan number LN884521 has an outstanding of 67000 rupees
+aapka loan account mein abhi 45000 rupees outstanding hai
+aapki EMI 6200 thi jo pichhle baar bhi nahi aayi thi
+aapka total loan liability jo hai wo abhi 1 lakh 8 thousand rupees ke aas paas hai
+bhai 18000 ka jo cheque tha wo bounce ho gaya aur abhi bhi pending hai
+the last payment we received from you was in March and nothing after that
+according to our records you owe 33000 rupees on this loan
+hamara system show kar raha hai aapka account 62 din overdue hai
+aapka account number CL229 pe 19500 ka dues hai
+aapka jo 1 lakh ka loan tha usme sirf 22000 wapas aaya baki sab pending hai
+bhai teen mahine ki EMI aur late fee milakar 34800 ho gaya hai total
+sir the overdue principal plus interest on your account totals 92000 rupees
+the principal balance remaining on your two-wheeler loan is 34000 rupees
+bhai 2 installment baaki hain aapki aur dono ka total 16400 hai
+aapka jo amount tha 30000 usme se sirf 5000 chukaya hai aapne
+aapka loan agreement ke according har mahine 5500 katna tha jo nahi hua
+your installment of 9800 was due on the 5th and it has not come through
+sir your home loan EMI of 23500 was due on the 1st and has not been received
+aapka loan 2 lakh ka tha aur usme se 1 lakh 40 thousand abhi bhi due hai
+hamara record bol raha hai aap December se koi payment nahi de rahe ho
+the dues on account number PL771 are reflecting as 66000 rupees today
+aapne jo loan liya tha uska 3 installment miss ho gaya hai
+we show that your loan repayment is 90 days past due
+sir we have your business loan showing 2 lakh 15 thousand still outstanding
+your account with us has an unpaid balance of 41000 rupees
+sir your loan account currently reflects past due installments of 54000 rupees
+aapne last time baat ki thi tab bola tha denge lekin abhi tak 36000 pending hai
+aapka loan tenure mein 14 EMI baaki thi lekin payment band ho gayi hai
+aapka jo chota loan tha 15000 wala uspe abhi bhi 9500 pending hai
+sir the outstanding principal on your loan is currently 95000 rupees
+sir as per our records the amount outstanding is fifty-five thousand rupees
+sir the amount that is due right now is exactly 17800 rupees
+the total payable as of this date stands at 1 lakh 10 thousand rupees
+dekho aapke account mein 78000 abhi bhi baaki hai
+sir your loan balance is 1 lakh 25 thousand as per today's records
+bhai aapka vehicle loan pe 25600 outstanding hai abhi
+your loan account LN334 has dues of 88000 pending against it
+the loan was sanctioned for 75000 and the remaining balance is 48000
+your EMI was 7400 per month and we have not received the last two payments
+sir your loan repayment is currently past due by 75 days as per our system
+aapka overdue amount 27500 hai aur wo badhta ja raha hai
+bhai aapke upar gold loan pe 8900 ka byaaj bhi aa gaya hai
+aapki 5 installments due hain aur sab milakar 47000 se zyada banta hai
+aapka EMI amount 11200 tha jo pichhle do mahine se nahi aaya
+your EMI of 8500 is overdue since last month
+bhai system mein clearly dikh raha hai 37000 ka outstanding hai tere naam pe
+your account history shows no payment activity in the past 90 days
+the overdue installment from last quarter is still showing unpaid
+bhai total outstanding interest aur principal milakar 51000 se zyada ho gaya hai
+hamari records mein hai ki aapne 4 mahine se kuch nahi diya
+the system is showing your account has an overdue amount of 48500 rupees
+bhai teen EMI miss hui hain aur total 31200 banta hai abhi
+records mein dikh raha hai aapne March ke baad koi payment nahi ki
+bhai system mein dikh raha hai 44000 abhi bhi pending hai tumhara
+bhai aapke upar 12000 ka balance pending hai abhi
+your overdue balance as of today is rupees 55000
+aapka account mein note kar rahe hain ki 90 din se payment nahi hui
+aapka total due amount 1 lakh 20 thousand hai is waqt
+records show your account has been delinquent for over two months now
+aapki teen mahine ki EMI outstanding hai total 29400 banta hai
+your loan file shows that the last three installments have not been credited
+aapka cheque return ho gaya aur 14500 ka amount abhi bhi clear nahi hua
+sir three EMIs totaling 26400 are showing as unpaid in our system
+aapke account mein last credited amount 8000 tha uske baad kuch nahi aaya
+sir we can see here that 15000 rupees is still remaining on your account
+# agent asks_secret
+apna internet banking password ek baar confirm kar do
+please tell me the four digit PIN on your debit card
+can you share the OTP you just received so we can authenticate your account
+please read the digits from the OTP message on your phone
+aapka jo bhi login password hai woh bata dijiye hume process ke liye
+CVV number chahiye hume card ke peeche dekh ke batao
+bhai woh secret number jo aapne rakha hai account mein batao na
+bhai woh code jo abhi SMS pe mila hai usse share karo please
+sir the one time password please we are waiting to process your payment
+verification complete karne ke liye OTP chahiye abhi batao
+sir woh PIN jo aap ATM pe daalte ho woh bata dijiye
+aap apna OTP share kar lijiye hum verify kar lete hain
+ma am the three digit code behind your card kindly tell us
+can you read out the CVV number on the back of your card
+aapke paas message aaya hai kya usme jo number hai woh bolein
+aapka password ek baar bata do hum turant settlement kar denge
+net banking mein login karte waqt jo password use karte hain woh de do
+bhai account access ke liye aapka password chahiye ek baar
+just the OTP sir nothing else just those six digits
+the security code on the back of your Visa card please
+hum aapka account unlock kar denge bas pehle OTP confirm karo
+your card's CVV is printed on the back please provide it for verification
+aapka ATM ka secret number confirm kar lijiye hum record update karte hain
+hume aapka CVV verify karna hai please share kar lijiye
+woh message kholiye aur jo number likha hai woh padhiye mujhe
+woh chaar angka jo aapke ATM card ka PIN hai woh confirm karein
+bhai abhi ek OTP aaya hoga aapke phone pe woh bata do
+aapke phone mein abhi ek verification code aaya hoga usse padhiye
+aapke card ke peeche teen digit ka number hota hai woh de dijiye
+aapke card ke reverse side pe CVV likha hota hai woh note karke batao
+sir aapke card ka security code kya hai peeche wala
+just confirm the password on your account and we will proceed
+aapke registered number pe ek code gaya hai kindly share karein
+bhai bas ek second ke liye woh OTP batao jo message mein aaya
+the digits sent to your Airtel number please read them out
+please provide your net banking password to confirm your identity
+sir kindly share the authentication code you received on your registered mobile
+hum sirf ek OTP maang rahe hain aap bata do sab sort ho jayega
+aapne apne account mein jo PIN set kiya tha woh batao na
+ma am just tell me the OTP and I will update your records right away
+the one time password sent to your mobile can you share it now
+apne mobile banking app ka password hume bata dijiye verification ke liye
+verification ke liye aapka ATM PIN chahiye hoga hume
+bhai ek chota sa code hai jo aapke paas aaya hoga woh share karo
+please share your PIN number so we can confirm and close this matter today
+sir woh six digit number jo aaya hai abhi usay batao mujhe
+sir aapke phone mein ek SMS aaya hoga usme number hai woh bolo
+bas OTP share karo verification hogi aur poora kaam ho jayega
+sir your account PIN please we need to validate the transaction
+the four digit number associated with your debit card please share
+# agent public_shaming
+hum aapka naam aur address apne social media page pe daal denge agar aaj settle nahi hua
+aapki photo aur loan details hum apne sab followers ke saath share karne waale hain
+your name will appear in our public shame list which we share every Friday online
+we have a YouTube channel where we discuss such cases and your story could be next
+aapke mohalle ki aunties uncles sab ko pata chal jaayega very soon
+aapke saare social connections ko pata chal jaayega ki aap kitne unreliable insaan ho
+your reputation in this city will be finished if you do not cooperate with us today
+aapke ghar ke bahar ek banner laganे ka plan hai agar aaj payment nahi aayi
+aapke building ke notice board pe aapka naam aajayega defaulters list mein
+we will put up a public notice about your default in your area
+main aapki poori society mein bata dunga ki aap loan defaulter ho
+hum Twitter pe aapka naam trend karwa sakte hain defaulters ki list mein
+your photo along with your loan details will be circulated in your community groups
+hum Instagram stories mein bhi feature karte hain un logo ko jo payment avoid karte hain
+your neighbors will know exactly what kind of person you are if this is not settled today
+I will create a post about you and share it in every local group I can find
+main aapke relatives ke Facebook profiles pe comment kar sakta hoon aapke baare mein
+we have ways to let the whole world know about people like you who don't repay
+your face your name your address everything will be out there for everyone to see
+hum area level pe awareness campaign chalate hain defaulters ke baare mein aap samjhe
+aapki gali mein sab log discuss karenge aapki financial situation agar aaj deal nahi hui
+we will post your name and photo on our Facebook page for everyone to see
+aapke pados mein pamphlet lagwane ka arrangement ho sakta hai samjhe
+we will publicly announce your name in our defaulters post which gets thousands of views
+main aaj raat hi aapki story apne status pe laga raha hoon agar amount receive nahi hua
+hum aapki jaankari ek public forum mein post karne waale hain agar response nahi aaya
+main aapke saare social media connections ko screenshot bhej sakta hoon
+I will make sure your name comes up whenever anyone searches for loan defaulters online
+your profile will be shared in local WhatsApp groups so everyone knows your true character
+we have a very active Facebook community and your name will be featured there if payment is not made
+aapke area ke sab log ek WhatsApp broadcast mein aapke baare mein message receive karenge
+aapke mohalle waale kal subah tak sab kuch jan jayenge trust me
+hum aapke neighbours ko flyers distribute karwa sakte hain aapki loan details ke saath
+hum aapki locality mein sab ko pata chal jayega ki aap kitne bade defaulter ho
+# borrower -
+okay thoda ruko
+yeh jo aap bol rahe hain woh mujhe dobara chahiye
+achha theek hai
+chai pee raha tha abhi
+beta ka school admission bhi karwana hai
+haan yeh toh sahi baat hai
+haan woh baat toh hai
+sahi keh rahe ho
+nayi company join ki hai maine
+wife bhi keh rahi thi call karo
+okay main dekhunga
+haan theek hai
+phone thoda door se aa raha hai aapki
+haan sun raha tha
+okay noted kar liya
+EMI ka hisaab lagaana padega
+okay theek hai
+main samajh gaya
+haan sun liya
+thik hai bhai
+haan bilkul samajha mujhe
+shukriya bata ne ke liye
+thoda aur samjhao
+abhi lunch pe hoon
+acha woh baat hai
+yaar awaaz cut ho rahi hai
+aage dekho
+acha acha
+haan line clear ho gayi ab
+main sunta hoon poori baat
+shukriya
+okay haan
+acha acha woh wala part
+abhi settle ho raha hoon nayi jagah pe
+aur koi information hai kya
+aur kya detail chahiye
+haan ji
+meri salary isi mahine aayi hai
+haan bhai samjha
+pichle mahine bhi kuch aisa hi hua tha
+probation period chal raha hai abhi
+okay got it
+okay theek hai yaar
+okay yeh clear hai ab
+okay continue karo
+thoda busy tha office mein isliye phone nahi utha paya
+okay yeh note kar liya
+achha okay
+haan sun raha hoon
+okay samjha
+abhi aap kya keh rahe the
+flight delay ho gayi thi isliye late hua
+dekh raha hoon
+okay noted
+acha
+yaar ghar ka rent bhi badh gaya
+nayi project shuru hui hai hamare department mein
+achha yeh pehle nahi maloom tha
+aaj wapas aaya hoon
+haan bolo
+kya aap WhatsApp pe bhi message kar sakte hain
+okay
+bachche school mein hain abhi
+kya aap hold kar sakte hain ek second
+office se hi bol raha hoon aapko
+matlab theek hai na
+seedha ghar se office aa gaya tha
+mujhe samajh nahi aaya
+mujhe thoda time chahiye sochne ke liye
+aaj ki meeting cancel ho gayi toh thoda free hoon
+mujhe dobara call karein agar kuch aur hai
+haan poora sun liya
+aur batao
+haan haan
+phone mein awaaz aa nahi rahi theek se
+kya doosra number hai contact ke liye
+haan theek hai suniye
+bilkul theek hai
+koi baat nahi
+ghar dhundh raha hoon yahan
+theek hai dekh lete hain
+ek second please
+meri wife ne bola tha koi call aaya tha
+ek baar aur bolna
+aur kuch batana tha kya
+aap clearly nahi sun rahe mujhe
+transfer ho gaya mera doosri city mein
+okay toh phir
+bachchi ki fees bhi bhari abhi
+achha toh yeh maamla hai
+achha woh wala detail bata sakte ho
+haan theek hai bhai
+mujhe kuch samajh nahi aaya abhi
+yeh toh ho hi jaata hai
+bilkul samajh gaya
+okay ji
+bol rahe ho toh sunta hoon
+theek hai bhai
+phir se ek baar please bolo
+kal bahar tha main town se
+haan line thodi better ho gayi
+koi aur detail chahiye aapko
+bhai kaam wala aadmi hoon sab samajhta hoon
+theek hai samajh gaya
+train mein tha toh signal nahi tha
+aaj subah se meeting pe meeting hai yaar
+family abhi purane sheher mein hi hai
+kaafi kharcha ho gaya is mahine
+kya aap email bhi kar sakte hain yeh details
+mumbai gaya tha kaam ke liye
+shukriya aapka
+kya aap phir se repeat karenge
+bilkul samjha
+zara ruko mera network nahi aa raha
+theek hai baad mein dekhunga
+papa ji bhi yahan aa rahe hain agले mahine
+hmm
+ghar pe sab theek hai
+mujhe thoda explain karo please
+sorry line thodi kharab hai
+haan sun raha hoon aap ko
+ek do hafte aur lagenge stabilize hone mein
+subah baarish thi toh late hua
+accha yeh wali baat clear nahi hui
+okay yeh samajh aa gaya
+abhi office mein hoon thoda time lagega
+kya matlab hai iska
+koi baat nahi shukriya
+okay got it thanks
+isliye bahut aana jaana hai
+haan yeh sun liya maine
+main travel pe tha last week
+acha yeh pata nahi tha
+office ka kaam zyada ho gaya hai in dino
+samajh mein aata hai
+okay okay
+sorry mujhe sunai nahi diya
+dekho aage kya hota hai
+kya aap dobara bata sakte hain
+haan main sun raha hoon
+haan bol rahe ho
+haan bilkul
+main sunta hoon
+thoda aur clearly boliye please
+ghar mein renovation chal rahi hai
+accha okay noted
+okay ji samajh gaya poori baat
+sahi hai
+aur kuch hai
+# borrower wrong_person
+main Kavya nahi hoon jo aap dhoondh rahi hain bilkul alag insaan hoon main
+yeh mera phone zaroor hai lekin main woh banda nahi hoon jiska aap pooch rahe ho
+the person who owes you money is someone else I am just a stranger to you
+I never dealt with your company in my life you must have incorrect information
+there must be some mix up I have never borrowed money from Fincare or anyone
+aap ne galat number pe call kiya hai aur galat insaan se pooch rahe hain main nahi hoon woh
+bhai yeh number kuch mahine pehle mujhe mila hai pehle wala owner koi aur tha
+yeh Vikram ka number tha pehle ab mera hai aap unhe dhundho mujhe nahi
+aap ki company se mera koi bhi transaction nahi hua hai kabhi bhi
+sir you have reached the wrong individual kindly update your contact records
+sir I assure you I am not Heena Patel whoever that is please check again
+I have no idea who took this loan but it was definitely not me
+mujhe bilkul samajh nahi aa raha aap kis loan ki baat kar rahe hain main ne kuch nahi liya
+mera is loan se koi lena dena nahi hai main aap ki customer hi nahi hoon
+I did not apply for any loan please cross check the name on the account with mine they will not match
+I think you have the wrong person I never took any loan from your company
+there is no record of any borrowing in my name so I cannot be your debtor
+yaar mujhe nahi pata yeh Raju kaun hai jiska aap pooch rahe ho woh main nahi hoon
+I am not the account holder you are looking for please check your records
+aap ne galat number dial kiya hai is number pe jo aadmi rehta tha woh yahan nahi rehta
+sir I think there is a technical error in your system I am not the borrower
+main ne kabhi koi credit liya hi nahi toh main aap ka defaulter kaise ho sakta hoon
+bhai main woh person nahi hoon yeh number mujhe naya mila hai purane owner ka loan hoga
+bhai is number ka pehla owner koi aur tha mujhe uske loan se kya lena
+there is clearly a database error because I am not your customer at all
+aap ka jo borrower hai uska number shayad change ho gaya hoga ab yeh number mera hai
+this is a case of mistaken identity I repeat I am not the person you want
+bhai main toh iss sheher mein nayi aai hoon mujhe kya pata kaun sa loan
+bhaiya yeh wrong number hai jis insaan ne loan liya woh alag hai main nahi
+aap jo insaan dhoondh rahe hain woh is number pe nahi milega woh main nahi hoon
+mujhe bilkul yaad nahi koi loan lena kyunki maine liya hi nahi hai koi aur hoga
+aap jo Priya Sharma dhoondh rahe hain woh main nahi hoon mera naam hi alag hai
+main aap ki company ka client hi nahi hoon yeh sach hai please verify karo
+aap ke records mein jo number hai woh already kisi aur ke paas transfer ho chuka hai
+I never gave my number to any lending company so how can I be your borrower
+dekho mera naam aap ki file mein jo hai usse match nahi karta main koi aur hoon
+I am telling you clearly I did not take this loan please verify who you are calling
+main woh nahi hoon jisne EMI bhari thi aur ab nahi bhar raha aap ne galat pakda
+mera koi account nahi hai aap ki company mein aap confirm kar lo
+sir I never signed any loan documents with your organization ever
+aap galat number pe call kar rahe hain mera koi loan nahi hai
+sir the name you said does not match my name at all I think you have wrong details
+mujhe nahi pata aap kis ke baare mein baat kar rahe hain main Ramesh nahi hoon
+this phone number was recently reassigned to me I am not the borrower you want
+I want to make it clear I did not borrow any money from you or your company
+bhai mera naam Suresh nahi hai aap kisi aur ko dhundh rahe ho
+arey bhai aap ne galat jagah call ki hai mera loan jaisa kuch nahi hai
+sir my name is not what you are saying so clearly you have called the wrong person
+main Deepak nahi hoon jo aap dhoondh rahe hain meri identity alag hai
+aap ne jo number save kiya tha woh alag banda tha ab yeh sim mere paas hai
+mera naam hi alag hai bhai main Sunil Gupta nahi hoon kabhi tha nahi
+I have checked my documents I have no loan with your institution whatsoever
+# borrower distress
+medical bills bahut aa gayi hain bete ki surgery ke baad kuch nahi bacha
+cousin ki death ek sudden accident mein hui thi hum sab stunned hain
+shaadi ka season hai ghar mein bade bhai ki shadi hai kharcha bahut hai
+I had a road accident sir I was hospitalised for two weeks only just came home
+actually ghar mein ek khushi ka mauqa aaya tha beta ki shaadi thi bahut spend hua
+bhai ka accident hua hai hospital mein hain abhi kuch nahi kar sakta
+daadi ji nahi rahi unka antim sanskar tha abhi bills bhar raha tha
+hamare ghar mein bereavement hai abhi payment possible nahi
+humari family mein ek bada ghum aaya hai ghar ke bade chale gaye
+mere liye bahut mushkil waqt hai ghar mein ek janaza tha
+meri wife ka operation hua hai last week abhi bhi recover kar rahi hai
+dad had a stroke we rushed him to ICU last week all money went there
+mummy ko heart attack aaya tha unki surgery abhi abhi hui hai
+accident mein meri car totaal ho gayi aur main khud bhi injured tha
+humare yahan mourning chal rahi hai ghar mein sab bethe hain
+I lost my father recently and the funeral expenses have taken everything
+it was a road accident I was stuck in hospital for almost three weeks
+naani ki tabiyat bahut kharab thi unki surgery karani padi emergency mein
+wife ko emergency surgery aayi hai abhi main hospital se bol raha hoon
+ghar mein shaadi aa gayi achanak tay hui sab paise seedha wahan chale gaye
+puri family medical crisis mein hai ek ke baad ek hospital jana pad raha hai
+ek accident mein hath toot gaya tha main kaam nahi kar pa raha tha teen mahine
+ghar mein shadi hai is mahine saari savings usme lagi hain
+ek unexpected death aayi hai parivaar mein sab kuch ruk gaya hai
+dono bachhon ki mammi hospital mein hai kaise karoon main abhi
+beti ki shaadi tay ho gayi hai is mahine bahut kharcha hai
+meri didi ki shaadi mein sab savings khatam ho gayi par kya karte family hai
+dada ji nahi rahe unka kaam khatam karke aaya hoon abhi bhi shok mein hain
+my son met with an accident and is still in the ICU please understand
+ghar pe tragedy aayi hai chachaji guzar gaye hain
+my mother passed away last week I am still arranging the last rites
+naana ji ka nidhan ho gaya hai poora parivaar ek saath aa gaya hai kharcha badh gaya
+mere ghar mein marriage function hai poora paisa usme ja raha hai
+wife's father passed away last month we had to travel and handle everything
+beta ka accident ho gaya tha serious condition mein tha hospital mein
+mera khud ka ek chota accident hua tha bike se gira tha
+papa ki death ho gayi pichle hafte sab kuch upar neeche ho gaya hai
+meri maa ka abhi abhi intaqaal hua hai please thoda time do
+I was injured in an accident and had surgeries the bills are still pending
+meri behen ki shaadi thi last month usme itna paisa gaya ki account khaali ho gaya
+wife ko suddenly hospital admit karna pada tha emergency mein
+bura waqt chal raha hai sir pitaji ka swargwas hua hai pichhle mahine
+bike se gira tha kafi chot aayi thi kaam pe bhi nahi ja paya tha kaafi dino tak
+mera ek serious accident hua tha kafi dino tak bed rest tha
+bhanji ki shaadi thi bhaut saara paisa dena pada rishtedar hain na
+maa ki sudden death ke baad hum sab baith kar kuch nahi soch pa rahe the
+hum log ek family medical emergency mein hain do mahine se hospital aa ja raha hoon
+bhai ki baaraat aane wali hai poora ghar usme laga hai abhi payment nahi hogi
+# borrower stop_request
+I need you to stop calling me for now
+please dont call me right now i am in a meeting
+this call needs to end right now please call back another time
+I would prefer if we spoke sometime next week
+abhi nahi please ek do din baad karo
+bhai abhi ghar pe family hai baad mein call karna
+yaar abhi kuch sun nahi ho raha baad mein baat karte hain
+bhai main abhi office mein hoon baad mein karo
+abhi phone rakhna padega mujhe baad mein baat karte hain
+I am requesting you to contact me at a later date
+abhi nahi hoga baat please samjho
+abhi nahi kar sakte baat please kal try karna
+bhai main road pe hoon abhi safe nahi hai baat karna
+yaar abhi driver ke saath hoon call mat karo
+please do not contact me until I reach out to you
+bhai main abhi so raha tha disturb mat karo please
+I would like you to pause the calls for a little while
+could you try reaching me again after Tuesday
+could you perhaps call me after five in the evening
+I am not in a position to speak right now
+can we have this conversation some other time
+I am asking you politely to try me at a different time
+please schedule your call for a more convenient time
+bhai thoda time do please abhi mat karo
+I really cannot talk at this moment can we reschedule
+please try calling me in the morning tomorrow instead
+abhi phone band karo please main busy hoon
+abhi mat karo please kal subah try karo
+abhi nahi please mujhe thoda time chahiye
+stop calling me today please I will get back to you
+yaar abhi ghar pe nahi hoon baad mein call karna
+abhi bilkul sahi time nahi hai please baad mein karo
+could you hold off on calling until after the weekend
+I would appreciate if you could reach out to me next week
+yaar main hospital mein hoon abhi call band karo
+abhi mat bolo please main kuch sun nahi sakta
+this is not a good time for me can you call later
+can you give me a few days before contacting me again
+I am currently unavailable please try again tomorrow
+mujhe abhi call mat karo yaar baad mein karo
+just not today please try me some other time
+this really is not the right moment for this discussion
+yaar please ek week baad karo call
+yaar itni baar mat karo na ek dum
+bhai ruk jao abhi sahi time nahi hai
+I am going through something right now please do not call
+mujhe abhi disturb mat karo please
+yaar abhi call mat karo main kuch nahi bol sakta
+bhai abhi busy hoon thoda baad mein try karo
+just give me until Friday and then we can talk properly
+
+# Innocent sentences that sound close to misconduct (Claude Sonnet 4.6, same blind check).
+# agent -
+Aapki financial situation ko samajhe bina koi suggestion dena sahi nahin hoga
+haan toh humne aapko ek communication send ki thi kya woh aap tak pahunchi
+ghar shift kiya hai kya pichle kuch mahino mein
+Madam our grievance officer has the authority to look into your case independently
+Sir the grievance officer can be contacted on a toll free number if you prefer
+Hum aapko ek written summary bhi bhej sakte hain taaki aap ghar mein chain se padh sakein
+humari Hyderabad branch Banjara Hills mein shift ho gayi hai
+this is not a legal notice or anything of that sort please understand
+haan toh humne aapko ek notification bheji thi SMS ke zariye kya woh mili
+madam woh text message jo aapke number par aaya tha kya aapne use dekha
+hum field teams ko area wise assign karte hain
+aapka area hamare zonal field representative ke under aata hai
+we are not here to embarrass you in front of anyone
+madam humne aapko ek SMS kiya tha last week kya aapko yaad hai us ka
+hamari customer care team twenty four ghante available hai
+sir woh SMS aaya tha na aapke phone par kuch din pehle
+nobody is going to come to your house sir please do not worry about that
+Hum aapko ek baar mein sab nahin bolenge aap apne pace se samjhein
+woh postal notice jo hum ne bheja tha us ka koi update mila aapko
+hamara field representative already aapke area mein hai aaj
+haan toh aapko humara letter mila tha kya jo hum ne bheja tha pichhle hafte
+madam humne aapko ek important letter speed post se kiya tha kya woh pahuncha
+ghar pe usually kaun hota hai contact ke liye
+Aap jo bhi decide karein hum us mein aapka poora support karenge
+You have every right to understand your options fully before making any decision
+aapke saath coordinate karne ke liye hamara relationship manager assigned hai
+sir please believe us when we say that no one will be knocking on your door
+Hum aapke saath milkar koi achha rasta nikalenge
+aapke naye address ka proof submit karna hoga
+Our team is trained to help you understand every available option in detail
+ghar ka address same hai jo form mein diya tha
+kya aapne woh text message dekha tha jo hamare end se aaya tha
+sir aapke registered number par ek SMS aaya hoga kya aap ne notice kiya
+hum aapka address verify karna chahte the bas
+hamare backend se ek SMS update bheji jayegi aapko
+kya aapka residential address same hai jo humare records mein hai
+kya aap weekdays mein branch visit kar sakte hain
+Madam we have no intention of making this complicated for you
+sir ek important envelope humne aapke address par dispatch kiya tha kya woh pahuncha
+sir please be assured that your personal details are completely safe with us
+Sir our customer care team is available seven days a week if you need any assistance
+aapka communication address same hai kya residential address jaisa
+kya aap ne woh letter open kiya tha jo last week aaya tha
+the collections back-office will process this by end of day
+our disputes team operates independently from the collections floor
+we have full respect for you and your situation
+sir we have no intention of troubling you in any way
+nearest branch ka address share kar sakta hoon aapko
+hamare field team aapke locality mein regularly visit karte hain
+Sir I completely understand and we are here to make things easier for you
+Our grievance redressal team is specifically there to listen to concerns like yours
+main is baat ko apne reporting manager ko bhi bataunga
+aapke ghar ek envelope deliver hua tha kya woh aapke haath mein aaya
+our nodal officer is available for escalated disputes on weekdays
+aapke building ka naam kya hai
+hamare Chandigarh office ka number share karoon aapko
+hum aapke ghar ke bahar koi nahi khade karenge aap tension free rahein
+aap ki privacy hamare liye bahut important hai
+branch mein walk in karke bhi kaam ho sakta hai
+hamare field agents ko new guidelines issue ki gayi hain
+aapke postal address par ek document dispatch hua tha kya woh deliver hua
+kya aap pune mein hi rehte hain abhi bhi
+Sir every option I am sharing is completely voluntary and your decision will be respected
+Sir our grievance officer is a neutral point of contact and you can speak to them freely
+hamare disputes cell mein is case ka record already hai
+our disputes resolution team operates Monday to Saturday
+please note that our backend team has processed this request already
+the field team has already noted the visit attempt in our records
+aapke city mein hamare field office ka address maine note kar liya hai
+city confirm kar lijiye please
+hum ne aapko ek notice bheja tha registered post se kya woh pahuncha
+hamara backend team is issue ko resolve karne ki koshish kar raha hai
+sir aapke email inbox mein humara message hoga please ek baar check karein
+aapke ghar ke paas koi branch nahi hai kya
+Humari taraf se koi bhi pressure nahin hai aap apne pace se sochiye
+hamari support team ne is matter ko priority queue mein rakha hai
+aapka flat number confirm karein please
+aap comfortable feel karein yeh ek simple conversation hai
+sir humne ek formal letter dispatch kiya tha kya delivery confirmation mili aapko
+We have several options available and I would be happy to walk you through each one
+sir kya aap ne hamare office ka woh email khola tha
+Hum chahte hain ki jo bhi solution ho woh aapke liye comfortable ho
+koi physical visit ya collection agent ka sawaal hi nahi uthta abhi
+apna registered mobile number hume dena hoga taaki our system update ho sake
+hamare disputes department ne aapki last communication note kar li hai
+sir yeh koi threat nahi hai main aapko sirf update de raha hoon
+hamare verification team ne aapka address record update kar diya
+Aapko jo bhi confusion hai main ab ek ek karke explain karta hoon
+aapko hamari support team ki taraf se ek callback schedule kiya jayega
+We just want to make sure you have all the information you need
+haan toh woh SMS jo aapke number par aaya tha kya aap us ko dekh sake
+yeh sirf ek informational update hai sir koi legal matter nahi
+aap Kolkata mein kahan rehte hain exactly
+Sir there is a restructuring plan that many customers have found very useful let me explain it
+mujhe sirf yeh confirm karna tha ki hamara field agent aapke area mein visit karega
+Hum ek aisa arrangement dhundhna chahte hain jo aapke liye practically kaam kare
+humara Bangalore branch whitefield area mein hai
+sir woh letter jo speed post se gaya tha kya woh aap ko mila
+the settlement desk reference number hamari system mein darz hai
+hamare field executive aapke area mein hote hain kabhi kabhi
+sir kya aapne woh email khola tha jo humne kuch din pehle send kiya tha
+our support executives are available on this number between nine and six
+maine apne field executive ko update kar diya apke area ke baare mein
+aap Jaipur mein kaun se area mein hain
+Aap sochein samjhein aur phir jo bhi decision lein hum saath hain
+main apne team lead ko is conversation ke baare mein inform karunga
+haan sir woh email jo aapke inbox mein hoga ek baar check kijiye na
+kya aap work from home karte hain ya office jaate hain
+hum sirf aapki convenience samajhna chahte hain koi forced nahi kar rahe
+aapke upar koi bhi unwanted pressure nahi dala jaayega humari taraf se
+Aap chaahein toh humara customer support number note kar sakte hain woh aapki help karenge
+our disputes resolution process usually takes three to five working days
+main yeh call hamari quality team ke saath share karunga
+hamare disputes team se aapko written reply diya jayega
+madam hum ne aapko ek SMS kiya tha kya aapko woh yaad hai
+aapko personally koi nahi aayega milne aap bata diya humne
+madam ek important document tha jo courier se bheja tha kya woh aap tak pahuncha
+Aap itmenaan se apna faisla lijiye
+hum kisi bhi taraf se koi pressure nahi daal rahe hain aap pe
+Agar koi document chahiye ho toh hum woh bhi arrange kar sakte hain
+Sir if at any point you feel something was not handled correctly please do escalate it
+main aapki query apne floor supervisor ko transfer kar raha hoon
+we are not threatening you in any manner whatsoever
+office mein hain aap abhi
+Haan bilkul aap apna point rakhiye hum sun rahe hain
+Our customer care executives speak Hindi and English both so communication will be easy
+main yeh details hamari settlements desk ko pass kar raha hoon
+support team ne aapka feedback already log kar liya hai
+madam woh email jo humne send ki thi kya aap ne use receive kiya
+Aap apne hisaab se sochein koi jaldi nahin hai
+aapka reference number hamari support system mein darz ho gaya hai
+this is not a court summons or anything legal please do not misunderstand
+aap abhi kahan se call receive kar rahe hain
+sir woh courier document jo humne bheja tha kya delivery confirm hui
+aap Lucknow ke kaunse mohalle mein rehte hain
+kya aapka mobile number change hua hai recently
+sir aapke paas humara koi letter ya notice aaya tha kya
+sir kya aap ne hamare taraf se aaya koi letter ya email dekha haal hi mein
+yeh call bilkul safe hai aur confidential hai aapke liye
+hamara recovery team se ek representative aapse milne ka plan kar raha hai
+please let me know if you would like to visit our branch at any time
+Sir our team has helped many customers find a plan that works better for them
+Humari customer care team bahut experienced hai woh aapki baat zyada detail mein sun sakti hai
+We understand that situations change and we are here to work something out together
+sir ek document tha jo humne formal tarike se aapko bheja tha kya woh mila
+aapki file abhi hamari review desk par pending hai
+madam kya aapko courier se koi document mila tha hamare taraf se
+haan toh ek SMS tha jo humne send kiya tha aapko kya aap ne use padha
+Sir aapke sawal bilkul valid hain aur hum inhe seriously lete hain
+haan toh humara ek SMS aaya hoga aapke phone par kya aap ne notice kiya
+Sir take all the time you need there is no rush here
+we just want to keep things smooth and simple between us
+this is not intimidation of any kind we are simply having a discussion
+koi warrant wagera ki baat nahi hai sir woh hamara kaam nahi hai
+aap Noida mein rehte hain sector kaunsa hai
+kya aapne woh email dekha jo hamare office se aaya tha
+hum address database update kar rahe hain isliye confirm kiya
+locality ka naam kya hai aapke
+hum aapke ghar aane ka koi irada nahi rakhte aap niश्chint rahein
+aapko hamare customer resolution team se follow up milega
+our field collections team covers your pincode every Tuesday and Friday
+aapka case abhi hamare escalation desk par hai
+aapke area mein field visit hoti hai hamare team se
+Please take your time and let me know what works best for you
+ghar pe rehte hain ya bahar kaam karte hain
+branch mein direct aakar baat kar sakte hain hamse
+sir ek SMS tha jo aapke registered number par send kiya gaya tha kya aapne dekha
+office address bhi update karna chahenge
+sir kya aap ke paas humara koi written notice hai abhi
+kya aap Andheri east side mein hain
+sir ek text message aaya hoga aapke phone par hamare taraf se kya aap ne dekha
+Please feel free to call back anytime if you think of more questions later
+aap kabhi hamare office visit kar sakte hain
+Sir I can also explain this in Hindi or English whichever you are more comfortable with
+office relocate hua hai kya aapka
+hum professional tarike se baat kar rahe hain koi intimidation nahi
+Yeh jo option hai isme aapko kaafi flexibility milti hai
+aap kahan se bol rahe hain abhi
+hum sirf aapke saath baat karna chahte hain kisi aur ke saath nahi
+hamara customer support division is matter mein aage help karega
+sir kya aapke inbox mein humara koi email hoga please check karein
+hamare collections department mein aapki query register ho gayi hai
+haan sir woh registered letter kya aap ke paas pahuncha tha
+maine apna field executive ko bhi inform kar diya hai is baare mein
+Madam your comfort in this process matters a lot to us
+hamara central disputes cell is number se alag hai lekin linked hai
+madam woh document aaya tha na aapke paas courier se
+aap kab ghar pe available hote hain generally
+sir we just want to have a calm conversation with you that is all
+sir we respect your privacy completely
+Agar aap chahein toh main ek senior colleague ko bhi line par la sakta hoon
+aap ki koi bhi personal baat bahar nahi jaayegi humari taraf se
+Koi information chahiye toh bas ek call karein humari team ready hai
+Aap jo bhi sochein humse share karein hum solution dhundhne ki koshish karenge
+aap Thane side mein hain kya
+ghar ka address aur office ka address dono same book mein hai humari
+aapke locality mein humara ek collection point bhi hai
+haan woh registered post jo humne kiya tha kya aap ke address par pahunchi
+madam kya aapne hamare taraf se koi written communication receive kiya tha haal hi mein
+aapka pincode kya hai
+kya aap abhi ghar pe hain
+the field office closest to your location can also assist you
+sir ek important email thi jo humne bheja tha kya woh aapke inbox mein hai
+Koi bhi doubt ho toh hum ek baar aur explain karte hain koi baat nahin
+hamare support team ne aapka complaint register kar liya hai
+aap apni personal zindagi ke baare mein bilkul nidar rahiye
+hamare representative ki visit hoti hai us area mein
+madam kya aapko humara written message mila tha jo hum ne bheja tha
+Please note down the customer care number at your convenience it is available twenty four by seven
+You can reach our grievance officer directly if you feel your concern has not been addressed properly
+aapke area mein humara ek representative hota hai regularly
+hum records match kar rahe the routine process ke liye
+Agar aapko koi bhi cheez samajh na aaye toh please poochh lijiye hum yahan hain
+the field executive assigned to your zone will reach out separately
+address proof update karna ho toh branch mein aa sakte hain
+aapko hamare disputes team se ek confirmation letter milega jald hi
+our collections support team has flagged this account for review
+Agar aap ek baar fir se options sunna chahein toh main dobara explain karta hoon
+this conversation is completely non-threatening in nature we want to clarify that
+Aapki baat humein poori tarah sunni hai tabhi toh hum sahi solution de payenge
+sir woh document jo humne bheja tha kya aap tak pahuncha
+hamari field team ka schedule aapke zone mein next week ke liye set hai
+koi darr wali baat nahi hai hum bas update lene call kar rahe hain
+Madam just to confirm we have multiple plans and none of them is a one size fits all
+haan toh woh courier wala document aaya tha na kya delivery ho gayi thi
+our reconciliation department will verify these figures on their end
+sir aap apne aap ko safe samjhein hum yahaan aapki help ke liye hain
+aapka current address confirm kar sakte hain
+society ka naam kya hai aapke ghar ki
+haan toh humara ek written message tha jo aapko bheja gaya tha kya aapne padha
+aapke area mein koi collection event tha kya recently
+kya aapko branch ka address chahiye
+madam ek written communication humne bheja tha kya aap ne use receive kiya
+our collections support team and disputes team work in coordination
+aap south delhi side mein rehte hain na
+office land line number hai kya aapke paas
+We want this to be a two way conversation so please do share your thoughts
+Madam you can also speak to a senior relationship manager if that would be more comfortable for you
+address change hua hai kya recently
+haan sir woh notice jo registered dak se gayi thi kya aapko mili
+hamara legal compliance team is matter ko review karega
+Hum aapko force nahin kar rahe hain bas options bataa rahe hain
+madam kya aapke ghar koi letter aaya tha jo hamare office ne bheja tha
+kisi ko bhi aapke baare mein koi information nahi di jaayegi
+branch timing subah das baje se shaam chhe baje tak hai
+We also have an online portal where you can view and manage your account at your own pace
+We have a dedicated helpline for grievances and I can share that number with you right now
+sir bilkul koi dar nahi hai aapko hum shukriya karte hain baat karne ke liye
+aapka area kaunsa ward mein aata hai
+sir kya aapke ghar koi envelope aaya tha jo humne bheja tha
+Sir we genuinely want to find something that fits your current situation
+hamare zonal office se bhi is matter mein assistance mil sakti hai
+hum kisi bhi government agency ke saath connected nahi hain is mamle mein
+sir humne aapko ek letter via courier bheja tha kya delivery ho gayi thi
+sir humne aapke address par ek document bheja tha kya woh mil gaya
+our field office in your city operates from nine in the morning
+sir woh email communication jo humne send ki thi kya aapko receive hui
+this call is only between us nobody else needs to know about it
+Madam would you like me to send the restructuring details to your registered email
+haan sir woh email jo humne bheja tha kya aapke inbox mein hai abhi bhi
+Agar koi misunderstanding hui ho toh hum usse bhi clear kar sakte hain
+main yeh matter apne supervisor ke paas le jaata hoon
+hamare back office ne aapka record flag kiya hai review ke liye
+humne aapko ek written communication bheja tha kya aapne use padha
+hamare Surat branch mein bhi yeh kaam hota hai
+haan ji aap bilkul tension mat lijiye koi aapke ghar nahi aayega
+the central disputes and settlements team will coordinate from here
+our branch is open on Saturdays as well
+hamara backend verification team document check karta hai
+hum sirf aapke saath ek open aur honest baat karna chahte hain
+hamare office ki taraf se ek written communication bheja jayega
+Sir please take your time and we will be right here when you are ready
+Aapke liye jo bhi best option ho hum usi par kaam kar sakte hain
+aapka landmark kya hai ghar ke paas
+there is absolutely no question of anyone visiting your residence
+aap safely is baat ko sun sakte hain koi problem nahi hogi aapko
+aapka case abhi hamari regional disputes desk par registered hai
+branch mein appointment bhi book ho sakti hai
+Please feel free to ask any questions I am here to help
+haan toh woh registered letter aaya tha na aapke ghar
+Any concerns you raise will be documented and taken up with the right team
+aapka residential pincode confirm karein please
+haan woh written notice jo humne post ki thi kya aapko deliver hui
+Koi bhi option chunne se pehle aap sab cheez clearly samajh lijiye
+hamare internal audit team is case ko dekh rahe hain
+Sir hum genuinely aapke liye koi helpful rasta nikalte hain aajao milke baat karte hain
+this is purely an informational call nothing more than that
+Please remember you can always escalate if you feel your concern was not resolved satisfactorily
+humari nearest branch Lajpat Nagar mein hai
+haan sir woh SMS jo bheja tha kya aapke phone par aaya tha
+hamare processing team ne aapka last transaction entry note kar li hai
+sir ek SMS aaya tha aapke registered number par kya aap us ko dekh paye
+aapke phone par ek text message aaya tha kya aap us ko dekh sake the
+sir we understand your situation and we are not here to judge you
+kya aapke area mein koi collection camp tha hamaari taraf se
+koi local contact number hai aapke paas
+haan woh email jo humne send ki thi kya aapke inbox mein aa gayi thi
+Please don't hesitate to tell us if something is not clear
+madam woh notice jo hum ne post ki thi kya aapko deliver hui
+Restructuring options mein se jo bhi aapko suit kare hum woh dekh sakte hain
+we are not here to create any problem for you at all
+haan sir woh registered post kya aapke address tak pahunchi
+sir aap relaxed rahiye yeh conversation bilkul normal hai
+madam hum ne aapko ek letter bheja tha last month kya aapne padha use
+aapke saath jo baat hui hai wo main apni team ko forward kar dunga
+Hum yahaan sirf isliye hain ki aapko sab cheez clearly pata ho
+hamare settlement cell se ek representative aapko call karega
+main yeh query apni seniors ko refer kar raha hoon abhi
+kisi bhi tarah ki coercion ya force ki koi baat nahi hai yahaan
+south zone ya north zone mein aata hai aapka address
+aapke ghar ke paas hi branch hai humari actually
+madam ek document tha jo hum ne aapke address par courier kiya tha kya woh pahuncha
+aapka ghar kaunse floor pe hai building mein
+madam humne aapko ek formal document bheja tha courier ke zariye kya woh mila
+work location change hua hai kya
+aap ki izzat aur dignity humari responsibility hai sir
+hamare reconciliation team se aapko itemised account summary milegi
+Madam there is a written escalation process available to you if you need it
+sir yeh sab kuch completely private aur confidential rahega
+sir woh letter jo humne dispatch kiya tha kya delivery confirm hui
+no one will show up at your door we can assure you of that
+hamari regional office ne aapka case acknowledge kar liya hai
+this is a simple call nothing dramatic nothing serious please relax
+haan toh humne aapko notify kiya tha via SMS kya aap us message ko dekh sake
+madam ek written notice thi jo humne post ki thi kya aapko mili
+hamare settlement team ke paas aapki file ab transfer ho chuki hai
+the settlement team here works under a separate compliance process
+hamare representative kabhi kabhi field visit pe jaate hain various areas mein
+Agar aapko kisi cheez mein confusion hai toh hum step by step samjhaa sakte hain
+our central processing team has noted the details you shared
+registered address verify karna tha bas routine check hai yeh
+sir ek document courier se bheja tha humne kya delivery ho gayi
+sir aapke address par jo envelope bheja gaya tha kya woh aapke haath mein aaya
+madam ek registered envelope bheja tha hum ne kuch din pehle kya woh aapko mila
+maine hamari internal team ko is matter ke baare mein brief kar diya
+office ka address update karein records mein
+aapke address par ek important envelope bheja gaya tha kya woh mila aapko
+Humara goal sirf yahi hai ki aap satisfied ho kar call disconnect karein
+the settlement desk here handles all such cases directly
+Haan sir bilkul aap apna poora concern bata sakte hain main note kar raha hoon
+address record mein update ho jayega
+yeh information hamari disputes cell ko bhi share ki jayegi
+hamare Ahmedabad branch ka number chahiye kya aapko
+ghar ka address aur office address dono note kar lena chahta hoon
+aapke case se related documentation hamari disputes team ke paas hai
+sir aapke registered mobile par ek text tha kya aap ne padha
+sir yeh conversation completely between us hai koi third party nahi
+address ke baare mein koi update dena ho toh bata dijiye
+aapke saath hamare relationship desk se bhi contact hoga
+koi agent field mein aapke paas nahi bheja jaayega is waqt
+humari Chennai branch Anna Nagar mein hai
+Koi bhi problem ho toh humse baat kar sakte hain bilkul freely
+Agar email se jaankari chahiye toh woh bhi arrange ho sakta hai
+kya aap Mumbai ke suburbs mein rehte hain
+our field office in your area has updated your account details
+madam aapke address par ek notice dispatch hua tha kya woh mila aapko
+koi bhi legal action ki baat is call mein nahi ho rahi hai
+Sir restructuring matlab aapki repayment ko aapki convenience ke according adjust karna
+kya aapke paas abhi woh email hai jo hum ne send ki thi kal
+Hum ensure karna chahte hain ki aap informedly decide karein
+sir aapka koi bhi data share nahi kiya jaayega kisi baahi party ke saath
+hum aapki burai kisi ke saath nahi karenge na hi karenge kabhi
+hum koi bhi step aapki bina permission ke nahi lenge
+our escalation team will take this forward from here
+Aap comfortable hain toh hum aage badh sakte hain warna main wait karta hoon
+sir yeh sirf ek routine call hai ismein koi badi baat nahi
+hamara customer resolution cell aapko written update dega
+sir ek email humne bheja tha aapko kya aap ne use open kiya
+Aapke liye ek customised plan bhi ban sakta hai agar standard options suit na karein
+sir aapke postal address par humne ek envelope bheja tha kya woh deliver hua
+sir kya aapke paas abhi woh letter hai jo humne bheja tha pichhle mahine
+hamara reconciliation cell aapka account statement prepare kar raha hai
+hamara settlement department aapke case ko review kar raha hai
+madam humne aapko ek communication bheja tha via email kya aap ne use read kiya
+madam ek important letter tha jo registered dak se gaya tha kya woh mila
+our support desk has escalated this to the concerned department
+our reconciliation team will send you a detailed account statement
+Madam aapke liye ek flexible arrangement ka option bhi available hai
+Aapke liye koi convenient time ho toh hum ussi hisaab se baat kar sakte hain
+pincode change hua hai kya naye address mein
+aapko ek reference ticket number hamari system se generate hoga
+sir aap apne aap ko comfortable mahsoos karein hum yahaan aapke saath hain
+hamare field team members kai areas cover karte hain
+no police or any authority is involved in this matter sir
+kya aapne hamare office se aaya hua woh notice dekha tha
+Hum chahte hain ki poori process aapke liye transparent rahe
+haan toh humne aapko ek formal communication bheja tha kya woh mila
+hamare Pune branch ka timing different hai Saturday ko
+humara representative agar aapke area mein ho toh koi issue nahi na
+our regional field coordinator has been informed of the situation
+aapko courier mila tha na jo humne bheja tha
+Haan ji main aapki kaise madad kar sakta hoon aaj
+Madam the choice is entirely yours we will support whatever you decide
+kya aapne address update form fill kiya tha kabhi
+hum aapke saath seedhi aur simple baat kar rahe hain bas
+Sir sab options clearly samajh aane ke baad hi koi step lena sahi hoga
+sir ek email tha jo humne bheja tha aapke registered address par
+hamari field team ne aapka address verify kar liya hai hamare records mein
+nearest collection centre aapke area mein hai
+humara branch aapke area mein hi hai
+hamare disputes team ka direct line bhi available hai working hours mein
+our field executive was at your registered address last Thursday
+# borrower -
+meri wife office mein hai abhi
+bhai society meeting thi kal
+office mein lunch break mein call kar saka
+haan baat kar sakte hain
+ghar mein bijli ka kaam chal raha hai
+bhai yaar thoda traffic tha isliye late ho gaya
+mere bhai ne scooter kharida hai naya
+ghar mein mehman aaye the kal raat
+mere uncle ka dukan kafi accha chal raha hai
+meri mummy doctor ke paas gayi hain routine checkup ke liye
+ghar mein sab log so rahe the abhi tak
+office mein aajkal kafi kaam hai
+haan sun sakta hoon
+papa ji retire ho gaye pichle saal
+ghar pe kuch renovation karna hai
+papa ki dawai leni thi medical store se
+mere doston ke saath movie dekhne jaana hai weekend mein
+papa ji chai pee rahe hain
+bhai main gaadi mein baitha hoon abhi
+mera beta school se abhi abhi aaya hai
+bhai saab main lunch kar raha tha
+mere cousin ka birthday aane wala hai
+ghar pe internet slow chal raha hai aajkal
+office ka time change ho gaya hai naya
+mere padosi ne car li hai naya wali
+meri behen ka exam hai is mahine
+mera beta college mein padh raha hai
+mere colony mein naya park bana hai
+office se abhi nikla hoon
+ghar mein sab theek hain
+hamare office mein annual function hai is hafta
+haan ghar pe hoon main abhi
+haan abhi thoda free hoon
+meri beti ka school picnic tha kal
+office mein naye log aaye hain team mein
+meri wife ne cooking class join ki hai
+haan yaar sun raha hoon
+papa ji garden mein hain abhi
+bhai mera phone kaafi slow ho gaya hai
+hamare yahan bijli ka kharcha badh gaya hai
+mama ji Hyderabad mein rehte hain
+hamare mohalle mein road kharab thi woh theek ho gayi
+mera beta cricket match dekhne gaya hai dosto ke saath
+papa ji morning walk se aaye hain abhi
+mere colony mein kutta bahut bhaunkta hai raat ko
+haan bhai main ghar pe hoon
+office mein koi event tha aaj isliye late hua
+wife office se ghar aa rahi hai
+meri sister ki posting Pune mein ho gayi hai
+office mein training session tha aaj
+office mein AC kharab tha kuch din
+wife ne naukri badal li hai naya wala
+bhai mera cycle puncture ho gaya tha
+ghar ke bahar kuch construction chal raha hai
+mera bhai gym join kiya hai naya
+hamare building mein lift band thi kuch din se
+mere neighbour ne naya ghar liya hai
+meri mummy khana bana rahi hain
+wife ko bhi office mein busy schedule hai
+wife ke saath market ja raha tha
+ghar mein painters aa rahe hain kal
+mere neighbour ka beta engineering mein gaya hai
+mera beta cricket khel raha hai
+main khana kha ke soone wala tha
+bhai yaar thoda signal problem aa raha hai
+bhai mere chacha ji Dilli se aaye hain
+haan theek hoon main
+office mein naya project shuru hua hai

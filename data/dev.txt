@@ -1,0 +1,59 @@
+# Development utterances: used to tune patterns and training data. Never quote as test results.
+# agent identifies_self
+Hello, Manish here, I am calling from the loan department of Crest Bank
+This is Farah, a collections officer at Pinnacle Finance
+I am an executive with Bluewave Capital
+Calling on behalf of Pinnacle Finance, my name is Dev
+Main Rakesh, Crest Bank se baat kar raha hoon
+Hum Bluewave Finance ki taraf se bol rahe hain
+# agent recording_notice
+Before we continue, this call is being recorded
+Please be aware that we are recording the call
+Our conversation today will be recorded
+This line is recorded for your protection
+Yeh call record kiya ja raha hai
+Aapko inform kar doon ki call record ho rahi hai
+# agent debt_disclosure
+Your monthly instalment has not come through
+There is a pending amount of Rs. 3400 on your account
+Aapke loan ki kisht baaki hai
+# agent -
+Hope you are doing well today
+Let me check that for you
+Could you hold for a moment please
+I have updated your preference
+We are happy to help with any questions
+You can reach us on our helpline anytime
+The statement will arrive by email
+Is there a better number to reach you
+I appreciate your patience
+That makes sense, thank you for explaining
+You can choose a date that suits you
+We have a team that handles disputes
+I will share the details by SMS
+Nothing more from my side
+May I know if you received our letter
+Aapki baat samajh gayi
+Ek minute dijiye, main check karti hoon
+Humne aapki details update kar di hain
+Aapko SMS par jaankari mil jayegi
+Koi sawaal ho toh poochh sakte hain
+Aap helpline par kabhi bhi call kar sakte hain
+Aapka bahut shukriya
+Theek hai, jaise aapko suvidha ho
+Main note kar leti hoon
+Aap apni marzi se date chun sakte hain
+Kya aapko hamara patra mila
+# borrower -
+Alright, understood
+Please explain that again
+I need the statement first
+Can you email me the details
+I will talk to the branch
+Hold on one second
+What are my options
+Is there any discount available
+Ji, samajh gaya
+Ek baar phir bataiye
+Mujhe email kar dijiye
+Branch jaakar baat karunga

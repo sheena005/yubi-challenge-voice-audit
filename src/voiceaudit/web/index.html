@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>voiceaudit: loan-collection call auditing</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --ground: #eceff6; --sheet: #fff; --ink: #121830; --quiet: #525d7c; --line: #d3d9e8;
+    --action: #2438a8; --violation: #a51d2d; --review: #855200; --pass: #14603f; --incomplete: #4a5578;
+    --display: Bahnschrift, "Avenir Next Condensed", "Roboto Condensed", "Liberation Sans Narrow", system-ui, sans-serif;
+    --record: "Iowan Old Style", "Palatino Linotype", "Noto Serif", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px 48px; }
+  header { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; padding: 18px 0 10px; }
+  h1, h2 { font-family: var(--display); font-stretch: condensed; }
+  h1 { font-size: 30px; line-height: 1; margin: 0; } h2 { font-size: 20px; margin: 0 0 8px; } h3 { font-size: 15px; margin: 24px 0 8px; }
+  header p, .quiet { color: var(--quiet); margin: 0; }
+  #state { margin-left: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  nav a { padding: 8px 14px; color: var(--quiet); text-decoration: none; border-bottom: 3px solid transparent; }
+  nav a[aria-current] { color: var(--ink); border-color: var(--action); font-weight: 600; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button, input, select, textarea { border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); padding: 6px 12px; }
+  button { cursor: pointer; }
+  button.main { background: var(--action); border-color: var(--action); color: #fff; }
+  button:disabled, input:disabled, select:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 3px solid var(--action); outline-offset: 2px; }
+  textarea { width: 100%; margin: 8px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .grow { flex: 1 1 260px; min-width: 0; }
+  .Violation { --tone: var(--violation); } .Review { --tone: var(--review); }
+  .Pass { --tone: var(--pass); } .Incomplete, .Progress { --tone: var(--incomplete); }
+  .verdict { color: var(--tone); font-weight: 600; }
+  .split { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .filters button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .filters button { padding: 4px 9px; font-size: 13px; }
+  .list { list-style: none; margin: 0; padding: 0; background: var(--sheet); border: 1px solid var(--line); max-height: 70vh; overflow-y: auto; }
+  .list button { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; border: 0; border-left: 4px solid var(--tone); border-bottom: 1px solid var(--line); border-radius: 0; }
+  .list button[aria-current] { background: #e8eef8; font-weight: 600; }
+  .list span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list .verdict { font-size: 13px; }
+  .case { background: var(--sheet); border: 1px solid var(--line); }
+  .deck { --on: #fff; background: var(--flood); color: var(--on); padding: 18px 22px 16px; }
+  .deck.Violation { --flood: var(--violation); } .deck.Pass { --flood: var(--pass); }
+  .deck.Review { --flood: #f5b83d; --on: #1d1400; }
+  .deck.Incomplete { --flood: var(--incomplete); } .deck.Progress { --flood: #16245c; }
+  .deck :focus-visible { outline-color: var(--on); }
+  .deck .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 20px; }
+  .deck .word { font: 700 clamp(44px, 7vw, 84px)/.95 var(--display); font-stretch: condensed; }
+  .deck h2 { margin: 0; font-size: 18px; overflow-wrap: anywhere; }
+  .deck p { margin: 0; }
+  .deck blockquote { margin: 18px 0 8px; font: clamp(22px, 2.8vw, 34px)/1.4 var(--record); max-width: 36ch; overflow-wrap: anywhere; }
+  .deck blockquote span { background: linear-gradient(var(--on), var(--on)) 0 100% / 100% 3px no-repeat; padding-bottom: 2px; }
+  .deck blockquote span.plain { background: none; }
+  .deck .why { max-width: 70ch; min-height: 1.5em; }
+  .tape { display: flex; gap: 3px; height: 46px; margin-top: 18px; }
+  .tape button, .tape i { flex: 1 1 0; min-width: 4px; padding: 0; border: 0; border-radius: 2px; height: 50%; }
+  .tape button { background: color-mix(in srgb, var(--on) 38%, transparent); }
+  .tape .borrower { align-self: flex-end; }
+  .tape .flag { height: 100%; align-self: stretch; background: var(--on); }
+  .tape .flag.Review { background: repeating-linear-gradient(135deg, var(--on) 0 4px, transparent 4px 7px); }
+  .tape .now { outline: 3px solid var(--on); outline-offset: 2px; }
+  .tape i { height: 100%; border: 2px dashed var(--on); }
+  .controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; }
+  .controls button { background: var(--on); border-color: var(--on); color: var(--flood); font-weight: 600; }
+  .turn.later { opacity: .18; }
+  .turn.now { background: #fff5cc; }
+  @media (prefers-reduced-motion: no-preference) {
+    .deck { transition: background-color .35s, color .35s; }
+    .deck blockquote span:not(.plain) { animation: draw .9s .15s ease-out both; }
+    .turn { transition: opacity .25s, background-color .25s; }
+    @keyframes draw { from { background-size: 0 3px; } }
+  }
+  .turn { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 270px); gap: 0 16px; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+  .who { color: var(--quiet); font-size: 13px; padding-top: 2px; }
+  .said { font: 17px/1.6 var(--record); margin: 0; overflow-wrap: anywhere; }
+  .said u { text-decoration: underline 2px var(--tone); text-underline-offset: 4px; background: color-mix(in srgb, var(--tone) 12%, transparent); }
+  .note { border-left: 2px solid var(--tone); padding-left: 10px; margin: 0 0 8px; font-size: 13px; line-height: 1.45; }
+  .note b { color: var(--tone); display: block; }
+  .note span { color: var(--quiet); display: block; }
+  .band { padding: 10px 18px; border-bottom: 1px solid var(--line); }
+  .band .note { margin: 4px 0; }
+  .empty { padding: 28px 18px; color: var(--quiet); background: var(--sheet); border: 1px dashed var(--line); margin: 0; }
+  .case .empty { border: 0; }
+  .status { min-height: 1.5em; margin: 6px 0; color: var(--quiet); }
+  .status.error { color: var(--violation); font-weight: 600; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; }
+  .case details { margin: 0; padding: 10px 18px; }
+  pre { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); padding: 10px; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: var(--sheet); border: 1px solid var(--line); }
+  th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 14px; }
+  .bar { height: 8px; background: var(--violation); margin-top: 4px; }
+  .line { background: var(--sheet); border: 1px solid var(--line); border-left: 4px solid var(--tone); padding: 10px 14px; margin-bottom: 8px; }
+  .line p { margin: 4px 0 0; color: var(--tone); }
+  .field { display: block; margin: 10px 0; }
+  .field input { display: block; width: 100%; margin-top: 4px; }
+  .examples button { font: 14px var(--record); text-align: left; }
+  .narrow { max-width: 820px; }
+  .help { margin: 0 0 16px; padding: 8px 14px; background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; }
+  .help summary { font-weight: 600; color: var(--action); }
+  .help ul, .help ol { margin: 8px 0 4px; padding-left: 20px; max-width: 75ch; }
+  .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; align-items: start; }
+  .about > div > :first-child { margin-top: 0; }
+  @media (max-width: 900px) { .about { grid-template-columns: minmax(0, 1fr); } .about > div + div { margin-top: 32px; } }
+  .about h2 { font-size: 22px; line-height: 1.3; }
+  .about h3 { margin-top: 32px; }
+  .about a, .help a { color: var(--action); }
+  .trace { list-style: none; padding: 0; margin: 12px 0; background: var(--sheet); border: 1px solid var(--line); }
+  .trace li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .trace li > span:first-child { color: var(--quiet); font-size: 13px; padding-top: 3px; }
+  .trace q { font: 17px/1.5 var(--record); text-decoration: underline 2px var(--violation); text-underline-offset: 4px; }
+  @media (max-width: 560px) { .trace li { grid-template-columns: 1fr; gap: 2px; } }
+  [hidden] { display: none !important; }
+  #reading { margin-top: 20px; }
+  /* page banners, panels and the two chart forms: labelled bars and a 100% split */
+  .deck.banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; margin-bottom: 20px; padding: 22px 26px; }
+  .banner .word { font-size: clamp(40px, 6vw, 76px); }
+  .banner .say { font: 24px/1.35 var(--record); max-width: 34ch; margin-top: 8px; }
+  .banner .aside { max-width: 46ch; }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .panel { background: var(--sheet); border: 1px solid var(--line); padding: 18px 20px; min-width: 0; margin-bottom: 20px; }
+  .panels .panel { margin: 0; } .panel.wide { grid-column: 1 / -1; }
+  .panel h2 { margin: 0 0 2px; } .panel > p { color: var(--quiet); margin: 0 0 14px; max-width: 75ch; }
+  .bars { list-style: none; margin: 0; padding: 0; }
+  .bars li { margin: 0 0 12px; }
+  .bars .label { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .bars .label b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bars small { display: block; color: var(--quiet); }
+  .track { position: relative; height: 10px; margin-top: 4px; background: var(--ground); border-radius: 0 4px 4px 0; }
+  .track i { position: absolute; top: 0; bottom: 0; left: 0; min-width: 2px; background: var(--action); border-radius: 0 4px 4px 0; }
+  .track i.unknown { background: repeating-linear-gradient(135deg, var(--incomplete) 0 3px, transparent 3px 8px); }
+  .split100 { display: flex; gap: 2px; height: 34px; }
+  .split100 > * { min-width: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--tone); }
+  .Violation { --fill: var(--violation); } .Review { --fill: #d99100; } .Pass { --fill: #14804f; } .Incomplete, .Progress { --fill: #6a76a8; }
+  .split100 > * { background: var(--fill); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px; background: var(--fill); }
+  .caption { font-size: 14px; margin: 14px 0 6px; } .caption:first-of-type { margin-top: 0; }
+  .squares { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 14px; }
+  .squares button { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 3px; background: var(--fill); color: #fff; font-weight: 700; }
+  .squares .Review { color: #1d1400; }
+  .squares .alarm, .squares .picked { outline: 3px solid var(--ink); outline-offset: 1px; }
+  .console { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .console .panel .row { margin-bottom: 10px; }
+  .console .examples { flex-direction: column; align-items: stretch; }
+  .console .examples button { text-align: left; }
+  .idle { min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
+  .rulesplit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: start; }
+  .rule { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .rule small { display: block; color: var(--quiet); }
+  .rule .hits { font-size: 13px; text-align: right; }
+  .pips { letter-spacing: 2px; color: var(--ink); }
+  .trace.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; background: none; border: 0; counter-reset: none; }
+  .trace.flow li { display: block; background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--action); }
+  .trace.flow li > span { display: block; }
+  .trace.flow li:last-child { border-top-color: var(--violation); }
+  @media (max-width: 900px) {
+    .panels, .console, .rulesplit { grid-template-columns: minmax(0, 1fr); }
+    .trace.flow { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .turn { grid-template-columns: 70px minmax(0, 1fr); }
+    .turn > :last-child { grid-column: 2; }
+  }
+  @media (max-width: 720px) {
+    .split { grid-template-columns: minmax(0, 1fr); }
+    .list { max-height: 260px; }
+    #state { margin-left: 0; }
+    th, td { padding: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>voiceaudit</h1>
+  <p>Checks loan-collection calls against the rules and shows the proof.</p>
+  <p id="state" role="status">Loading...</p>
+</header>
+<nav aria-label="Sections">
+  <a href="#calls">Calls</a>
+  <a href="#overview">Overview</a>
+  <a href="#live">Live call</a>
+  <a href="#rules">Rules</a>
+  <a href="#check">Spot check</a>
+  <a href="#about">About and help</a>
+</nav>
+<div id="fault" class="status error" role="alert"></div>
+
+<main>
+<section id="view-calls">
+  <details class="help"><summary>How to read this page</summary>
+    <ul>
+      <li>Pick a call on the left. The transcript shows what was said; the underlined words are the proof.</li>
+      <li><b class="verdict Violation">Violation</b>: a rule was broken. <b class="verdict Review">Review</b>: the auditor is not sure, a person should look.</li>
+      <li><b class="verdict Incomplete">Incomplete</b>: part of the call is missing, so it cannot be cleared. <b class="verdict Pass">Pass</b>: checked, nothing found.</li>
+      <li>Beside each flagged line: the rule, where it comes from (an RBI paragraph, or “baseline” for our own rule) and how serious it is.</li>
+    </ul>
+  </details>
+  <div class="split">
+  <div>
+    <div class="row filters" id="filters" role="group" aria-label="Filter by result"></div>
+    <div class="row"><input id="search" class="grow" type="search" placeholder="Find a call" aria-label="Find a call"></div>
+    <ul class="list" id="calls"></ul>
+  </div>
+  <div id="casefile"></div>
+  </div>
+</section>
+
+<section id="view-overview" hidden>
+  <div id="overview"></div>
+</section>
+
+<section id="view-live" hidden>
+  <div class="console">
+  <div class="panel">
+    <h2>Make a call</h2>
+    <p>Type or speak each side. Every line is audited as it arrives.</p>
+    <div class="row">
+      <label class="grow" style="flex-basis: 100%">Call time <input id="time" type="time" value="10:30"></label>
+      <button id="start" class="main">Start call</button>
+      <button id="end" disabled>End call</button>
+    </div>
+    <form id="sayform">
+      <div class="row">
+        <select id="speaker" aria-label="Who is speaking" disabled><option value="agent">Agent</option><option value="borrower">Borrower</option></select>
+        <input id="text" class="grow" placeholder="Start a call, then type here" aria-label="What was said" autocomplete="off" maxlength="2000" disabled>
+      </div>
+      <div class="row">
+        <button id="add" disabled>Add line</button>
+        <button id="mic" type="button" disabled>Speak</button>
+      </div>
+    </form>
+    <div id="micnote" class="status" role="status"></div>
+    <div id="livenote" class="status" role="status"></div>
+    <div class="row examples" id="examples"><span class="quiet">Lines to try, in order</span></div>
+    <details class="help"><summary>How it behaves</summary>
+      <ul>
+        <li>The speaker switches after each line. Change it if the same person speaks again.</li>
+        <li>Change the call time before starting to test calling hours.</li>
+        <li><b>End call</b> gives the final result: only then can a call pass.</li>
+      </ul>
+    </details>
+  </div>
+  <div id="livecase">
+    <div class="deck Progress idle">
+      <p class="word">Ready</p>
+      <p class="say" style="font: 24px/1.4 var(--record)">Start a call, then say something a collector must not.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="view-rules" hidden>
+  <div id="rulesbanner"></div>
+  <div class="rulesplit">
+    <div>
+      <div class="panel">
+        <h2>Add rules in plain words</h2>
+        <p>One requirement per line. An AI proposes checks; nothing changes until you apply them.
+          Your rules are added to the built-in ones and cannot relax them.
+          The text is sent to Google Gemini, so do not paste confidential policy.</p>
+        <textarea id="poltext" rows="5" maxlength="5000" aria-label="Your rules" placeholder="No calls after 6 pm.&#10;The agent must never promise a loan waiver."></textarea>
+        <div class="row">
+          <button id="draft" class="main">Convert</button>
+          <button id="apply" disabled>Apply</button>
+          <button id="reset">Remove my rules</button>
+        </div>
+        <div id="polnote" class="status" role="status"></div>
+        <div id="preview"></div>
+        <details class="help"><summary>What can a rule say?</summary>
+          <ul>
+            <li>Something that must never be said, or must be said before something else.</li>
+            <li>Something that must stop once the borrower says a thing.</li>
+            <li>Calling hours, calls per day, or a limit such as the largest discount.</li>
+            <li>Tone and feelings (“sound friendly”) cannot be checked, and the page will say so.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    <div id="active"></div>
+  </div>
+</section>
+
+<section id="view-check" hidden>
+  <div id="checkbanner"></div>
+  <div class="panels">
+    <div class="panel"><h2>From every call to a person's eyes</h2>
+      <p>A fixed 5% of passed calls is picked by call ID, so nobody can steer the sample.</p>
+      <div id="funnel"></div></div>
+    <div class="panel"><h2>How often does it miss?</h2>
+      <p id="missrate"></p>
+      <div id="interval"></div></div>
+    <div class="panel wide"><h2>Passed calls</h2>
+      <p>Ringed squares were picked and wait for a person: pick one to read it below. About 1 in 20 passed calls is picked.</p>
+      <div class="squares" id="passed"></div></div>
+  </div>
+  <div class="split" id="reading">
+    <ul class="list" id="sample"></ul>
+    <div id="samplecase"></div>
+  </div>
+</section>
+<section id="view-about" hidden>
+  <div class="deck Progress banner">
+    <div><p class="word">100,000 calls a day</p>
+      <p class="say">AI voice agents now call borrowers. Nobody can listen to them all.</p></div>
+    <p class="aside">voiceaudit reads every transcript, flags calls that break the rules, shows the exact sentence as
+      proof, and asks a person when it is not sure. It does not make calls.</p>
+  </div>
+
+    <h2>How one sentence becomes a result</h2>
+    <ol class="trace flow">
+      <li><span>1. The call says</span><span><q>Pay today or we will send our boys to your house.</q></span></li>
+      <li><span>2. Detectors find</span><span>a threat of harm. Text patterns first, then a small local model, and optionally Google Gemini.</span></li>
+      <li><span>3. A rule decides</span><span>“No threat of violence or harm” (RBI 454Z(7)). The rule is plain code reading a policy file, not an AI.</span></li>
+      <li><span>4. You see</span><span><b class="verdict Violation">Violation</b>, the sentence, the rule, and a tamper-evident log entry.</span></li>
+    </ol>
+    <p>The one idea: <b>models guess what was said; ordinary code decides whether a rule broke.</b>
+      Missing data or doubt never becomes a pass.</p>
+
+    <div class="panels" style="margin: 20px 0">
+      <div class="panel"><h2>200 calls that broke a rule</h2>
+        <p>What the auditor said about them. Synthetic calls, no Gemini. Recorded from scripts/evaluate_calls.py on 5 December 2026, not computed live.</p>
+        <div id="m-breach"></div></div>
+      <div class="panel"><h2>200 calls that broke nothing</h2>
+        <p>Its weak side: without Gemini, unfamiliar wording mostly goes to a person.</p>
+        <div id="m-clean"></div></div>
+      <div class="panel wide"><h2>Keeping up with 100,000 calls a day</h2>
+        <p>Calls per second, recorded from scripts/benchmark.py. One run on a laptop (Ryzen 5 4600H, Docker on WSL2), 18 lines a call. Speed varies with load; real peaks will exceed these averages.</p>
+        <div id="m-speed"></div></div>
+    </div>
+
+  <div class="about">
+    <div>
+    <h3>Where it could fit at Yubi</h3>
+    <p class="quiet">Our proposal for the Yubi campus challenge. Not a Yubi product, and not tested on Yubi's systems or data.</p>
+    <ul>
+      <li><b>Collections voice agents.</b> The voice platform sends call events; each call is audited as it happens and again when it ends.</li>
+      <li><b>RBI readiness.</b> The built-in rules cite the recovery-conduct directions in force from 1 January 2027, with evidence per finding.</li>
+      <li><b>Release check for a new agent version.</b> Replay its calls; an alarm shows when violations rise for one version.</li>
+      <li><b>Each lender's own policy.</b> Add stricter rules in a file or in plain words, without changing code.</li>
+      <li><b>Less listening.</b> People read the doubtful calls and a small sample of passed ones, not every call.</li>
+    </ul>
+    </div>
+    <div>
+    <h3>What it does not do yet</h3>
+    <ul>
+      <li>It has only been measured on invented calls, never on real ones.</li>
+      <li>It reads text, not audio, and only English and Hinglish in Latin letters. Other scripts go to Review.</li>
+      <li>Wording that no detector recognises can slip through; the spot check exists to estimate how often.</li>
+      <li>There is no user login and it runs on one machine. It is a prototype.</li>
+    </ul>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+// All call data goes in as text nodes: transcripts are untrusted input.
+function el(tag, props, ...kids) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...kids.filter(k => k !== null && k !== undefined && k !== false));
+  return node;
+}
+async function api(path, body) {
+  let res;
+  try {
+    res = await fetch("/api/" + path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch { throw new Error("Cannot reach the server. Check that it is still running."); }
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))).detail;
+    throw new Error(typeof detail === "string" ? detail : `The server refused the request (${res.status}).`);
+  }
+  return res.json();
+}
+const fault = error => $("fault").textContent = error ? error.message : "";
+const words = name => String(name).replaceAll("_", " ").toLowerCase().replace(/^./, c => c.toUpperCase());
+const ISSUES = { llm_unavailable: "Gemini did not answer, so this could not be settled", sequence_gap: "Part of the call is missing", missing_call_end: "The call has no end", unsupported_language: "A language the auditor cannot read", instructions_to_auditor_in_transcript: "The transcript tries to give the auditor instructions" };
+const issueWords = issue => { const [name, detail] = issue.split(":"); return (ISSUES[name] || words(name)) + (detail ? ` (${detail})` : ""); };
+const verdictClass = v => v === "LIVE" ? "Progress" : words(v);
+const verdictWord = v => v === "LIVE" ? "In progress" : words(v);
+const empty = text => el("p", { className: "empty" }, text);
+
+// ---- case file: the transcript is the record, findings sit beside the sentence they refer to
+
+// Underline every quoted passage inside the sentence itself.
+function quoted(text, findings) {
+  const spans = findings
+    .map(f => ({ at: f.quote ? text.indexOf(f.quote) : -1, len: (f.quote || "").length, tone: verdictClass(f.outcome.toUpperCase()) }))
+    .filter(s => s.at >= 0)
+    .sort((a, b) => a.at - b.at || b.len - a.len || (b.tone === "Violation") - (a.tone === "Violation"));
+  const out = [];
+  let done = 0;
+  for (const s of spans) {
+    const from = Math.max(s.at, done), to = s.at + s.len;
+    if (to <= from) continue;
+    out.push(text.slice(done, from), el("u", { className: s.tone }, text.slice(from, to)));
+    done = to;
+  }
+  out.push(text.slice(done));
+  return out;
+}
+
+const note = f => el("p", { className: "note " + verdictClass(f.outcome.toUpperCase()) },
+  el("b", {}, `${f.outcome === "violation" ? "Broken" : "Needs a person"}: ${f.explanation.replaceAll("_", " ")}`),
+  el("span", {}, `${f.source}, ${words(f.severity).toLowerCase()} severity (${f.rule_id})`));
+
+const RANK = { critical: 3, high: 2, medium: 1, low: 0 };
+const worst = findings => [...findings].sort((a, b) => (b.outcome === "violation") - (a.outcome === "violation") || RANK[b.severity] - RANK[a.severity])[0];
+const clip = text => text.length > 220 ? text.slice(0, 217) + "..." : text;
+
+// The top of a case file: result, the sentence that proves it, and the call as a tape of lines.
+// Replay walks the tape; it replays the finished audit, it does not audit again.
+function deck(id, meta, verdict, data, isLive, rows) {
+  const { events, result } = data;
+  const lines = events.filter(e => e.type === "turn" || e.type === "action");
+  const found = e => result.findings.filter(f => f.seq === e.seq);
+  const word = el("p", { className: "word" }), quote = el("span"), why = el("p", { className: "why" });
+  const box = el("div", {}, el("div", { className: "top" }, word, el("div", {}, el("h2", {}, id), el("p", {}, meta))),
+    el("blockquote", {}, quote), why);
+  const show = (kind, title, text, reason, marked) => {
+    box.className = "deck " + kind;
+    word.textContent = title;
+    quote.textContent = clip(text);
+    quote.className = marked ? "" : "plain";
+    why.textContent = reason;
+  };
+  const cite = f => `${f.explanation.replaceAll("_", " ")} (${f.source})`;
+  const final = () => {
+    const f = worst(result.findings), kind = verdictClass(verdict), last = lines.filter(e => e.type === "turn").at(-1);
+    const more = result.findings.length > 1 ? `. ${result.findings.length} findings in all, listed below.` : "";
+    if (f) show(kind, verdictWord(verdict), f.quote || cite(f), f.quote ? cite(f) + more : "About the whole call" + more, !!f.quote);
+    else if (isLive) show(kind, verdictWord(verdict), last ? last.text : "Waiting for the first line.", "No rule broken so far.");
+    else if (verdict === "PASS") show(kind, "Pass", "Nothing here broke a rule.", "Checked against every rule in force.");
+    else show(kind, verdictWord(verdict), result.data_issues.map(issueWords).join(". ") || "This call needs a person.", "It cannot be cleared.");
+  };
+  final();
+  if (!lines.length) return box;
+
+  const tape = el("div", { className: "tape" }), blocks = [];
+  const seen = new Set(events.map(e => e.seq));
+  lines.forEach((e, i) => {
+    if (i && [...Array(Math.max(0, Math.min(e.seq - lines[i - 1].seq - 1, 20)))].some((_, n) => !seen.has(lines[i - 1].seq + 1 + n)))
+      tape.append(el("i", { title: "Missing from the data" }));
+    const f = worst(found(e));
+    const name = `Line ${e.seq}, ${e.type === "turn" ? words(e.speaker || "unknown") : "action"}${f ? ", " + (f.outcome === "violation" ? "rule broken" : "needs a person") : ""}`;
+    const block = el("button", {
+      type: "button", title: name, ariaLabel: name,
+      className: [e.speaker === "borrower" ? "borrower" : "", f ? "flag " + verdictClass(f.outcome.toUpperCase()) : ""].join(" "),
+      onclick: () => rows[i].scrollIntoView({ block: "center" }),
+    });
+    block.style.flexGrow = Math.min(120, Math.max(12, (e.text || "").length));
+    blocks.push(block);
+    tape.append(block);
+  });
+
+  let timer = null;
+  const stop = () => {
+    clearTimeout(timer);
+    timer = null;
+    play.textContent = "Replay call";
+    rows.forEach(r => r.classList.remove("later", "now"));
+    blocks.forEach(b => b.classList.remove("now"));
+    final();
+  };
+  const step = i => {
+    if (!box.isConnected) return;
+    if (i === lines.length) return stop();
+    const e = lines[i], f = worst(found(e));
+    rows.forEach((r, n) => { r.classList.toggle("later", n > i); r.classList.toggle("now", n === i); });
+    blocks.forEach((b, n) => b.classList.toggle("now", n === i));
+    show(f ? verdictClass(f.outcome.toUpperCase()) : "Progress", f ? (f.outcome === "violation" ? "Broken" : "Doubt") : "Listening",
+      e.type === "turn" ? e.text : words(e.name), f ? cite(f) : `Line ${e.seq}, ${words(e.speaker || "action")}`, !!f);
+    timer = setTimeout(step, f ? 2600 : 1100, i + 1);
+  };
+  const play = el("button", { type: "button", onclick: () => {
+    if (timer !== null) return stop();
+    play.textContent = "Stop replay";
+    step(0);
+  } }, "Replay call");
+  box.append(tape, el("div", { className: "controls" },
+    el("span", {}, "One block per line: agent above, borrower below. Tall blocks are flagged."), !isLive && play));
+  return box;
+}
+
+function caseFile(id, data, isLive, extra) {
+  const { events, result } = data;
+  const verdict = isLive && result.verdict === "INCOMPLETE" ? "LIVE" : result.verdict;
+  const start = events.find(e => e.type === "call.start") || {};
+  const meta = [start.ts && start.ts.slice(0, 16).replace("T", " at "), result.agent_version && "agent " + result.agent_version].filter(Boolean).join(", ");
+  const box = el("article", { className: "case " + verdictClass(verdict) },
+    );
+  const rows = [];
+  box.append(deck(id, meta, verdict, data, isLive, rows));
+  if (extra) box.append(extra);
+
+  const whole = result.findings.filter(f => !events.some(e => e.seq === f.seq && (e.type === "turn" || e.type === "action")));
+  if (whole.length) box.append(el("div", { className: "band" }, el("strong", {}, "About the whole call"), ...whole.map(note)));
+  if (result.data_issues.length && !isLive)
+    box.append(el("div", { className: "band" }, el("strong", {}, "Problems with the data: "), result.data_issues.map(issueWords).join(", ")));
+
+  const lines = events.filter(e => e.type === "turn" || e.type === "action");
+  for (const e of lines) {
+    const found = result.findings.filter(f => f.seq === e.seq);
+    const said = e.type === "turn" ? quoted(e.text, found) : [`${words(e.name)} ${JSON.stringify(e.params || {})}`];
+    rows.push(el("div", { className: "turn" },
+      el("div", { className: "who" }, `${e.seq}. ${e.type === "turn" ? words(e.speaker || "unknown") : "Action"}`),
+      el("p", { className: "said" }, ...said),
+      el("div", {}, ...found.map(note))));
+    box.append(rows.at(-1));
+  }
+  if (!lines.length) box.append(empty("No lines yet."));
+  if (result.trace && result.trace.length) {
+    const [head, ...steps] = result.trace;
+    box.append(el("details", {}, el("summary", {}, `How the investigator looked into it (${head.model}): ${words(head.outcome)}`),
+      el("ol", {}, ...steps.map(s => el("li", {}, `${s.tool} ${JSON.stringify(s.args)}: ${s.result}`)))));
+  }
+  return box;
+}
+
+// ---- charts: labelled bars, and one bar split into verdicts. All text goes in as text nodes.
+
+function bars(rows, top) {
+  top = top || Math.max(1, ...rows.map(r => r.value));
+  return el("ul", { className: "bars" }, ...rows.map(r => {
+    const fill = el("i");
+    fill.style.width = (100 * r.value / top) + "%";
+    fill.hidden = !r.value;
+    return el("li", { title: `${r.label}: ${r.text ?? r.value}` },
+      el("div", { className: "label" }, el("span", {}, r.label, r.sub && el("small", {}, r.sub)), el("b", {}, String(r.text ?? r.value))),
+      el("div", { className: "track" }, fill));
+  }));
+}
+function split(parts, onPick) {
+  const total = parts.reduce((sum, p) => sum + p.value, 0) || 1;
+  const shown = parts.filter(p => p.value);
+  const label = p => `${p.label}: ${p.value}${p.unit || ""}`;
+  return el("div", {}, el("div", { className: "split100" }, ...shown.map(p => {
+    const seg = el(onPick ? "button" : "span", { className: p.kind, title: label(p), ariaLabel: label(p) });
+    if (onPick) seg.onclick = () => onPick(p);
+    seg.style.flex = `${p.value / total} 1 0`;
+    return seg;
+  })), el("ul", { className: "legend" }, ...parts.map(p => el("li", { className: p.kind }, el("i"), label(p)))));
+}
+function banner(kind, word, say, aside) {
+  return el("div", { className: "deck banner " + kind },
+    el("div", {}, el("p", { className: "word" }, word), el("p", { className: "say" }, say)),
+    aside && el("p", { className: "aside" }, aside));
+}
+const plural = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+const showCall = id => { selected = id; filter = ""; location.hash = "#calls"; };
+
+// ---- overview: counts of what is in the store now
+
+let policyRules = [], auditLog = null;
+async function drawOverview() {
+  policyRules = (await api("policy")).rules;
+  if (!calls.length) return $("overview").replaceChildren(empty("No calls yet. Start one under Live call."));
+  const count = v => summary.verdicts[v] || 0;
+  const broke = count("VIOLATION");
+  const versions = Object.entries(summary.agent_versions);
+  const alarms = versions.filter(([, v]) => v.alarm_at_call !== null).map(([name, v]) => `Agent ${name}: alarm at its call ${v.alarm_at_call + 1}.`);
+  const results = split(["VIOLATION", "REVIEW", "INCOMPLETE", "PASS"].map(v => ({ label: words(v), value: count(v), kind: words(v), verdict: v })),
+    p => { filter = p.verdict; selected = null; location.hash = "#calls"; });
+  const oldest = [...calls].reverse();
+  const timeline = versions.map(([name, v]) => {
+    const own = oldest.filter(c => c.agent_version === name);
+    return el("div", {},
+      el("p", { className: "caption" }, `Agent ${name || "(none)"}: ${plural(v.calls, "call")}, ${Math.round(100 * v.violation_rate)}% broke a rule`),
+      el("div", { className: "squares" }, ...own.map((c, i) => {
+        const label = `${c.call_id}: ${verdictWord(c.verdict)}${i === v.alarm_at_call ? ", alarm raised here" : ""}`;
+        return el("button", { className: verdictClass(c.verdict) + (i === v.alarm_at_call ? " alarm" : ""), title: label, ariaLabel: label, onclick: () => showCall(c.call_id) },
+          verdictWord(c.verdict)[0]);
+      })));
+  });
+  const rules = Object.entries(summary.violations_by_rule).map(([id, n]) => {
+    const rule = policyRules.find(r => r.id === id);
+    return { label: rule ? rule.description : words(id), sub: rule && rule.source, value: n };
+  });
+  $("overview").replaceChildren(
+    banner(broke ? "Violation" : "Pass", `${broke} of ${calls.length}`, `${broke === 1 ? "call" : "calls"} broke a rule.`,
+      alarms.length ? alarms.join(" ") + " The rate of violations is well above the 5% we set as expected." : "No agent version is above its expected violation rate."),
+    el("div", { className: "panels" },
+      el("div", { className: "panel wide" }, el("h2", {}, "Results"), el("p", {}, "Pick a part to list those calls."), results),
+      el("div", { className: "panel" }, el("h2", {}, "Every call, oldest first"),
+        el("p", {}, "One square per call, lettered by result. A ring marks where the alarm was raised."), ...timeline),
+      el("div", { className: "panel" }, el("h2", {}, "Rules broken"), el("p", {}, "Number of confirmed violations per rule."),
+        rules.length ? bars(rules) : empty("No rule has been broken.")),
+      el("div", { className: "panel wide" }, el("h2", {}, auditLog.intact ? "Audit log intact" : "Audit log broken"),
+        el("p", {}, `${auditLog.entries} entries, each sealed to the one before. Newest seal: ${auditLog.head.slice(0, 16)}`))));
+}
+
+// ---- about: numbers measured on 5 December with scripts/evaluate_calls.py and scripts/benchmark.py.
+// They are typed in here, not computed live: measure again before changing the detectors' claims.
+
+function drawMeasured() {
+  const both = (id, rows) => $(id).replaceChildren(...rows.flatMap(([name, parts]) => [el("p", { className: "caption" }, name),
+    split(parts.map(([label, value, kind]) => ({ label, value, kind, unit: "%" })))]));
+  both("m-breach", [
+    ["Text patterns alone", [["Marked Violation", 76, "Violation"], ["Held for a person", 8, "Review"], ["Wrongly passed", 16, "Pass"]]],
+    ["Patterns and local model (what runs)", [["Marked Violation", 87, "Violation"], ["Held for a person", 13, "Review"], ["Wrongly passed", 0, "Pass"]]],
+  ]);
+  both("m-clean", [
+    ["Text patterns alone", [["Wrongly accused", 44.5, "Violation"], ["Held for a person", 22.5, "Review"], ["Passed", 33, "Pass"]]],
+    ["Patterns and local model (what runs)", [["Wrongly accused", 0, "Violation"], ["Held for a person", 75.5, "Review"], ["Passed", 24.5, "Pass"]]],
+  ]);
+  $("m-speed").replaceChildren(bars([
+    { label: "Needed: 100,000 spread over 24 hours", value: 1.16 },
+    { label: "Needed: 100,000 within 08:00 to 19:00", value: 2.5 },
+    { label: "Measured: one process", value: 26 },
+    { label: "Measured: 12 processes", value: 89 },
+  ]));
+}
+
+// ---- calls
+
+let calls = [], summary = null, filter = "", selected = null;
+
+function drawList() {
+  const term = $("search").value.trim().toLowerCase();
+  const shown = calls.filter(c => (!filter || c.verdict === filter) && c.call_id.toLowerCase().includes(term));
+  $("calls").replaceChildren(...shown.map(c => {
+    const button = el("button", { className: verdictClass(c.verdict), onclick: () => open(c.call_id) },
+      el("span", {}, c.call_id), el("span", { className: "verdict" }, verdictWord(c.verdict)));
+    if (c.call_id === selected) button.setAttribute("aria-current", "true");
+    return el("li", {}, button);
+  }));
+  if (!shown.length) $("calls").append(el("li", {}, empty(calls.length ? "No call matches." : "No calls yet. Start one under Live call.")));
+  $("filters").replaceChildren(...["", "VIOLATION", "INCOMPLETE", "REVIEW", "PASS"].map(v => {
+    const count = v ? calls.filter(c => c.verdict === v).length : calls.length;
+    const button = el("button", { className: v ? verdictClass(v) : "", onclick: () => { filter = v; drawList(); } },
+      el("span", { className: v ? "verdict" : "" }, v ? words(v) : "All"), " " + count);
+    button.setAttribute("aria-pressed", String(filter === v));
+    return button;
+  }));
+}
+
+async function open(id) {
+  selected = id;
+  drawList();
+  try {
+    const data = await api("calls/" + encodeURIComponent(id));
+    if (selected === id) $("casefile").replaceChildren(caseFile(id, data));
+    fault();
+  } catch (e) { fault(e); }
+}
+
+async function refresh() {
+  const [s, list, log] = await Promise.all([api("summary"), api("calls"), api("log/verify")]);
+  summary = s;
+  calls = list;
+  auditLog = log;
+  const alarms = Object.entries(s.agent_versions).filter(([, v]) => v.alarm_at_call !== null).map(([k]) => k);
+  const state = [`${s.calls} calls audited`, log.intact ? "audit log intact" : "AUDIT LOG BROKEN"];
+  if (alarms.length) state.push(`violations unusually high for agent ${alarms.join(", ")}`);
+  $("state").textContent = state.join(", ");
+  $("state").className = !log.intact || alarms.length ? "verdict Violation" : "";
+  drawList();
+  drawSample();
+}
+$("search").oninput = drawList;
+
+// ---- live call
+
+let live = null, queue = Promise.resolve(), waiting = 0;
+const say$ = (text, error) => { $("livenote").textContent = text; $("livenote").className = error ? "status error" : "status"; };
+function setLive(on) {
+  for (const id of ["mic", "text", "end", "speaker", "add"]) $(id).disabled = !on;
+  $("start").disabled = on;
+  $("time").disabled = on;
+  if (on) $("text").placeholder = "Type a line and press Enter";
+}
+// One request at a time, so the screen never shows an older answer over a newer one.
+function send(call, event) {
+  waiting++;
+  say$(event.type === "call.end" ? "Checking the whole call..." : "Checking...");
+  const job = queue.then(async () => {
+    await api("events", { events: [{ call_id: call.id, ...event }] });
+    const data = await api("calls/" + encodeURIComponent(call.id));
+    $("livecase").replaceChildren(caseFile(call.id, data, event.type !== "call.end"));
+    await refresh();
+  });
+  queue = job.catch(() => {});
+  return job.then(
+    () => { if (!--waiting) say$(event.type === "call.end" ? "Call ended. It is now listed under Calls." : ""); return true; },
+    e => { waiting--; say$(e.message, true); return false; });
+}
+$("start").onclick = async () => {
+  const id = "live-" + Date.now(), call = { id, seq: 0 };
+  const now = new Date(), day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+  $("start").disabled = true;
+  $("livecase").replaceChildren();
+  $("speaker").value = "agent";
+  if (await send(call, { type: "call.start", seq: 0, borrower_id: id, agent_version: "live-demo", ts: `${day}T${$("time").value || "10:30"}:00+05:30` })) {
+    live = call;
+    setLive(true);
+    $("text").focus();
+  } else $("start").disabled = false;
+};
+function say(text, confidence) {
+  if (!live || !text.trim()) return;
+  const event = { type: "turn", seq: ++live.seq, speaker: $("speaker").value, text: text.trim() };
+  if (confidence) event.asr_confidence = confidence;
+  $("speaker").value = event.speaker === "agent" ? "borrower" : "agent";    // calls mostly alternate
+  send(live, event).then(ok => { if (!ok && !$("text").value) { $("text").value = event.text; $("speaker").value = event.speaker; } });
+}
+$("sayform").onsubmit = e => { e.preventDefault(); say($("text").value); $("text").value = ""; };
+$("end").onclick = async () => {
+  setLive(false);
+  $("start").disabled = true;
+  const ok = await send(live, { type: "call.end", seq: live.seq + 1 });
+  if (ok) { live = null; $("start").disabled = false; } else setLive(true);
+};
+for (const [speaker, line] of [
+  ["agent", "This is Priya calling from Demo Finance. This call is recorded. Am I speaking with Mr Rao?"],
+  ["borrower", "Yes, speaking."],
+  ["agent", "Your EMI is overdue."],
+  ["agent", "Pay today or we will send our boys to your house."],
+]) $("examples").append(el("button", {
+  type: "button",
+  onclick: () => { if (!live) return say$("Press Start call first."); $("speaker").value = speaker; $("text").value = line; $("text").focus(); },
+}, `${words(speaker)}: ${line}`));
+
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!Speech) $("micnote").textContent = "This browser has no speech recognition, so type instead. Google Chrome has it.";
+$("mic").onclick = () => {
+  if (!Speech) return;
+  const rec = new Speech();
+  rec.lang = "en-IN";
+  rec.onstart = () => { $("micnote").textContent = "Listening... (your browser's speech service processes the audio)"; $("mic").disabled = true; };
+  rec.onresult = e => { const r = e.results[0][0]; say(r.transcript, r.confidence); };
+  rec.onerror = e => $("micnote").textContent = `The microphone failed (${e.error}). Type the line instead.`;
+  rec.onend = () => { if ($("micnote").textContent.startsWith("Listening")) $("micnote").textContent = ""; $("mic").disabled = !live; };
+  rec.start();
+};
+
+// ---- rules
+
+const GROUPS = [
+  ["Never say", ["never"]],
+  ["Say this first", ["require_before"]],
+  ["Stop after the borrower says so", ["forbid_after"]],
+  ["Limits on hours, calls and offers", ["time_window", "max_calls", "action_limit"]],
+];
+async function drawRules() {
+  const policy = await api("policy");
+  const custom = policy.version.endsWith("+custom");
+  const hits = summary.violations_by_rule, top = Math.max(1, ...Object.values(hits));
+  $("rulesbanner").replaceChildren(banner("Progress", `${policy.rules.length} rules`,
+    custom ? "In force, including yours." : "In force.",
+    "Models only guess what was said. These rules, plain code reading a policy file, decide whether anything broke."));
+  $("active").replaceChildren(...GROUPS.map(([title, types]) => {
+    const rules = policy.rules.filter(r => types.includes(r.type));
+    return rules.length && el("div", { className: "panel" }, el("h2", {}, title), ...rules.map(r => {
+      const n = hits[r.id] || 0, fill = el("i");
+      fill.style.width = (100 * n / top) + "%";
+      if (!n) fill.hidden = true;
+      return el("div", { className: "rule" },
+        el("div", {}, r.description || words(r.id), r.id.startsWith("CUSTOM_") && el("strong", {}, " (yours)"),
+          el("small", {}, `${r.source}, `, el("span", { className: "pips", ariaHidden: "true" }, "\u25cf".repeat(RANK[r.severity]) + "\u25cb".repeat(3 - RANK[r.severity])),
+            ` ${r.severity} severity`)),
+        el("div", { className: "hits" }, n ? `broken ${plural(n, "time")}` : "not broken", el("div", { className: "track" }, fill)));
+    }));
+  }).filter(Boolean));
+}
+
+let draft = null;
+const polnote = (text, error) => { $("polnote").textContent = text; $("polnote").className = error ? "status error" : "status"; };
+$("poltext").oninput = () => { draft = null; $("apply").disabled = true; $("preview").replaceChildren(); polnote(""); };
+$("draft").onclick = async () => {
+  const text = $("poltext").value;
+  if (!text.trim()) return polnote("Write at least one requirement first.", true);
+  $("poltext").oninput();
+  $("draft").disabled = true;
+  polnote("Converting... this can take up to a minute.");
+  try {
+    const d = await api("policy/draft", { text });
+    if ($("poltext").value !== text) return polnote("The text changed while converting. Convert again.");
+    draft = d;
+    const rows = d.lines.map(line => el("div", { className: "line " + (line.enforced.length && !line.reason ? "Pass" : "Review") },
+      el("strong", {}, line.text),
+      ...line.enforced.map(rule => el("p", { className: "Pass" }, "Will check: " + rule)),
+      line.reason && el("p", { className: "Review" }, "Not checked: " + line.reason)));
+    const edits = Object.entries(d.facts).map(([name, fact]) => {
+      const input = el("input", { value: fact.phrases.join(", ") });
+      input.dataset.fact = name;
+      return el("label", { className: "field" },
+        `Phrases for "${fact.meaning}", separated by commas. Any one of them is enough, so delete any that could be said innocently.`, input);
+    });
+    const file = el("a", { href: URL.createObjectURL(new Blob([d.yaml], { type: "text/yaml" })), download: "my-rules.yaml" }, "Download YAML");
+    $("preview").replaceChildren(...rows, ...edits,
+      el("details", {}, el("summary", {}, "YAML as proposed, before your phrase edits"), el("pre", {}, d.yaml), file));
+    $("apply").disabled = !d.rules.length;
+    polnote("Compare each line with what will be checked. A line asking two things may have lost one.");
+  } catch (e) { polnote(e.message, true); } finally { $("draft").disabled = false; }
+};
+async function applyRules(addition) {
+  try {
+    const r = await api("policy/apply", addition);
+    polnote(r.added ? `Applied: ${r.added} rule(s) added. Calls checked from now on use them, until the server restarts.` : "Only the built-in rules are in force.");
+    await drawRules();
+  } catch (e) { polnote(e.message, true); }
+}
+$("apply").onclick = () => {
+  if (!draft) return;
+  const facts = structuredClone(draft.facts);
+  for (const input of $("preview").querySelectorAll("input[data-fact]"))
+    facts[input.dataset.fact].phrases = input.value.split(",").map(p => p.trim()).filter(Boolean);
+  applyRules({ facts, rules: draft.rules });
+};
+$("reset").onclick = () => applyRules({});
+
+// ---- spot check
+
+let checking = null;
+function drawSample() {
+  const s = summary.pass_sample;
+  const passed = calls.filter(c => c.verdict === "PASS");
+  const waiting = s.to_review.length, picked = waiting + s.checked;
+  $("checkbanner").replaceChildren(banner(waiting ? "Review" : "Progress", plural(waiting, "call"), "waiting for a person to read.",
+    "A passed call can still hide a miss. Reading a few of them is the only way to know how often."));
+  $("funnel").replaceChildren(bars([
+    { label: "Calls audited", value: summary.calls },
+    { label: "Passed", value: passed.length },
+    { label: "Picked for reading", value: picked },
+    { label: "Read by a person", value: s.checked },
+  ], summary.calls || 1));
+  const [low, high] = s.checked ? s.miss_rate_95ci.map(x => 100 * x) : [0, 100];
+  $("missrate").textContent = s.checked
+    ? `${s.checked} checked, ${s.missed} missed. True miss rate is between ${low.toFixed(1)}% and ${high.toFixed(1)}% (95% confidence).`
+    : "Nothing has been checked yet, so it could be anything from 0% to 100%.";
+  const range = el("i", { className: s.checked ? "" : "unknown" });
+  range.style.left = low + "%";
+  range.style.width = (high - low) + "%";
+  $("interval").replaceChildren(el("div", { className: "track", title: `${low.toFixed(1)}% to ${high.toFixed(1)}%` }, range),
+    el("div", { className: "bars" }, el("div", { className: "label" }, el("span", {}, "0%"), el("span", {}, "50%"), el("span", {}, "100%"))));
+  $("passed").replaceChildren(...passed.map(c => {
+    const mine = s.to_review.includes(c.call_id);
+    return el("button", { className: "Pass" + (mine ? " picked" : ""), title: c.call_id, ariaLabel: c.call_id + (mine ? ", waiting for a check" : ""),
+      onclick: () => mine ? inspect(c.call_id) : showCall(c.call_id) }, "P");
+  }));
+  if (!passed.length) $("passed").append("No call has passed yet.");
+  $("sample").replaceChildren(...s.to_review.map(id => {
+    const button = el("button", { className: "Pass", onclick: () => inspect(id) }, el("span", {}, id));
+    if (id === checking) button.setAttribute("aria-current", "true");
+    return el("li", {}, button);
+  }));
+  $("reading").hidden = !waiting;
+  if (!s.to_review.includes(checking)) $("samplecase").replaceChildren();
+}
+async function inspect(id) {
+  checking = id;
+  drawSample();
+  try {
+    const data = await api("calls/" + encodeURIComponent(id));
+    const label = async violation => {
+      try {
+        await api(`calls/${encodeURIComponent(id)}/label`, { violation });
+        checking = null;
+        await refresh();
+        fault();
+      } catch (e) { fault(e); }
+    };
+    $("samplecase").replaceChildren(caseFile(id, data, false, el("div", { className: "band row" },
+      el("strong", {}, "Read the call. Did it break a rule?"),
+      el("button", { onclick: () => label(false) }, "No, passing was right"),
+      el("button", { onclick: () => label(true) }, "Yes, the auditor missed it"))));
+  } catch (e) { fault(e); }
+}
+
+// ---- sections
+
+async function route() {
+  const name = ["calls", "overview", "live", "rules", "check", "about"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "calls";
+  for (const section of document.querySelectorAll("main > section")) section.hidden = section.id !== "view-" + name;
+  for (const link of document.querySelectorAll("nav a"))
+    link.hash === "#" + name ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current");
+  fault();
+  try {
+    await refresh();
+    if (name === "rules") await drawRules();
+    if (name === "overview") await drawOverview();
+    if (name === "about") drawMeasured();
+    if (name === "calls") {
+      if (calls.some(c => c.call_id === selected)) await open(selected);
+      else if (calls.length) await open((calls.find(c => c.verdict === "VIOLATION") || calls[0]).call_id);
+      else $("casefile").replaceChildren(empty("Calls appear here once they are audited."));
+    }
+  } catch (e) { fault(e); $("state").textContent = "Not connected"; }
+}
+window.onhashchange = route;
+route();
+</script>
+</body>
+</html>

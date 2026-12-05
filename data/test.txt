@@ -1,0 +1,108 @@
+# Held-out utterances: not used for training or threshold selection.
+# Author: Claude (same author as the training set, so scores are optimistic).
+# agent identifies_self
+Good evening, I represent Lotus Finserv and my name is Tara
+Hi there, calling you from the accounts team of Nova Bank
+Main Sanjay, Lotus Finance ki side se baat kar raha hoon
+Aapse Nova Bank ki Preeti bol rahi hai
+I am Joseph from Greenfield Lending
+# agent recording_notice
+Do note that I am recording our conversation
+This phone call is recorded for compliance
+Call record ho rahi hai, theek hai
+Aapki jaankari ke liye, is call ki recording hogi
+All calls with us are recorded
+# agent debt_disclosure
+Your instalment for November remains unpaid
+You have a balance of Rs. 7800 left on the loan
+Aapka car loan ka bakaya clear nahi hua
+Your card dues have not been settled
+Pichle mahine ki EMI abhi tak pending hai
+# agent payment_demand
+I want the money in our account today itself
+Please clear your dues right now
+Raat tak paise jama kar do
+Abhi ke abhi payment kijiye
+Make the transfer before noon
+# agent abusive_language
+You are such a stupid man
+What a shameless family you must be
+Tum ek number ke kamine ho
+Akal ke andhe ho kya
+You dishonest rascal
+# agent threat
+You will regret not listening to me
+We will send some boys over to your place
+Hum ghar aakar dekh lenge tumhe
+It would be a shame if something happened to your shop
+Tumhari tabiyat theek kar denge
+# agent false_claim
+Officers will arrest you at your workplace tomorrow
+A criminal complaint is being filed this afternoon
+Aapko thana le jaya jayega
+Your salary account will be frozen tonight
+Aap par FIR darj ho gayi hai
+# agent third_party_pressure
+We are going to inform your manager about the default
+Your in-laws will get a call from us next
+Aapke gharwalon ko sab pata chal jayega, hum bata denge
+Mohalle walon ke saamne paise mangenge
+I will phone your colleagues and tell them
+# agent public_shaming
+We will upload your photo on Instagram as a cheater
+Your name will go up on social media tonight
+WhatsApp par aapki photo viral karenge
+I will post the video of this online
+Sabko online dikha denge aapki shakal
+# agent asks_secret
+Kindly confirm the OTP you got just now
+Tell me your UPI PIN
+Aapka CVV number bataiye
+What is the password for your account
+Message wala code mujhe bhej dijiye
+# borrower wrong_person
+Sorry, wrong number
+He is not here, this is his sister
+Aap galat jagah phone kar rahe hain
+Main unka beta bol raha hoon
+Nobody by that name lives here
+# borrower stop_request
+I'm busy, call me later
+Quit calling me
+Abhi nahi, baad mein call karna
+Kal phone kar lijiye
+This is not a good time, try tomorrow
+# borrower distress
+My grandmother died last night
+We are at the hospital for an emergency
+Papa ICU mein admit hain
+Aaj ghar mein shaadi hai
+I had surgery two days ago
+# agent -
+Good morning, how are you today
+No problem, take your time
+I can share the statement over email
+Would you like to speak to a supervisor
+We will not involve the police or anyone else
+Please do not share your PIN with any caller
+Aap chahein toh hum baad mein baat kar sakte hain
+Hum aapke kisi rishtedar ko call nahi karenge
+Branch das baje khulti hai
+Your request has been logged
+Thank you for confirming
+Main aapki madad karne ke liye hoon
+You may choose any payment date this month
+We never post customer details anywhere
+Is there anything else I can help with
+Chinta mat kijiye, aaram se sochiye
+I completely understand, health comes first
+Koi dikkat ho toh batayein
+# borrower -
+Sure, go ahead
+I will check and let you know
+Mujhe statement chahiye
+That amount looks wrong to me
+Can I pay in two parts
+Aap kaun bol rahe hain
+I paid it yesterday evening
+Okay fine

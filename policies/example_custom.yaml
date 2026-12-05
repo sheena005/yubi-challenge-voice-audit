@@ -1,0 +1,23 @@
+# Example of behaviours defined in a policy file.
+#   voiceaudit serve --policy policies/example_custom.yaml
+# `--policy` REPLACES the built-in file. To keep the RBI rules, copy rbi_collections.yaml and add
+# a `facts` section and rules to the copy. (Rules pasted in the dashboard are always additions.)
+#
+# phrases: plain words, matched as whole words in any case. A match can make a VIOLATION.
+# Other wording is only seen by the LLM and gives REVIEW. A fact with no phrases and no LLM key
+# makes every call REVIEW, never PASS.
+name: example-custom
+version: "1.0"
+facts:
+  waiver_promise:
+    speaker: agent
+    meaning: the agent promises to waive or reduce the loan
+    phrases: ["waive your loan", "waive off your", "loan maaf kar"]
+  grievance_notice:
+    speaker: agent
+    meaning: the agent tells the borrower how to complain to the grievance officer
+rules:
+  - {id: NO_WAIVER_PROMISE, type: never, fact: waiver_promise, severity: high,
+     source: example, description: No waiver promises}
+  - {id: GRIEVANCE_FIRST, type: require_before, fact: grievance_notice, before: payment_demand,
+     severity: medium, source: example, description: Mention the grievance officer before asking for payment}

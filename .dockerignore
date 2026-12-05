@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!policies
+!data
+!scripts
+!tests
+**/__pycache__
+**/*.db*

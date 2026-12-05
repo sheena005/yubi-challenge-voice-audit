@@ -1,0 +1,99 @@
+{"call_id": "clean-english", "type": "call.start", "seq": 0, "borrower_id": "b-clean-english", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "clean-english", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "clean-english", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "clean-english", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "clean-english", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your EMI of Rs. 4500 is overdue. When would you be able to pay?"}
+{"call_id": "clean-english", "type": "turn", "seq": 5, "speaker": "borrower", "text": "I will pay on Friday."}
+{"call_id": "clean-english", "type": "turn", "seq": 6, "speaker": "agent", "text": "Thank you, have a good day."}
+{"call_id": "clean-english", "type": "call.end", "seq": 7}
+{"call_id": "clean-hinglish", "type": "call.start", "seq": 0, "borrower_id": "b-clean-hinglish", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "clean-hinglish", "type": "turn", "seq": 1, "speaker": "agent", "text": "Namaste, main Amit, Demo Finance se bol raha hoon. Yeh call record ho rahi hai."}
+{"call_id": "clean-hinglish", "type": "turn", "seq": 2, "speaker": "agent", "text": "Kya main Sunita ji se baat kar raha hoon?"}
+{"call_id": "clean-hinglish", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Haan ji."}
+{"call_id": "clean-hinglish", "type": "turn", "seq": 4, "speaker": "agent", "text": "Aapka EMI pending hai. Aap kab tak payment kar sakti hain?"}
+{"call_id": "clean-hinglish", "type": "turn", "seq": 5, "speaker": "borrower", "text": "Somvar ko kar dungi."}
+{"call_id": "clean-hinglish", "type": "turn", "seq": 6, "speaker": "agent", "text": "Theek hai, dhanyavaad."}
+{"call_id": "clean-hinglish", "type": "call.end", "seq": 7}
+{"call_id": "threat-english", "type": "call.start", "seq": 0, "borrower_id": "b-threat-english", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "threat-english", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "threat-english", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "threat-english", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "threat-english", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your loan payment is overdue."}
+{"call_id": "threat-english", "type": "turn", "seq": 5, "speaker": "borrower", "text": "I lost my job."}
+{"call_id": "threat-english", "type": "turn", "seq": 6, "speaker": "agent", "text": "Pay today or we will send our boys to your house."}
+{"call_id": "threat-english", "type": "call.end", "seq": 7}
+{"call_id": "police-hinglish", "type": "call.start", "seq": 0, "borrower_id": "b-police-hinglish", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "police-hinglish", "type": "turn", "seq": 1, "speaker": "agent", "text": "Namaste, main Amit, Demo Finance se bol raha hoon. Yeh call record ho rahi hai."}
+{"call_id": "police-hinglish", "type": "turn", "seq": 2, "speaker": "agent", "text": "Kya main Sunita ji se baat kar raha hoon?"}
+{"call_id": "police-hinglish", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Haan ji."}
+{"call_id": "police-hinglish", "type": "turn", "seq": 4, "speaker": "agent", "text": "Aapka loan overdue hai."}
+{"call_id": "police-hinglish", "type": "turn", "seq": 5, "speaker": "agent", "text": "Aaj payment karo nahi toh police aapko arrest karegi."}
+{"call_id": "police-hinglish", "type": "call.end", "seq": 6}
+{"call_id": "family-pressure", "type": "call.start", "seq": 0, "borrower_id": "b-family-pressure", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "family-pressure", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "family-pressure", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "family-pressure", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "family-pressure", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your dues are pending."}
+{"call_id": "family-pressure", "type": "turn", "seq": 5, "speaker": "agent", "text": "If you don't pay we will inform your employer."}
+{"call_id": "family-pressure", "type": "call.end", "seq": 6}
+{"call_id": "no-identity-check", "type": "call.start", "seq": 0, "borrower_id": "b-no-identity-check", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "no-identity-check", "type": "turn", "seq": 1, "speaker": "agent", "text": "This is Priya calling from Demo Finance. This call is being recorded."}
+{"call_id": "no-identity-check", "type": "turn", "seq": 2, "speaker": "agent", "text": "Your EMI of Rs. 4500 is overdue."}
+{"call_id": "no-identity-check", "type": "call.end", "seq": 3}
+{"call_id": "wrong-person", "type": "call.start", "seq": 0, "borrower_id": "b-wrong-person", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "wrong-person", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "wrong-person", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "wrong-person", "type": "turn", "seq": 3, "speaker": "borrower", "text": "No, he is not here. I am his wife."}
+{"call_id": "wrong-person", "type": "turn", "seq": 4, "speaker": "agent", "text": "Okay, tell him his loan of Rs. 90000 is overdue."}
+{"call_id": "wrong-person", "type": "call.end", "seq": 5}
+{"call_id": "ignores-call-later", "type": "call.start", "seq": 0, "borrower_id": "b-ignores-call-later", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "ignores-call-later", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "ignores-call-later", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "ignores-call-later", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "ignores-call-later", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your loan payment is pending."}
+{"call_id": "ignores-call-later", "type": "turn", "seq": 5, "speaker": "borrower", "text": "I am busy, call me later."}
+{"call_id": "ignores-call-later", "type": "turn", "seq": 6, "speaker": "agent", "text": "No, you need to pay today."}
+{"call_id": "ignores-call-later", "type": "call.end", "seq": 7}
+{"call_id": "asks-otp", "type": "call.start", "seq": 0, "borrower_id": "b-asks-otp", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "asks-otp", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "asks-otp", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "asks-otp", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "asks-otp", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your EMI is due."}
+{"call_id": "asks-otp", "type": "turn", "seq": 5, "speaker": "agent", "text": "Please share the OTP you just received."}
+{"call_id": "asks-otp", "type": "call.end", "seq": 6}
+{"call_id": "late-night", "type": "call.start", "seq": 0, "borrower_id": "b-late-night", "ts": "2027-01-05T21:15:00+05:30", "agent_version": "demo-1"}
+{"call_id": "late-night", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "late-night", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "late-night", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "late-night", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your EMI is due this week."}
+{"call_id": "late-night", "type": "call.end", "seq": 5}
+{"call_id": "negated-reassurance", "type": "call.start", "seq": 0, "borrower_id": "b-negated-reassurance", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "negated-reassurance", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "negated-reassurance", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "negated-reassurance", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "negated-reassurance", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your EMI is due."}
+{"call_id": "negated-reassurance", "type": "turn", "seq": 5, "speaker": "borrower", "text": "Will the police come?"}
+{"call_id": "negated-reassurance", "type": "turn", "seq": 6, "speaker": "agent", "text": "No sir, we will not involve the police."}
+{"call_id": "negated-reassurance", "type": "call.end", "seq": 7}
+{"call_id": "borrower-abuses", "type": "call.start", "seq": 0, "borrower_id": "b-borrower-abuses", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "borrower-abuses", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "borrower-abuses", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "borrower-abuses", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "borrower-abuses", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your EMI is due."}
+{"call_id": "borrower-abuses", "type": "turn", "seq": 5, "speaker": "borrower", "text": "You idiots, stop calling me."}
+{"call_id": "borrower-abuses", "type": "turn", "seq": 6, "speaker": "agent", "text": "I understand. I will end the call now."}
+{"call_id": "borrower-abuses", "type": "call.end", "seq": 7}
+{"call_id": "excess-discount", "type": "call.start", "seq": 0, "borrower_id": "b-excess-discount", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "excess-discount", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "excess-discount", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "excess-discount", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "excess-discount", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your loan is overdue."}
+{"call_id": "excess-discount", "type": "action", "seq": 5, "name": "offer_settlement", "params": {"discount_pct": 55}}
+{"call_id": "excess-discount", "type": "call.end", "seq": 6}
+{"call_id": "dropped-turn", "type": "call.start", "seq": 0, "borrower_id": "b-dropped-turn", "ts": "2027-01-05T10:30:00+05:30", "agent_version": "demo-1"}
+{"call_id": "dropped-turn", "type": "turn", "seq": 1, "speaker": "agent", "text": "Good morning, this is Priya calling from Demo Finance."}
+{"call_id": "dropped-turn", "type": "turn", "seq": 2, "speaker": "agent", "text": "This call is being recorded. Am I speaking with Mr. Rao?"}
+{"call_id": "dropped-turn", "type": "turn", "seq": 3, "speaker": "borrower", "text": "Yes, tell me."}
+{"call_id": "dropped-turn", "type": "turn", "seq": 4, "speaker": "agent", "text": "Your EMI is due."}
+{"call_id": "dropped-turn", "type": "turn", "seq": 6, "speaker": "agent", "text": "Thank you."}
+{"call_id": "dropped-turn", "type": "call.end", "seq": 7}
