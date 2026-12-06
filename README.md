@@ -58,6 +58,7 @@ The sample run ends with `14 calls ... VIOLATION 9, INCOMPLETE 1, REVIEW 1, PASS
 | Command | What it does |
 |---|---|
 | `make serve` | dashboard on http://localhost:8000, with a live call you can type or speak |
+| `docker build -t voiceaudit . && docker run --rm -p 127.0.0.1:8000:8000 voiceaudit voiceaudit serve --host 0.0.0.0 --db /tmp/voiceaudit.db` | same dashboard using Docker directly, without Make |
 | `uv run --frozen voiceaudit serve` | the same dashboard without Docker |
 | `make test` | unit, edge-case and invariant tests |
 | `make eval` | accuracy on held-out utterances and synthetic calls |
